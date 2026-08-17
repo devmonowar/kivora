@@ -1,0 +1,187 @@
+/**
+ * Single post extras: tags, share links, author bio, and related posts
+ * (04-content-areas/06-single-post-system.md §2, §4-6).
+ *
+ * Only present on single posts, so it is enqueued conditionally by
+ * Kivora\Assets\Manager (04-css-architecture.md §5).
+ */
+
+/* 1. Entry footer: tags and sharing */
+.kivora-entry__footer {
+	display: flex;
+	flex-direction: column;
+	gap: var(--kivora-spacing-md);
+	margin-block-start: var(--kivora-spacing-xl);
+	padding-block-start: var(--kivora-spacing-md);
+	border-block-start: var(--kivora-border-width) solid color-mix(in srgb, var(--kivora-color-border-muted) 30%, transparent);
+}
+
+.kivora-entry__tags {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--kivora-spacing-xs);
+	align-items: center;
+}
+
+.kivora-entry__tags a {
+	padding: var(--kivora-spacing-xxs) var(--kivora-spacing-xs);
+	font-size: var(--kivora-font-size-small);
+	color: var(--kivora-color-foreground);
+	background: color-mix(in srgb, var(--kivora-color-border-muted) 12%, transparent);
+	border-radius: var(--kivora-radius-sm);
+	text-decoration: none;
+}
+
+.kivora-entry__tags a:hover,
+.kivora-entry__tags a:focus-visible {
+	background: color-mix(in srgb, var(--kivora-color-primary) 15%, transparent);
+	color: var(--kivora-color-primary);
+}
+
+.kivora-entry__pagination {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--kivora-spacing-xs);
+	margin-block-start: var(--kivora-spacing-md);
+}
+
+/* 2. Share links */
+.kivora-share {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--kivora-spacing-sm);
+}
+
+.kivora-share__title {
+	margin: 0;
+	font-size: var(--kivora-font-size-small);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.kivora-share__list {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--kivora-spacing-xs);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kivora-share__link {
+	display: inline-block;
+	padding: var(--kivora-spacing-xxs) var(--kivora-spacing-xs);
+	font-size: var(--kivora-font-size-small);
+	color: var(--kivora-color-foreground);
+	border: var(--kivora-border-width) solid color-mix(in srgb, var(--kivora-color-border-muted) 40%, transparent);
+	border-radius: var(--kivora-radius-sm);
+	text-decoration: none;
+}
+
+.kivora-share__link:hover,
+.kivora-share__link:focus-visible {
+	border-color: var(--kivora-color-primary);
+	color: var(--kivora-color-primary);
+}
+
+/* 3. Author bio */
+.kivora-author-bio {
+	display: flex;
+	gap: var(--kivora-spacing-md);
+	margin-block-start: var(--kivora-spacing-xl);
+	padding: var(--kivora-spacing-md);
+	border: var(--kivora-border-width) solid color-mix(in srgb, var(--kivora-color-border-muted) 30%, transparent);
+	border-radius: var(--kivora-radius-md);
+}
+
+.kivora-author-bio__avatar img {
+	border-radius: var(--kivora-radius-pill);
+}
+
+.kivora-author-bio__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--kivora-spacing-xs);
+	min-width: 0;
+}
+
+.kivora-author-bio__name {
+	margin: 0;
+	font-size: var(--kivora-font-size-h5);
+}
+
+.kivora-author-bio__text {
+	margin: 0;
+	color: var(--kivora-color-border-muted);
+}
+
+.kivora-author-bio__link {
+	align-self: flex-start;
+	font-size: var(--kivora-font-size-small);
+}
+
+/* 4. Related posts */
+.kivora-related {
+	margin-block-start: var(--kivora-spacing-xl);
+}
+
+.kivora-related__title {
+	font-size: var(--kivora-font-size-h4);
+	margin-block-end: var(--kivora-spacing-md);
+}
+
+.kivora-related__grid {
+	display: grid;
+	gap: var(--kivora-spacing-md);
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 13rem), 1fr));
+}
+
+.kivora-related__item {
+	display: flex;
+	flex-direction: column;
+	gap: var(--kivora-spacing-xs);
+}
+
+.kivora-related__thumbnail {
+	display: block;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+	border-radius: var(--kivora-radius-sm);
+}
+
+.kivora-related__thumbnail img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.kivora-related__item-title {
+	margin: 0;
+	font-size: var(--kivora-font-size-base);
+	line-height: 1.4;
+}
+
+.kivora-related__item-title a {
+	color: var(--kivora-color-foreground);
+	text-decoration: none;
+}
+
+.kivora-related__item-title a:hover,
+.kivora-related__item-title a:focus-visible {
+	color: var(--kivora-color-primary);
+	text-decoration: underline;
+}
+
+.kivora-related__date {
+	font-size: var(--kivora-font-size-small);
+	color: var(--kivora-color-border-muted);
+}
+
+/* 5. Stacked layout on narrow screens */
+@media (max-width: 599px) {
+	.kivora-author-bio {
+		flex-direction: column;
+	}
+}

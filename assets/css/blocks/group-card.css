@@ -1,0 +1,15 @@
+/**
+ * core/group — "Card" style: bordered, rounded, padded container.
+ *
+ * Registered by Kivora\Blocks\StyleRegistry and loaded per-block by
+ * wp_enqueue_block_style().
+ *
+ * Uses the token fallbacks because block styles can be printed inside the
+ * editor iframe before global.css has defined the kivora- aliases.
+ */
+
+.wp-block-group.is-style-kivora-card {
+	padding: var(--kivora-spacing-md, 1.5rem);
+	border: var(--kivora-border-width, 1px) solid var(--kivora-color-border-muted, #6b7280);
+	border-radius: var(--kivora-radius-md, 0.5rem);
+}

@@ -1,0 +1,57 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Editorial",
+	"settings": {
+		"layout": {
+			"contentSize": "680px",
+			"wideSize": "1140px"
+		},
+		"color": {
+			"palette": [
+				{ "slug": "primary", "color": "#7C2D12", "name": "Primary" },
+				{ "slug": "secondary", "color": "#FDE68A", "name": "Secondary" },
+				{ "slug": "foreground", "color": "#1C1917", "name": "Foreground" },
+				{ "slug": "background", "color": "#FFFDF9", "name": "Background" },
+				{ "slug": "border-muted", "color": "#6B6259", "name": "Border / Muted" },
+				{ "slug": "success", "color": "#15803D", "name": "Success" },
+				{ "slug": "error", "color": "#B91C1C", "name": "Error" },
+				{ "slug": "warning", "color": "#B45309", "name": "Warning" }
+			]
+		},
+		"typography": {
+			"fontFamilies": [
+				{
+					"slug": "system",
+					"fontFamily": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, \"Helvetica Neue\", Arial, sans-serif",
+					"name": "System Default"
+				},
+				{
+					"slug": "serif",
+					"fontFamily": "\"Iowan Old Style\", \"Palatino Linotype\", Palatino, Baskerville, \"Times New Roman\", Times, serif",
+					"name": "System Serif"
+				}
+			]
+		}
+	},
+	"styles": {
+		"typography": {
+			"fontFamily": "var(--wp--preset--font-family--serif)",
+			"lineHeight": "1.75"
+		},
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--serif)",
+					"fontWeight": "600",
+					"lineHeight": "1.15"
+				}
+			},
+			"button": {
+				"typography": {
+					"fontFamily": "var(--wp--preset--font-family--system)"
+				}
+			}
+		}
+	}
+}

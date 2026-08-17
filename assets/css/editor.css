@@ -1,0 +1,49 @@
+/**
+ * Block editor styles, loaded via add_editor_style() so the editor canvas
+ * matches the front end (03-ui-system/04-design-system.md §2 "editor
+ * experiences", 05-ux-and-quality/19-user-experience.md).
+ *
+ * Colors, spacing, type steps, and block defaults all come from theme.json,
+ * which WordPress already applies inside the editor — this file only covers
+ * the front-end rules that live in the theme's own stylesheets and would
+ * otherwise be missing from the canvas.
+ */
+
+/* The kivora- token aliases, mirrored from global.css: theme.json emits the
+   --wp--preset--* properties into the editor, but not our aliases. */
+.editor-styles-wrapper {
+	--kivora-color-primary: var(--wp--preset--color--primary);
+	--kivora-color-secondary: var(--wp--preset--color--secondary);
+	--kivora-color-foreground: var(--wp--preset--color--foreground);
+	--kivora-color-background: var(--wp--preset--color--background);
+	--kivora-color-border-muted: var(--wp--preset--color--border-muted);
+
+	--kivora-spacing-xxs: var(--wp--preset--spacing--xxs);
+	--kivora-spacing-xs: var(--wp--preset--spacing--xs);
+	--kivora-spacing-sm: var(--wp--preset--spacing--sm);
+	--kivora-spacing-md: var(--wp--preset--spacing--md);
+	--kivora-spacing-lg: var(--wp--preset--spacing--lg);
+	--kivora-spacing-xl: var(--wp--preset--spacing--xl);
+	--kivora-spacing-xxl: var(--wp--preset--spacing--xxl);
+	--kivora-spacing-huge: var(--wp--preset--spacing--huge);
+
+	--kivora-font-size-small: var(--wp--preset--font-size--small);
+	--kivora-font-size-base: var(--wp--preset--font-size--base);
+
+	--kivora-radius-sm: var(--wp--custom--radius--sm);
+	--kivora-radius-md: var(--wp--custom--radius--md);
+	--kivora-radius-lg: var(--wp--custom--radius--lg);
+	--kivora-radius-pill: var(--wp--custom--radius--pill);
+}
+
+/* Match the front-end reading measure and rhythm of .kivora-entry__content
+   (04-content-areas/06-single-post-system.md §3). */
+.editor-styles-wrapper {
+	font-size: 1.125rem;
+	line-height: 1.7;
+}
+
+.editor-styles-wrapper .wp-block-post-title,
+.editor-styles-wrapper h1 {
+	line-height: 1.2;
+}

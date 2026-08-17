@@ -1,0 +1,19 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Warm Sand",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "primary", "color": "#9A3412", "name": "Primary" },
+				{ "slug": "secondary", "color": "#F5C77E", "name": "Secondary" },
+				{ "slug": "foreground", "color": "#2B2018", "name": "Foreground" },
+				{ "slug": "background", "color": "#FDFBF7", "name": "Background" },
+				{ "slug": "border-muted", "color": "#6F6259", "name": "Border / Muted" },
+				{ "slug": "success", "color": "#15803D", "name": "Success" },
+				{ "slug": "error", "color": "#B91C1C", "name": "Error" },
+				{ "slug": "warning", "color": "#B45309", "name": "Warning" }
+			]
+		}
+	}
+}

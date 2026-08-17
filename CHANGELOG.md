@@ -1,0 +1,91 @@
+# Changelog
+
+All notable changes to Kivora are documented in this file.
+
+## [1.0.0] - Unreleased
+
+### Added
+
+- v1 foundation: theme architecture, PSR-4-style service autoloading, folder structure per `theme-spec`.
+- Core theme setup (title tag, post thumbnails, HTML5 support, nav menus, sidebar widget area).
+- Design tokens via `theme.json` with `kivora-` prefixed CSS custom property aliases.
+- Base template hierarchy: `index`, `single`, `page`, `archive`, `category`, `tag`, `search`, `404`, `front-page`, `home`, `comments`.
+- Sidebar system: `main-sidebar` widget area, left/right/none layout with a singular-view override, sticky option, and the `kivora/sidebar/layout` filter.
+- Widget system: `before-content` / `after-content` widget areas and a global widget-title visibility toggle.
+- Footer system: four auto-collapsing widget columns, footer navigation, and customizable copyright text with `{year}` / `{site_name}` placeholders.
+- Layout wrapper (`.kivora-layout`) shared by every content template, with reading-width and wide-width variants.
+- Previous/next post navigation on single posts.
+- Block editor stylesheet (`assets/css/editor.css`) registered via `add_editor_style()`.
+- Stylesheets for entry content, pagination, comments, form controls, sidebar/widgets, and the footer.
+- 18 block patterns across six categories (header, hero, content, call to action, footer, full pages), including the two v1 demo homepages — Business and Blog/Portfolio — composed from the section patterns.
+- Custom block styles: "Plain" for `core/list` and "Card" for `core/group`, each with per-block CSS loaded only when the block renders.
+- Seven style variations in `styles/`: Warm Sand, Forest, Monochrome, Editorial, Vivid Plum, Slate Minimal, and High Contrast. Every variation keeps the core token slugs and passes WCAG AA on all rendered color pairs.
+- Page templates: Full Width, Full Width (Stretched), and Landing Page. The Landing Page template suppresses the site header and footer while still running `wp_head()` and `wp_footer()`.
+- Per-page layout overrides (hide title, sidebar, transparent header, background color) via a "Kivora Page Layout" meta box, stored as registered `_kivora_` post meta and exposed over REST.
+- `kivora/layout/show_chrome` filter for suppressing the site header and footer.
+- Single post system: full post meta (author, date, categories, reading time), featured image caption, tags, privacy-first share links, author bio box, related posts, and BlogPosting structured data that stands down when an SEO plugin is active.
+- `screenshot.png` (1200x900), captured from the Business Home demo pattern.
+- Real SVG icons for the header search and mobile menu triggers, replacing placeholder circles.
+
+- `languages/kivora.pot` translation template covering all 266 strings.
+- Release packaging via `bin/package.php` (`npm run package`): builds a clean, dependency-free ZIP under the `kivora-theme` slug and fails if a required file is missing.
+- Development scaffolding: `package.json`, `.wp-env.json`, `.editorconfig`, `.gitignore`.
+- Plugin compatibility layer: SEO plugins suppress the theme's duplicate structured data, and page-builder-owned posts drop the sidebar and reading-width cap.
+- `rtl.css`, loaded automatically by WordPress in right-to-left locales.
+- Custom logo support, and core's `comment-reply` script on singular views with threading enabled.
+
+### Changed
+
+- Darkened the `success` (`#15803D`) and `warning` (`#B45309`) palette colors so
+  every token pair meets WCAG AA contrast; the previous values failed at 3.3:1
+  and 3.2:1 on white.
+- Form-control styles are wrapped in `:where()` so they carry no specificity and
+  form plugins' own CSS wins without a compatibility shim.
+- `style.css` tags now describe only features the theme actually ships:
+  dropped `full-site-editing` (the theme is classic/hybrid and has no block
+  templates) and `accessibility-ready` (its review checklist has not been run
+  yet); added `block-styles`, `style-variations`, `footer-widgets`,
+  `full-width-template`, `theme-options`, `left-sidebar`, `right-sidebar`,
+  `one-column`, `two-columns`, and `wide-blocks`.
+
+### Fixed
+
+- The blog index rendered no `h1` at all, leaving the page without a top-level
+  heading; it now uses the posts page's title.
+- Post card thumbnail links had no accessible name when a post had no featured
+  image, because the link's only content was an empty-alt placeholder image.
+  They are now marked as decorative duplicates of the adjacent title link.
+- `composer.json` declared a `psr-4` autoload map that the theme's
+  `class-{name}.php` file naming cannot satisfy, so Composer skipped every class
+  with a warning. Replaced with a classmap.
+- `custom-logo` was advertised in `style.css` and `the_custom_logo()` was called
+  in the header, but `add_theme_support( 'custom-logo' )` was never declared, so
+  the Customizer offered no way to set a logo.
+- `threaded-comments` was advertised but core's `comment-reply` script was never
+  enqueued, leaving the "Reply" links inert.
+
+- The site header and footer were constrained to the 720px reading width while
+  content templates use the 1200px wide width, so branding and navigation did
+  not line up with the content below them on any page.
+- Search results and archives passed `get_post_type()` to the loop template
+  part, which resolved to `content-page.php` and printed entire page bodies —
+  including full-width patterns — inside the results grid, overflowing the
+  viewport horizontally.
+- Posts whose author account is missing (`post_author` of 0, common in
+  imported content) rendered an author link with no text, which has no
+  accessible name (WCAG 2.1 SC 2.4.4). The author is now omitted entirely
+  when it cannot be resolved.
+
+### Changed
+
+- Design tokens now match the v1 spec tables exactly: the color palette
+  (`primary`, `secondary`, `foreground`, `background`, `border-muted`,
+  `success`, `error`, `warning`), the 8-step spacing scale (`xxs`–`huge`),
+  and the major-third type scale (`small`, `base`, `h6`–`h1`) with fluid
+  sizing. CSS custom-property aliases were renamed to match.
+- `theme.json` gained `blockGap`, link/button/heading element styles, and
+  radius/border/transition custom tokens.
+- Core's default font-size and spacing presets are disabled
+  (`defaultFontSizes` / `defaultSpacingSizes`), so the editor offers only the
+  theme's token scales. This also stops WordPress from silently dropping the
+  theme's `small` font size, whose slug collides with a core default.

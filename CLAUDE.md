@@ -1,0 +1,142 @@
+# Kivora — project memory
+
+Everything a fresh session needs to continue this theme without re-deriving it.
+This file is loaded automatically; keep it current when a decision changes.
+
+- **Detailed state:** `docs/v1-progress.md` (what is left and why)
+- **Shipped history:** `CHANGELOG.md`
+- **Specification (source of truth):** `C:\github\theme-spec`
+- **Verification scripts:** `tests/README.md`
+
+---
+
+## Where things are
+
+| Thing | Path |
+|---|---|
+| Working directory | `C:\xampp\htdocs\kivora\wp-content\themes\Kivora` |
+| Local site | `http://localhost/kivora/` (XAMPP) |
+| Release ZIP | `..\kivora-build\kivora-theme-1.0.0.zip` |
+| Spec repo | `C:\github\theme-spec` |
+| Playwright | `C:\Users\88018\playwright-tools\` |
+
+The folder is `Kivora` but the **WordPress.org slug is `kivora-theme`**
+(`theme-spec-lekhar-niyom.md` §3). `bin/package.php` packages into a
+`kivora-theme/` folder. The local folder is not renamed only because that would
+deactivate the theme on this install.
+
+---
+
+## Scope rule — read before starting anything
+
+**v1 only.** No v2 work (dark mode, WooCommerce, 50+ demos, advanced
+customization) until v1 is complete *and approved* by WordPress.org —
+`07-ai-and-roadmap/01-project-roadmap.md` §2, `02-ai-development-rules.md` §8.
+
+Also: **no new npm/composer packages without explicit approval**
+(`02-ai-development-rules.md` §3).
+
+---
+
+## Current status — v1 is feature-complete (2026-08-15)
+
+All 12 planned steps are done. Verified at the last pass:
+
+- PHPCS (WordPress-Extra): **0 errors, 0 warnings** across 68 files
+- WordPress.org review checks: **0 failures**
+- Accessibility: 6 page types pass; keyboard checks pass; `accessibility-ready`
+  tag is earned and restored
+- WCAG AA contrast: all 8 palettes
+- RTL, visual (desktop + mobile): pass
+- Counts: 18 patterns · 7 style variations · 3 page templates · 12 services
+
+### Remaining before submission — needs a human
+
+1. **Manual screen-reader pass** (NVDA/VoiceOver). Automated checks cannot judge
+   announcement quality, and the accessibility-ready review is done by a person.
+2. **Official Theme Check plugin.** `tests/theme-check.php` covers the documented
+   requirements; reviewers run the plugin, which may flag more.
+3. **Fresh WordPress install + Theme Unit Test data.**
+
+Spec fold-back is **done** (2026-08-17): the five inconsistencies found while
+implementing are corrected in `C:\github\theme-spec`, and the reasoning is
+recorded in `docs/v1-progress.md`. Spec and theme now agree.
+
+---
+
+## Architecture facts that are easy to get wrong
+
+- **Autoloader is hand-written** in `functions.php`, not Composer. Themes on
+  WordPress.org ship without `vendor/`. `Kivora\Assets\Manager` →
+  `inc/classes/class-assets-manager.php` (namespace segments hyphenated,
+  lowercased, flattened into one folder).
+- **Composer uses `classmap`, not `psr-4`.** PSR-4 cannot express the
+  `class-{name}.php` convention and was silently skipping all 12 classes.
+  Composer is dev-only (PHPCS); it must never be required to run the theme.
+- **Every service exposes `boot()`** and is registered in the `$kivora_services`
+  array in `functions.php`.
+- **Hook format is `kivora/{location}/{action}`** (`02-naming-conventions.md` §4).
+  This conflicts with WPCS `ValidHookName`, which is excluded in
+  `phpcs.xml.dist` for that reason. The spec wins — do not "fix" the hooks.
+- **No build step, deliberately.** The spec's Vite/PostCSS pipeline
+  (`07-build-system.md` §2) was not adopted: CSS is hand-written modern CSS, JS
+  is native ES modules via `wp_enqueue_script_module()`, and both ship
+  as-authored. Rationale and the migration path are in `docs/v1-progress.md`.
+- **Form controls use `:where()`** so plugin CSS wins with zero specificity — no
+  form-plugin shim needed.
+- **Compatibility layer** loads `inc/compatibility/{key}.php` only when a plugin
+  constant is detected (SEO plugins suppress the theme's JSON-LD; page builders
+  drop the sidebar only on posts they actually own).
+- **Intentionally empty folders:** `parts/` (classic/hybrid theme, no block
+  templates — `full-site-editing` tag was deliberately dropped),
+  `inc/compatibility/` scaffolding, `assets/fonts/` (system fonts only),
+  `inc/customizer/`, `template-parts/layouts/`.
+- **Text domain is `kivora`.** Never use the `_()` shorthand. Regenerate the POT
+  whenever strings change: `npm run i18n`.
+
+---
+
+## Verifying changes
+
+```
+npm run check          # all PHP + visual + a11y checks
+composer lint:php      # PHPCS, WordPress-Extra
+php bin/package.php    # build the release ZIP
+```
+
+**Do not trust markup assertions alone.** Several real bugs (an empty author
+link, a header/content misalignment, a search-results overflow) passed string
+checks and were caught only by looking at rendered pages.
+
+- **Templates:** bootstrap WordPress from the CLI and render in-process —
+  require `wp-load.php`, build a `WP_Query`, assign it to both
+  `$GLOBALS['wp_the_query']` and `$GLOBALS['wp_query']`, set `$GLOBALS['post']`,
+  then include the resolved template. One fresh process per case.
+- **Visuals:** screenshot at 1440x900 and 390x844, assert
+  `scrollWidth - clientWidth === 0`, and actually look at the images.
+- **Permalinks:** this install uses PATHINFO, so URLs look like
+  `http://localhost/kivora/index.php/about/`. Programmatically created content
+  404s until rewrite rules are flushed; `?pagename=slug` is the fallback.
+- **Test data:** create it programmatically and delete it with
+  `wp_delete_post( $id, true )` in the same script.
+
+---
+
+## Decisions already made (do not re-open without asking)
+
+- **`success` / `warning` colours differ from the spec.** The spec's values fail
+  the AA contrast rule the same document mandates, so darker values ship:
+  `success #15803D`, `warning #B45309`. `06-color-system.md` §3 has been updated
+  to match.
+- **`primary` is `#1E3A5F`** (the spec value), not the earlier `#2451ff`.
+- **`full-site-editing` tag dropped**, `accessibility-ready` restored after the
+  checklist actually ran and two real defects were fixed.
+- **`bin/` and `tests/` are dev tooling** — excluded from the release ZIP and
+  from PHPCS.
+
+---
+
+## Working language
+
+The maintainer writes in Bengali (and Banglish); reply in Bengali. Code,
+comments, commit messages, and documentation stay in English.

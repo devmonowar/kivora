@@ -1,0 +1,121 @@
+<?php
+/**
+ * Live search: REST endpoint + config data for the header search modal
+ * (04-content-areas/08-search-system.md §7).
+ *
+ * @package Kivora
+ */
+
+namespace Kivora\Search;
+
+use WP_Query;
+use WP_REST_Request;
+use WP_REST_Response;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Manager
+ *
+ * Referenced as Kivora\Search\Manager, per the Kivora\{Area}\{Name}
+ * namespace pattern (02-naming-conventions.md §12).
+ */
+class Manager {
+
+	const MAX_RESULTS = 5;
+
+	/**
+	 * Boot: register the REST route and print the JS config, both gated
+	 * on the "Enable Live Search (Ajax)" Customizer setting.
+	 */
+	public function boot(): void {
+		if ( ! \Kivora\Theme_Settings::get( 'live_search_enabled' ) ) {
+			return;
+		}
+
+		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
+		add_action( 'wp_footer', array( $this, 'print_config' ) );
+	}
+
+	/**
+	 * Register the `kivora/v1/search` REST route.
+	 */
+	public function register_routes(): void {
+		register_rest_route(
+			'kivora/v1',
+			'/search',
+			array(
+				'methods'             => 'GET',
+				'callback'            => array( $this, 'handle_search' ),
+				'permission_callback' => '__return_true',
+				'args'                => array(
+					's' => array(
+						'type'              => 'string',
+						'required'          => true,
+						'sanitize_callback' => 'sanitize_text_field',
+					),
+				),
+			)
+		);
+	}
+
+	/**
+	 * Search callback: returns up to MAX_RESULTS published posts matching
+	 * the query, shaped for the live-search results list.
+	 *
+	 * @param WP_REST_Request $request The REST request.
+	 * @return WP_REST_Response
+	 */
+	public function handle_search( WP_REST_Request $request ): WP_REST_Response {
+		$search_term = trim( (string) $request->get_param( 's' ) );
+
+		if ( '' === $search_term ) {
+			return new WP_REST_Response( array( 'results' => array() ) );
+		}
+
+		$query = new WP_Query(
+			array(
+				's'              => $search_term,
+				'post_type'      => 'post',
+				'post_status'    => 'publish',
+				'posts_per_page' => self::MAX_RESULTS,
+				'no_found_rows'  => true,
+			)
+		);
+
+		$results = array();
+
+		foreach ( $query->posts as $post ) {
+			$results[] = array(
+				'title'     => get_the_title( $post ),
+				'permalink' => get_permalink( $post ),
+				'excerpt'   => wp_trim_words( wp_strip_all_tags( get_the_excerpt( $post ) ), 12 ),
+			);
+		}
+
+		return new WP_REST_Response( array( 'results' => $results ) );
+	}
+
+	/**
+	 * Print the REST URL as a JSON data block the live-search JS module
+	 * reads via document.getElementById() - main.js is a native ES module
+	 * (wp_enqueue_script_module()), so wp_localize_script() doesn't apply
+	 * and there is no existing localization pattern in this theme to
+	 * follow instead.
+	 */
+	public function print_config(): void {
+		wp_print_inline_script_tag(
+			wp_json_encode(
+				array(
+					'endpoint' => esc_url_raw( rest_url( 'kivora/v1/search' ) ),
+				)
+			),
+			array(
+				'type' => 'application/json',
+				'id'   => 'kivora-live-search-config',
+			)
+		);
+	}
+}

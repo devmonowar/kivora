@@ -1,0 +1,186 @@
+<?php
+/**
+ * Frontend asset registration and conditional enqueueing.
+ *
+ * @package Kivora
+ */
+
+namespace Kivora\Assets;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Manager
+ *
+ * Referenced as Kivora\Assets\Manager, per the Kivora\{Area}\{Name}
+ * namespace pattern (02-naming-conventions.md §12).
+ */
+class Manager {
+
+	/**
+	 * Boot: hook asset registration into WordPress.
+	 */
+	public function boot(): void {
+		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_global_assets' ) );
+		add_action( 'wp_head', array( $this, 'print_js_detection' ), 0 );
+	}
+
+	/**
+	 * Swap the <html> no-js class for js, before anything renders.
+	 *
+	 * Printed through wp_head rather than written into header.php so a child
+	 * theme or plugin can remove it with remove_action(); the WordPress.org
+	 * review flags literal <script> tags in template files for exactly that
+	 * reason. It must stay inline and un-deferred — the class has to be correct
+	 * before the first paint, so an external file would flash the no-js state.
+	 */
+	public function print_js_detection(): void {
+		wp_print_inline_script_tag(
+			"document.documentElement.classList.replace( 'no-js', 'js' );"
+		);
+	}
+
+	/**
+	 * Enqueue global and conditional front-end assets.
+	 *
+	 * Component CSS is enqueued here — rather than from inside the
+	 * template part itself — because template parts render in the body
+	 * after wp_head() has already printed the style queue; gating each
+	 * wp_enqueue_style() call behind the relevant conditional tag still
+	 * satisfies "load only when the component is present on the current
+	 * page" (04-css-architecture.md §5) while keeping styles reliably in
+	 * <head>.
+	 */
+	public function enqueue_global_assets(): void {
+		wp_enqueue_style(
+			'kivora-global',
+			KIVORA_THEME_URI . '/assets/css/global.css',
+			array(),
+			KIVORA_VERSION
+		);
+
+		// The header (branding, nav, search trigger) renders on every
+		// page, so it is enqueued unconditionally.
+		wp_enqueue_style(
+			'kivora-header',
+			KIVORA_THEME_URI . '/assets/css/components/header.css',
+			array( 'kivora-global' ),
+			KIVORA_VERSION
+		);
+
+		// The footer also renders on every page.
+		wp_enqueue_style(
+			'kivora-footer',
+			KIVORA_THEME_URI . '/assets/css/components/footer.css',
+			array( 'kivora-global' ),
+			KIVORA_VERSION
+		);
+
+		// Entry body, pagination, comments, and form controls: every template
+		// except the pure blog grid renders at least one of these.
+		wp_enqueue_style(
+			'kivora-content',
+			KIVORA_THEME_URI . '/assets/css/components/content.css',
+			array( 'kivora-global' ),
+			KIVORA_VERSION
+		);
+
+		// The Post Card grid only renders on the blog index, archives,
+		// and search results (04-content-areas/04-blog-system.md §3).
+		if ( is_home() || is_archive() || is_search() ) {
+			wp_enqueue_style(
+				'kivora-post-card',
+				KIVORA_THEME_URI . '/assets/css/components/post-card.css',
+				array( 'kivora-global' ),
+				KIVORA_VERSION
+			);
+		}
+
+		// Tags, sharing, author bio, and related posts only render on a
+		// single post (04-content-areas/06-single-post-system.md §2).
+		if ( is_singular( 'post' ) ) {
+			wp_enqueue_style(
+				'kivora-single',
+				KIVORA_THEME_URI . '/assets/css/components/single.css',
+				array( 'kivora-global' ),
+				KIVORA_VERSION
+			);
+		}
+
+		// Widget styling is only needed when a widget area actually renders:
+		// the main sidebar, the optional content areas, or a footer column
+		// (04-content-areas/11-widget-system.md §7 "Conditional Enqueue").
+		if ( $this->has_widgets() ) {
+			wp_enqueue_style(
+				'kivora-sidebar',
+				KIVORA_THEME_URI . '/assets/css/components/sidebar.css',
+				array( 'kivora-global' ),
+				KIVORA_VERSION
+			);
+		}
+
+		/*
+		 * Threaded replies need core's comment-reply script to move the form
+		 * under the comment being answered; without it the "Reply" links are
+		 * inert and the threaded-comments tag in style.css is not honoured.
+		 */
+		if ( is_singular() && comments_open() && get_option( 'thread_comments' ) ) {
+			wp_enqueue_script( 'comment-reply' );
+		}
+
+		$this->add_page_background_style();
+
+		wp_enqueue_script_module(
+			'kivora-main',
+			KIVORA_THEME_URI . '/assets/js/main.js',
+			array(),
+			KIVORA_VERSION
+		);
+	}
+
+	/**
+	 * Apply a page's background-color override
+	 * (04-content-areas/07-page-system.md §4).
+	 *
+	 * Printed through wp_add_inline_style() rather than a style attribute on
+	 * <body> so the value stays in the stylesheet layer and no inline styles
+	 * appear in the markup (12-design-system.md §12).
+	 */
+	private function add_page_background_style(): void {
+		$color = \Kivora\Page\Settings::get( \Kivora\Page\Settings::META_BACKGROUND );
+
+		if ( ! $color ) {
+			return;
+		}
+
+		$color = sanitize_hex_color( (string) $color );
+
+		if ( ! $color ) {
+			return;
+		}
+
+		wp_add_inline_style(
+			'kivora-global',
+			sprintf( 'body.kivora-has-page-background{background-color:%s;}', $color )
+		);
+	}
+
+	/**
+	 * Whether any widget area renders on the current request.
+	 *
+	 * @return bool
+	 */
+	private function has_widgets(): bool {
+		if ( \Kivora\Sidebar\Manager::is_active() ) {
+			return true;
+		}
+
+		if ( is_active_sidebar( 'before-content' ) || is_active_sidebar( 'after-content' ) ) {
+			return true;
+		}
+
+		return (bool) \Kivora\Footer\Manager::get_active_columns();
+	}
+}

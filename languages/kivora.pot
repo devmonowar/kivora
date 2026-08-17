@@ -1,0 +1,1317 @@
+# Copyright (C) 2026 Kivora Team
+# This file is distributed under the GPL v2 or later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Kivora 1.0.0\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/theme/Kivora\n"
+"Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
+"Language-Team: LANGUAGE <LL@li.org>\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"POT-Creation-Date: 2026-08-14T18:51:09+02:00\n"
+"PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
+"X-Generator: WP-CLI 2.12.0\n"
+"X-Domain: kivora\n"
+
+#. Theme Name of the theme
+#: style.css
+msgid "Kivora"
+msgstr ""
+
+#. Theme URI of the theme
+#. Author URI of the theme
+#: style.css
+msgid "https://github.com/kivora-theme"
+msgstr ""
+
+#. Description of the theme
+#: style.css
+msgid "Kivora (Verixa) is a world-class, lightweight, modern, and professional WordPress theme. It is 100% free and open source."
+msgstr ""
+
+#. Author of the theme
+#: style.css
+msgid "Kivora Team"
+msgstr ""
+
+#: 404.php:21
+msgid "Page Not Found"
+msgstr ""
+
+#: 404.php:22
+msgid "The page you are looking for does not exist. Try a search instead."
+msgstr ""
+
+#. translators: %s: comment count.
+#: comments.php:22
+#, php-format
+msgid "%s Comment"
+msgid_plural "%s Comments"
+msgstr[0] ""
+msgstr[1] ""
+
+#: comments.php:46
+msgid "Comments are closed."
+msgstr ""
+
+#: header.php:23
+msgid "Skip to content"
+msgstr ""
+
+#: inc/classes/class-blocks-pattern-registry.php:44
+msgid "Kivora: Headers"
+msgstr ""
+
+#: inc/classes/class-blocks-pattern-registry.php:45
+msgid "Kivora: Hero Sections"
+msgstr ""
+
+#: inc/classes/class-blocks-pattern-registry.php:46
+msgid "Kivora: Content"
+msgstr ""
+
+#: inc/classes/class-blocks-pattern-registry.php:47
+msgid "Kivora: Call to Action"
+msgstr ""
+
+#: inc/classes/class-blocks-pattern-registry.php:48
+msgid "Kivora: Footers"
+msgstr ""
+
+#: inc/classes/class-blocks-pattern-registry.php:49
+msgid "Kivora: Full Pages"
+msgstr ""
+
+#: inc/classes/class-blocks-style-registry.php:43
+msgid "Plain"
+msgstr ""
+
+#: inc/classes/class-blocks-style-registry.php:61
+msgid "Card"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:46
+msgid "Kivora Options"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:69
+msgid "Single Post"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:76
+msgid "Show Reading Time"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:77
+msgid "Adds an estimated reading time to the post meta."
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:80
+msgid "Show Author Bio"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:81
+msgid "Only appears for authors who have filled in their profile biography."
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:84
+msgid "Show Related Posts"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:85
+msgid "Up to three posts from the same category, topped up by shared tags."
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:88
+msgid "Show Share Links"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:89
+msgid "Plain links with no third-party scripts or tracking."
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:145
+msgid "Header"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:155
+msgid "Header Layout"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:156
+msgid "Only \"Standard\" is implemented in v1; other layouts are reserved for a future release."
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:159
+msgid "Standard (Logo Left, Menu Right)"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:160
+msgid "Centered"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:161
+msgid "Stacked"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:172
+msgid "Sticky Header"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:183
+msgid "Transparent Header"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:184
+msgid "Overlays the header on top of the content below it, e.g. a hero image; text/icon colors flip for legibility."
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:201
+msgid "Blog"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:211
+msgid "Show Excerpt"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:222
+msgid "Excerpt Length (words)"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:237
+msgid "Show Post Meta (date, author)"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:254
+msgid "Search"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:264
+msgid "Search Trigger Style"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:265
+msgid "Only \"Modal\" is implemented in v1."
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:268
+msgid "Modal"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:269
+msgid "Inline"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:280
+msgid "Enable Live Search (Ajax)"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:281
+msgid "Shows matching posts in the search modal as you type, via a REST endpoint."
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:299
+msgid "Sidebar & Widgets"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:309
+msgid "Sidebar Layout"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:310
+msgid "Where the Main Sidebar appears on posts, archives, and search results."
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:313
+#: inc/classes/class-customizer-manager.php:330
+#: inc/classes/class-page-settings.php:126
+msgid "Right"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:314
+#: inc/classes/class-customizer-manager.php:331
+#: inc/classes/class-page-settings.php:127
+msgid "Left"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:315
+#: inc/classes/class-customizer-manager.php:332
+msgid "No Sidebar"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:326
+msgid "Sidebar Layout on Single Posts & Pages"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:329
+msgid "Same as above"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:343
+msgid "Sticky Sidebar"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:344
+msgid "Keeps the sidebar in view while the content scrolls, on screens wide enough to show both columns."
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:355
+msgid "Show Widget Titles"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:356
+msgid "When off, widget titles are hidden visually but stay available to screen readers."
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:376
+#: template-parts/footer/footer-default.php:29
+msgid "Footer"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:386
+msgid "Copyright Text"
+msgstr ""
+
+#: inc/classes/class-customizer-manager.php:387
+msgid "Leave empty for the default. {year} is replaced with the current year and {site_name} with your site title."
+msgstr ""
+
+#. translators: %d: footer column number.
+#: inc/classes/class-footer-manager.php:55
+#, php-format
+msgid "Footer Column %d"
+msgstr ""
+
+#: inc/classes/class-footer-manager.php:59
+msgid "Footer widget column. Empty columns are skipped, so the footer grid adapts to how many you use."
+msgstr ""
+
+#. translators: 1: current year placeholder, 2: site name placeholder. Keep {year} and {site_name} untranslated.
+#: inc/classes/class-footer-manager.php:98
+msgid "&copy; {year} {site_name}. All rights reserved."
+msgstr ""
+
+#: inc/classes/class-navigation-walker.php:43
+msgid "Expand submenu"
+msgstr ""
+
+#: inc/classes/class-page-settings.php:103
+msgid "Kivora Page Layout"
+msgstr ""
+
+#: inc/classes/class-page-settings.php:125
+msgid "Use the Customizer setting"
+msgstr ""
+
+#: inc/classes/class-page-settings.php:128
+msgid "No sidebar"
+msgstr ""
+
+#: inc/classes/class-page-settings.php:134
+msgid "Hide the page title"
+msgstr ""
+
+#: inc/classes/class-page-settings.php:139
+#: template-parts/sidebar/sidebar-default.php:19
+msgid "Sidebar"
+msgstr ""
+
+#: inc/classes/class-page-settings.php:152
+msgid "Transparent header"
+msgstr ""
+
+#: inc/classes/class-page-settings.php:157
+msgid "Background color"
+msgstr ""
+
+#: inc/classes/class-page-settings.php:161
+msgid "Reset to theme default"
+msgstr ""
+
+#: inc/classes/class-post-manager.php:166
+msgid "Share on Facebook"
+msgstr ""
+
+#: inc/classes/class-post-manager.php:170
+msgid "Share on X"
+msgstr ""
+
+#: inc/classes/class-post-manager.php:174
+msgid "Share on LinkedIn"
+msgstr ""
+
+#: inc/classes/class-post-manager.php:178
+msgid "Share by email"
+msgstr ""
+
+#: inc/classes/class-sidebar-manager.php:54
+msgid "Main Sidebar"
+msgstr ""
+
+#: inc/classes/class-sidebar-manager.php:56
+msgid "Appears beside the content on posts, archives, and search results."
+msgstr ""
+
+#: inc/classes/class-sidebar-manager.php:62
+msgid "Before Content"
+msgstr ""
+
+#: inc/classes/class-sidebar-manager.php:64
+msgid "Renders above the content area — useful for notices or announcements."
+msgstr ""
+
+#: inc/classes/class-sidebar-manager.php:70
+msgid "After Content"
+msgstr ""
+
+#: inc/classes/class-sidebar-manager.php:72
+msgid "Renders below the content area."
+msgstr ""
+
+#: inc/classes/class-theme-manager.php:72
+msgid "Primary Menu"
+msgstr ""
+
+#: inc/classes/class-theme-manager.php:73
+msgid "Footer Menu"
+msgstr ""
+
+#. translators: %s: post author name.
+#: inc/helpers/template-tags.php:146
+#, php-format
+msgid "By %s"
+msgstr ""
+
+#. translators: %s: number of minutes.
+#: inc/helpers/template-tags.php:165
+#, php-format
+msgid "%s min read"
+msgid_plural "%s min read"
+msgstr[0] ""
+msgstr[1] ""
+
+#: patterns/content-about-media-text.php
+msgctxt "Pattern title"
+msgid "Content: About with Image"
+msgstr ""
+
+#: patterns/content-about-media-text.php
+msgctxt "Pattern description"
+msgid "An image beside a short \"about us\" introduction."
+msgstr ""
+
+#: patterns/content-about-media-text.php:26
+msgctxt "Sample section heading"
+msgid "A small studio with a long memory"
+msgstr ""
+
+#: patterns/content-about-media-text.php:30
+msgctxt "Sample section text"
+msgid "We have been building for the web since before responsive design had a name. That history shows up as restraint: fewer moving parts, clearer handover notes, and sites that survive their third redesign."
+msgstr ""
+
+#: patterns/content-about-media-text.php:34
+msgctxt "Sample section text"
+msgid "Most of our work starts as a conversation. Tell us what is not working and we will tell you honestly whether we are the right people to fix it."
+msgstr ""
+
+#: patterns/content-faq.php
+msgctxt "Pattern title"
+msgid "Content: Frequently Asked Questions"
+msgstr ""
+
+#: patterns/content-faq.php
+msgctxt "Pattern description"
+msgid "Collapsible question-and-answer pairs built on the core Details block."
+msgstr ""
+
+#: patterns/content-faq.php:19
+msgctxt "Sample FAQ question"
+msgid "Do I need a page builder plugin?"
+msgstr ""
+
+#: patterns/content-faq.php:20
+msgctxt "Sample FAQ answer"
+msgid "No. Every layout in this theme is built from core WordPress blocks, so the block editor is the only tool you need."
+msgstr ""
+
+#: patterns/content-faq.php:23
+msgctxt "Sample FAQ question"
+msgid "Can I change the colors and fonts?"
+msgstr ""
+
+#: patterns/content-faq.php:24
+msgctxt "Sample FAQ answer"
+msgid "Yes. Colors, spacing, and type sizes are design tokens you can edit in the Styles panel — every pattern picks the change up automatically."
+msgstr ""
+
+#: patterns/content-faq.php:27
+msgctxt "Sample FAQ question"
+msgid "Will this work with my existing content?"
+msgstr ""
+
+#: patterns/content-faq.php:28
+msgctxt "Sample FAQ answer"
+msgid "It should. The theme follows the standard WordPress template hierarchy and styles core blocks, classic content, and widgets alike."
+msgstr ""
+
+#: patterns/content-faq.php:31
+msgctxt "Sample FAQ question"
+msgid "Is anything held back for a paid version?"
+msgstr ""
+
+#: patterns/content-faq.php:32
+msgctxt "Sample FAQ answer"
+msgid "No. There is no pro tier and no upgrade prompts — the whole theme is free and GPL-licensed."
+msgstr ""
+
+#: patterns/content-faq.php:40
+msgctxt "Sample section heading"
+msgid "Questions we hear often"
+msgstr ""
+
+#: patterns/content-features-3col.php
+msgctxt "Pattern title"
+msgid "Content: Three Feature Columns"
+msgstr ""
+
+#: patterns/content-features-3col.php
+msgctxt "Pattern description"
+msgid "Three short feature descriptions side by side."
+msgstr ""
+
+#: patterns/content-features-3col.php:19
+msgctxt "Sample feature title"
+msgid "Fast by default"
+msgstr ""
+
+#: patterns/content-features-3col.php:20
+msgctxt "Sample feature text"
+msgid "No frameworks, no bundled libraries. Pages ship the markup they need and nothing more."
+msgstr ""
+
+#: patterns/content-features-3col.php:23
+msgctxt "Sample feature title"
+msgid "Accessible from day one"
+msgstr ""
+
+#: patterns/content-features-3col.php:24
+msgctxt "Sample feature text"
+msgid "Keyboard navigation, visible focus, and semantic landmarks are built in rather than bolted on."
+msgstr ""
+
+#: patterns/content-features-3col.php:27
+msgctxt "Sample feature title"
+msgid "Yours to change"
+msgstr ""
+
+#: patterns/content-features-3col.php:28
+msgctxt "Sample feature text"
+msgid "Every color, size, and spacing step is a design token you can edit in one place."
+msgstr ""
+
+#: patterns/content-features-3col.php:36
+msgctxt "Sample section heading"
+msgid "Everything you need, nothing you don&#8217;t"
+msgstr ""
+
+#: patterns/content-latest-posts.php
+msgctxt "Pattern title"
+msgid "Content: Latest Posts"
+msgstr ""
+
+#: patterns/content-latest-posts.php
+msgctxt "Pattern description"
+msgid "The three most recent posts in a card grid, with a link to the full archive."
+msgstr ""
+
+#: patterns/content-latest-posts.php:21
+msgctxt "Sample section heading"
+msgid "Latest writing"
+msgstr ""
+
+#: patterns/content-services-grid.php
+msgctxt "Pattern title"
+msgid "Content: Services Grid"
+msgstr ""
+
+#: patterns/content-services-grid.php
+msgctxt "Pattern description"
+msgid "A four-card grid describing what a business offers."
+msgstr ""
+
+#: patterns/content-services-grid.php:19
+msgctxt "Sample service title"
+msgid "Strategy"
+msgstr ""
+
+#: patterns/content-services-grid.php:20
+msgctxt "Sample service text"
+msgid "We start with the question behind the project, then decide what is actually worth building."
+msgstr ""
+
+#: patterns/content-services-grid.php:23
+msgctxt "Sample service title"
+msgid "Design"
+msgstr ""
+
+#: patterns/content-services-grid.php:24
+msgctxt "Sample service text"
+msgid "Interfaces that stay legible at every size, on every connection, for every visitor."
+msgstr ""
+
+#: patterns/content-services-grid.php:27
+msgctxt "Sample service title"
+msgid "Development"
+msgstr ""
+
+#: patterns/content-services-grid.php:28
+msgctxt "Sample service text"
+msgid "Standards-based front-end work you can hand to any developer a year from now."
+msgstr ""
+
+#: patterns/content-services-grid.php:31
+msgctxt "Sample service title"
+msgid "Support"
+msgstr ""
+
+#: patterns/content-services-grid.php:32
+msgctxt "Sample service text"
+msgid "Updates, monitoring, and a person who answers when something needs attention."
+msgstr ""
+
+#: patterns/content-services-grid.php:40
+msgctxt "Sample section heading"
+msgid "What we do"
+msgstr ""
+
+#: patterns/content-stats.php
+msgctxt "Pattern title"
+msgid "Content: Statistics Row"
+msgstr ""
+
+#: patterns/content-stats.php
+msgctxt "Pattern description"
+msgid "Four headline numbers with short labels."
+msgstr ""
+
+#: patterns/content-stats.php:19
+msgctxt "Sample statistic value"
+msgid "12 yrs"
+msgstr ""
+
+#: patterns/content-stats.php:20
+msgctxt "Sample statistic label"
+msgid "Building for the web"
+msgstr ""
+
+#: patterns/content-stats.php:23
+msgctxt "Sample statistic value"
+msgid "240+"
+msgstr ""
+
+#: patterns/content-stats.php:24
+msgctxt "Sample statistic label"
+msgid "Projects delivered"
+msgstr ""
+
+#: patterns/content-stats.php:27
+msgctxt "Sample statistic value"
+msgid "<50 KB"
+msgstr ""
+
+#: patterns/content-stats.php:28
+msgctxt "Sample statistic label"
+msgid "Typical page weight"
+msgstr ""
+
+#: patterns/content-stats.php:31
+msgctxt "Sample statistic value"
+msgid "100/100"
+msgstr ""
+
+#: patterns/content-stats.php:32
+msgctxt "Sample statistic label"
+msgid "Average performance score"
+msgstr ""
+
+#: patterns/content-team.php
+msgctxt "Pattern title"
+msgid "Content: Team Members"
+msgstr ""
+
+#: patterns/content-team.php
+msgctxt "Pattern description"
+msgid "Three team members with a photo, name, and role."
+msgstr ""
+
+#: patterns/content-team.php:21
+msgctxt "Sample team member name"
+msgid "A. Rahman"
+msgstr ""
+
+#: patterns/content-team.php:22
+msgctxt "Sample team member role"
+msgid "Principal, strategy"
+msgstr ""
+
+#: patterns/content-team.php:25
+msgctxt "Sample team member name"
+msgid "J. Okonkwo"
+msgstr ""
+
+#: patterns/content-team.php:26
+msgctxt "Sample team member role"
+msgid "Design lead"
+msgstr ""
+
+#: patterns/content-team.php:29
+msgctxt "Sample team member name"
+msgid "M. Lindqvist"
+msgstr ""
+
+#: patterns/content-team.php:30
+msgctxt "Sample team member role"
+msgid "Front-end engineering"
+msgstr ""
+
+#: patterns/content-team.php:38
+msgctxt "Sample section heading"
+msgid "The people you will work with"
+msgstr ""
+
+#: patterns/content-testimonials.php
+msgctxt "Pattern title"
+msgid "Content: Testimonials"
+msgstr ""
+
+#: patterns/content-testimonials.php
+msgctxt "Pattern description"
+msgid "Three short client quotes in a row."
+msgstr ""
+
+#: patterns/content-testimonials.php:19
+msgctxt "Sample testimonial"
+msgid "They cut our page weight by two thirds and our bounce rate followed it down."
+msgstr ""
+
+#: patterns/content-testimonials.php:20
+msgctxt "Sample testimonial attribution"
+msgid "Operations lead, logistics company"
+msgstr ""
+
+#: patterns/content-testimonials.php:23
+msgctxt "Sample testimonial"
+msgid "The handover documentation was better than what our previous agency shipped as a product."
+msgstr ""
+
+#: patterns/content-testimonials.php:24
+msgctxt "Sample testimonial attribution"
+msgid "Founder, design studio"
+msgstr ""
+
+#: patterns/content-testimonials.php:27
+msgctxt "Sample testimonial"
+msgid "Our editors stopped filing tickets. That is the highest praise I can give a redesign."
+msgstr ""
+
+#: patterns/content-testimonials.php:28
+msgctxt "Sample testimonial attribution"
+msgid "Managing editor, trade publication"
+msgstr ""
+
+#: patterns/content-testimonials.php:36
+msgctxt "Sample section heading"
+msgid "What clients say"
+msgstr ""
+
+#: patterns/cta-banner.php
+msgctxt "Pattern title"
+msgid "Call to Action: Banner"
+msgstr ""
+
+#: patterns/cta-banner.php
+msgctxt "Pattern description"
+msgid "A full-width band with a closing message and a single button."
+msgstr ""
+
+#: patterns/cta-banner.php:21
+msgctxt "Sample call to action heading"
+msgid "Have a project in mind?"
+msgstr ""
+
+#: patterns/cta-banner.php:25
+msgctxt "Sample call to action text"
+msgid "Tell us what you are working on. We reply to every message within two business days."
+msgstr ""
+
+#: patterns/cta-banner.php:31
+msgctxt "Sample button label"
+msgid "Get in touch"
+msgstr ""
+
+#: patterns/cta-newsletter.php
+msgctxt "Pattern title"
+msgid "Call to Action: Newsletter"
+msgstr ""
+
+#: patterns/cta-newsletter.php
+msgctxt "Pattern description"
+msgid "A bordered sign-up invitation. Drop your mailing-list plugin's form block inside it."
+msgstr ""
+
+#: patterns/cta-newsletter.php:23
+msgctxt "Sample newsletter heading"
+msgid "One email, once a month"
+msgstr ""
+
+#: patterns/cta-newsletter.php:27
+msgctxt "Sample newsletter text"
+msgid "New writing, useful links, and the occasional half-finished idea. Unsubscribe whenever you like."
+msgstr ""
+
+#: patterns/cta-newsletter.php:31
+msgctxt "Sample newsletter placeholder note"
+msgid "Replace this line with the sign-up form block from your mailing-list plugin."
+msgstr ""
+
+#: patterns/footer-columns.php
+msgctxt "Pattern title"
+msgid "Footer: Four Columns"
+msgstr ""
+
+#: patterns/footer-columns.php
+msgctxt "Pattern description"
+msgid "A four-column footer with link lists and a copyright line."
+msgstr ""
+
+#: patterns/footer-columns.php:19
+msgctxt "Sample footer column title"
+msgid "Services"
+msgstr ""
+
+#: patterns/footer-columns.php:21
+msgctxt "Sample footer link"
+msgid "Strategy"
+msgstr ""
+
+#: patterns/footer-columns.php:22
+msgctxt "Sample footer link"
+msgid "Design"
+msgstr ""
+
+#: patterns/footer-columns.php:23
+msgctxt "Sample footer link"
+msgid "Development"
+msgstr ""
+
+#: patterns/footer-columns.php:27
+msgctxt "Sample footer column title"
+msgid "Company"
+msgstr ""
+
+#: patterns/footer-columns.php:29
+msgctxt "Sample footer link"
+msgid "About"
+msgstr ""
+
+#: patterns/footer-columns.php:30
+msgctxt "Sample footer link"
+msgid "Careers"
+msgstr ""
+
+#: patterns/footer-columns.php:31
+msgctxt "Sample footer link"
+msgid "Contact"
+msgstr ""
+
+#: patterns/footer-columns.php:35
+msgctxt "Sample footer column title"
+msgid "Resources"
+msgstr ""
+
+#: patterns/footer-columns.php:37
+msgctxt "Sample footer link"
+msgid "Blog"
+msgstr ""
+
+#: patterns/footer-columns.php:38
+msgctxt "Sample footer link"
+msgid "Documentation"
+msgstr ""
+
+#: patterns/footer-columns.php:39
+msgctxt "Sample footer link"
+msgid "Support"
+msgstr ""
+
+#: patterns/footer-columns.php:43
+msgctxt "Sample footer column title"
+msgid "Legal"
+msgstr ""
+
+#: patterns/footer-columns.php:45
+msgctxt "Sample footer link"
+msgid "Privacy policy"
+msgstr ""
+
+#: patterns/footer-columns.php:46
+msgctxt "Sample footer link"
+msgid "Terms of service"
+msgstr ""
+
+#: patterns/footer-columns.php:47
+msgctxt "Sample footer link"
+msgid "Accessibility"
+msgstr ""
+
+#. translators: 1: current year, 2: site name.
+#: patterns/footer-columns.php:84
+#: patterns/footer-simple.php:23
+#, php-format
+msgctxt "Sample footer copyright"
+msgid "&copy; %1$s %2$s. All rights reserved."
+msgstr ""
+
+#: patterns/footer-simple.php
+msgctxt "Pattern title"
+msgid "Footer: Simple Centered"
+msgstr ""
+
+#: patterns/footer-simple.php
+msgctxt "Pattern description"
+msgid "A compact centered footer with the site title and a copyright line."
+msgstr ""
+
+#: patterns/header-simple.php
+msgctxt "Pattern title"
+msgid "Header: Site Title and Navigation"
+msgstr ""
+
+#: patterns/header-simple.php
+msgctxt "Pattern description"
+msgid "Site title on the left, navigation on the right."
+msgstr ""
+
+#: patterns/hero-main.php
+msgctxt "Pattern title"
+msgid "Hero: Centered Headline"
+msgstr ""
+
+#: patterns/hero-main.php
+msgctxt "Pattern description"
+msgid "A centered hero with a headline, supporting text, and two calls to action."
+msgstr ""
+
+#: patterns/hero-main.php:21
+msgctxt "Sample hero heading"
+msgid "Build a site that feels effortless"
+msgstr ""
+
+#: patterns/hero-main.php:25
+msgctxt "Sample hero text"
+msgid "A fast, accessible foundation for your business, portfolio, or publication — with nothing to configure before you start writing."
+msgstr ""
+
+#: patterns/hero-main.php:31
+msgctxt "Sample button label"
+msgid "Get started"
+msgstr ""
+
+#: patterns/hero-main.php:35
+msgctxt "Sample button label"
+msgid "See how it works"
+msgstr ""
+
+#: patterns/hero-minimal.php
+msgctxt "Pattern title"
+msgid "Hero: Minimal Introduction"
+msgstr ""
+
+#: patterns/hero-minimal.php
+msgctxt "Pattern description"
+msgid "A quiet, typography-led introduction for a blog, portfolio, or personal site."
+msgstr ""
+
+#: patterns/hero-minimal.php:21
+msgctxt "Sample eyebrow label"
+msgid "Writing &amp; notes"
+msgstr ""
+
+#: patterns/hero-minimal.php:25
+msgctxt "Sample hero heading"
+msgid "Notes on craft, tools, and the work in between"
+msgstr ""
+
+#: patterns/hero-minimal.php:29
+msgctxt "Sample hero text"
+msgid "Short essays published most weeks. No newsletter pop-ups, no tracking — just the writing."
+msgstr ""
+
+#: patterns/hero-split.php
+msgctxt "Pattern title"
+msgid "Hero: Split with Image"
+msgstr ""
+
+#: patterns/hero-split.php
+msgctxt "Pattern description"
+msgid "A two-column hero pairing an introduction with a supporting image."
+msgstr ""
+
+#: patterns/hero-split.php:27
+msgctxt "Sample hero heading"
+msgid "Design work that earns its keep"
+msgstr ""
+
+#: patterns/hero-split.php:31
+msgctxt "Sample hero text"
+msgid "We help small teams ship clear, fast websites — and keep them that way long after launch day."
+msgstr ""
+
+#: patterns/hero-split.php:37
+msgctxt "Sample button label"
+msgid "Start a project"
+msgstr ""
+
+#: patterns/page-blog-home.php
+msgctxt "Pattern title"
+msgid "Page: Blog & Portfolio Home"
+msgstr ""
+
+#: patterns/page-blog-home.php
+msgctxt "Pattern description"
+msgid "The complete Minimalist Blog homepage — a typographic introduction, recent posts, and a newsletter invitation."
+msgstr ""
+
+#: patterns/page-business-home.php
+msgctxt "Pattern title"
+msgid "Page: Business Home"
+msgstr ""
+
+#: patterns/page-business-home.php
+msgctxt "Pattern description"
+msgid "The complete Clean Corporate homepage — hero, features, services, about, testimonials, statistics, and a closing call to action."
+msgstr ""
+
+#. translators: %s: search query.
+#: search.php:22
+#, php-format
+msgid "Search Results for: %s"
+msgstr ""
+
+#: single.php:26
+msgid "Previous"
+msgstr ""
+
+#: single.php:27
+msgid "Next"
+msgstr ""
+
+#. translators: %s: author display name.
+#: template-parts/components/author-bio.php:40
+#, php-format
+msgid "View all posts by %s"
+msgstr ""
+
+#: template-parts/components/related-posts.php:25
+msgid "Related posts"
+msgstr ""
+
+#: template-parts/components/share-links.php:24
+msgid "Share this post"
+msgstr ""
+
+#: template-parts/components/share-links.php:25
+msgid "Share"
+msgstr ""
+
+#. translators: %s: number of posts by this author.
+#: template-parts/content/archive-header.php:34
+#, php-format
+msgid "%s post"
+msgid_plural "%s posts"
+msgstr[0] ""
+msgstr[1] ""
+
+#: template-parts/content/content-none.php:13
+msgid "Nothing Found"
+msgstr ""
+
+#: template-parts/content/content-none.php:14
+msgid "No content was found. Try a different search."
+msgstr ""
+
+#: template-parts/content/content-single.php:56
+msgid "Page"
+msgstr ""
+
+#: template-parts/content/content-single.php:56
+msgid "Pages:"
+msgstr ""
+
+#: template-parts/content/content-single.php:66
+msgid "Tags:"
+msgstr ""
+
+#: template-parts/header/header-default.php:19
+msgid "Primary"
+msgstr ""
+
+#: template-parts/header/header-default.php:42
+msgid "Toggle menu"
+msgstr ""
+
+#: template-parts/header/search-modal.php:24
+msgid "Search this site"
+msgstr ""
+
+#: template-parts/header/search-modal.php:29
+msgid "Close search"
+msgstr ""
+
+#: template-parts/header/search-trigger.php:19
+msgid "Open search"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Full Width (Stretched)"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Full Width"
+msgstr ""
+
+#. Template Name of the theme
+msgid "Landing Page"
+msgstr ""
+
+#: theme.json
+#: styles/editorial.json
+#: styles/forest.json
+#: styles/high-contrast.json
+#: styles/monochrome.json
+#: styles/slate-minimal.json
+#: styles/vivid-plum.json
+#: styles/warm-sand.json
+msgctxt "Color name"
+msgid "Primary"
+msgstr ""
+
+#: theme.json
+#: styles/editorial.json
+#: styles/forest.json
+#: styles/high-contrast.json
+#: styles/monochrome.json
+#: styles/slate-minimal.json
+#: styles/vivid-plum.json
+#: styles/warm-sand.json
+msgctxt "Color name"
+msgid "Secondary"
+msgstr ""
+
+#: theme.json
+#: styles/editorial.json
+#: styles/forest.json
+#: styles/high-contrast.json
+#: styles/monochrome.json
+#: styles/slate-minimal.json
+#: styles/vivid-plum.json
+#: styles/warm-sand.json
+msgctxt "Color name"
+msgid "Foreground"
+msgstr ""
+
+#: theme.json
+#: styles/editorial.json
+#: styles/forest.json
+#: styles/high-contrast.json
+#: styles/monochrome.json
+#: styles/slate-minimal.json
+#: styles/vivid-plum.json
+#: styles/warm-sand.json
+msgctxt "Color name"
+msgid "Background"
+msgstr ""
+
+#: theme.json
+#: styles/editorial.json
+#: styles/forest.json
+#: styles/high-contrast.json
+#: styles/monochrome.json
+#: styles/slate-minimal.json
+#: styles/vivid-plum.json
+#: styles/warm-sand.json
+msgctxt "Color name"
+msgid "Border / Muted"
+msgstr ""
+
+#: theme.json
+#: styles/editorial.json
+#: styles/forest.json
+#: styles/high-contrast.json
+#: styles/monochrome.json
+#: styles/slate-minimal.json
+#: styles/vivid-plum.json
+#: styles/warm-sand.json
+msgctxt "Color name"
+msgid "Success"
+msgstr ""
+
+#: theme.json
+#: styles/editorial.json
+#: styles/forest.json
+#: styles/high-contrast.json
+#: styles/monochrome.json
+#: styles/slate-minimal.json
+#: styles/vivid-plum.json
+#: styles/warm-sand.json
+msgctxt "Color name"
+msgid "Error"
+msgstr ""
+
+#: theme.json
+#: styles/editorial.json
+#: styles/forest.json
+#: styles/high-contrast.json
+#: styles/monochrome.json
+#: styles/slate-minimal.json
+#: styles/vivid-plum.json
+#: styles/warm-sand.json
+msgctxt "Color name"
+msgid "Warning"
+msgstr ""
+
+#: theme.json
+#: styles/slate-minimal.json
+msgctxt "Space size name"
+msgid "XXS"
+msgstr ""
+
+#: theme.json
+#: styles/slate-minimal.json
+msgctxt "Space size name"
+msgid "XS"
+msgstr ""
+
+#: theme.json
+#: styles/slate-minimal.json
+msgctxt "Space size name"
+msgid "SM"
+msgstr ""
+
+#: theme.json
+#: styles/slate-minimal.json
+msgctxt "Space size name"
+msgid "MD"
+msgstr ""
+
+#: theme.json
+#: styles/slate-minimal.json
+msgctxt "Space size name"
+msgid "LG"
+msgstr ""
+
+#: theme.json
+#: styles/slate-minimal.json
+msgctxt "Space size name"
+msgid "XL"
+msgstr ""
+
+#: theme.json
+#: styles/slate-minimal.json
+msgctxt "Space size name"
+msgid "XXL"
+msgstr ""
+
+#: theme.json
+#: styles/slate-minimal.json
+msgctxt "Space size name"
+msgid "Huge"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Small"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Base"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading 6"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading 5"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading 4"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading 3"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading 2"
+msgstr ""
+
+#: theme.json
+msgctxt "Font size name"
+msgid "Heading 1"
+msgstr ""
+
+#: theme.json
+#: styles/editorial.json
+msgctxt "Font family name"
+msgid "System Default"
+msgstr ""
+
+#: styles/editorial.json
+msgctxt "Style variation name"
+msgid "Editorial"
+msgstr ""
+
+#: styles/editorial.json
+msgctxt "Font family name"
+msgid "System Serif"
+msgstr ""
+
+#: styles/forest.json
+msgctxt "Style variation name"
+msgid "Forest"
+msgstr ""
+
+#: styles/high-contrast.json
+msgctxt "Style variation name"
+msgid "High Contrast"
+msgstr ""
+
+#: styles/monochrome.json
+msgctxt "Style variation name"
+msgid "Monochrome"
+msgstr ""
+
+#: styles/slate-minimal.json
+msgctxt "Style variation name"
+msgid "Slate Minimal"
+msgstr ""
+
+#: styles/vivid-plum.json
+msgctxt "Style variation name"
+msgid "Vivid Plum"
+msgstr ""
+
+#: styles/warm-sand.json
+msgctxt "Style variation name"
+msgid "Warm Sand"
+msgstr ""

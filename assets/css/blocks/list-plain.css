@@ -1,0 +1,15 @@
+/**
+ * core/list — "Plain" style: no markers, comfortable row spacing.
+ *
+ * Registered by Kivora\Blocks\StyleRegistry and loaded per-block by
+ * wp_enqueue_block_style(), so pages without a list never receive it.
+ */
+
+.wp-block-list.is-style-kivora-plain {
+	padding-inline-start: 0;
+	list-style: none;
+}
+
+.wp-block-list.is-style-kivora-plain > li + li {
+	margin-block-start: var(--kivora-spacing-xs, 0.5rem);
+}

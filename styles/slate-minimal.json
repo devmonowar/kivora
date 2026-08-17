@@ -1,0 +1,49 @@
+{
+	"$schema": "https://schemas.wp.org/trunk/theme.json",
+	"version": 3,
+	"title": "Slate Minimal",
+	"settings": {
+		"color": {
+			"palette": [
+				{ "slug": "primary", "color": "#334155", "name": "Primary" },
+				{ "slug": "secondary", "color": "#CBD5E1", "name": "Secondary" },
+				{ "slug": "foreground", "color": "#0F172A", "name": "Foreground" },
+				{ "slug": "background", "color": "#FFFFFF", "name": "Background" },
+				{ "slug": "border-muted", "color": "#5B6979", "name": "Border / Muted" },
+				{ "slug": "success", "color": "#15803D", "name": "Success" },
+				{ "slug": "error", "color": "#B91C1C", "name": "Error" },
+				{ "slug": "warning", "color": "#B45309", "name": "Warning" }
+			]
+		},
+		"spacing": {
+			"spacingSizes": [
+				{ "slug": "xxs", "size": "0.25rem", "name": "XXS" },
+				{ "slug": "xs", "size": "0.5rem", "name": "XS" },
+				{ "slug": "sm", "size": "0.75rem", "name": "SM" },
+				{ "slug": "md", "size": "1.25rem", "name": "MD" },
+				{ "slug": "lg", "size": "1.75rem", "name": "LG" },
+				{ "slug": "xl", "size": "2.5rem", "name": "XL" },
+				{ "slug": "xxl", "size": "3.5rem", "name": "XXL" },
+				{ "slug": "huge", "size": "5rem", "name": "Huge" }
+			]
+		},
+		"custom": {
+			"radius": {
+				"sm": "0",
+				"md": "0",
+				"lg": "0",
+				"pill": "999px"
+			}
+		}
+	},
+	"styles": {
+		"elements": {
+			"heading": {
+				"typography": {
+					"fontWeight": "600",
+					"letterSpacing": "-0.015em"
+				}
+			}
+		}
+	}
+}

@@ -1,0 +1,32 @@
+/*
+Theme Name: Kivora
+Description: Right-to-left overrides.
+*/
+
+/**
+ * RTL overrides (05-ux-and-quality/10-rtl-support.md).
+ *
+ * WordPress loads this file automatically through locale_stylesheet() whenever
+ * the active locale is right-to-left, so it needs no enqueue of its own.
+ *
+ * It is deliberately short: the theme's stylesheets use CSS logical properties
+ * throughout (margin-inline, padding-block, inset-inline-start, text-align:
+ * start/end), which flip on their own with dir="rtl". Only values that have no
+ * logical equivalent need restating here.
+ */
+
+/*
+ * The mobile navigation panel slides in from the inline-end edge. transform has
+ * no logical/direction-aware form, so the off-screen position has to be mirrored
+ * explicitly — otherwise the panel would start off-screen on the wrong side and
+ * slide across the viewport.
+ */
+@media (max-width: 782px) {
+	.js .kivora-primary-nav {
+		transform: translateX(-100%);
+	}
+
+	.js .kivora-primary-nav.is-open {
+		transform: translateX(0);
+	}
+}

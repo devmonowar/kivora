@@ -1,0 +1,240 @@
+/**
+ * Entry content: singular post/page body, post navigation, pagination,
+ * comments, and the search form (03-ui-system/02-template-system.md,
+ * 04-content-areas/06-single-post-system.md §3).
+ *
+ * Enqueued by Kivora\Assets\Manager on the templates that render an entry
+ * body — the blog grid uses post-card.css instead (04-css-architecture.md §5).
+ */
+
+/* 1. Entry */
+.kivora-entry__header {
+	margin-block-end: var(--kivora-spacing-md);
+}
+
+.kivora-entry__title {
+	margin-block: 0 var(--kivora-spacing-xs);
+}
+
+.kivora-entry__meta {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--kivora-spacing-xs);
+	font-size: var(--kivora-font-size-small);
+	color: var(--kivora-color-border-muted);
+}
+
+.kivora-entry__thumbnail {
+	margin-block-end: var(--kivora-spacing-md);
+}
+
+/*
+ * Long-form reading: slightly larger body text than the blog index and a
+ * consistent vertical rhythm between blocks (06-single-post-system.md §3).
+ */
+.kivora-entry__content {
+	font-size: 1.125rem;
+	line-height: 1.7;
+}
+
+.kivora-entry__content > * {
+	margin-block: var(--kivora-spacing-md);
+}
+
+.kivora-entry__content > :first-child {
+	margin-block-start: 0;
+}
+
+.kivora-entry__content > :last-child {
+	margin-block-end: 0;
+}
+
+.kivora-entry__content h2,
+.kivora-entry__content h3,
+.kivora-entry__content h4 {
+	margin-block-start: var(--kivora-spacing-lg);
+}
+
+/* 2. Post navigation (06-single-post-system.md §2) */
+.post-navigation {
+	margin-block: var(--kivora-spacing-xl);
+	padding-block: var(--kivora-spacing-md);
+	border-block: var(--kivora-border-width) solid color-mix(in srgb, var(--kivora-color-border-muted) 30%, transparent);
+}
+
+.post-navigation .nav-links {
+	display: grid;
+	gap: var(--kivora-spacing-md);
+}
+
+@media (min-width: 600px) {
+	.post-navigation .nav-links {
+		grid-template-columns: 1fr 1fr;
+	}
+
+	.post-navigation .nav-next {
+		text-align: end;
+	}
+}
+
+.kivora-post-nav__label {
+	display: block;
+	font-size: var(--kivora-font-size-small);
+	color: var(--kivora-color-border-muted);
+}
+
+.kivora-post-nav__title {
+	font-weight: 600;
+}
+
+.post-navigation a {
+	color: var(--kivora-color-foreground);
+	text-decoration: none;
+}
+
+.post-navigation a:hover,
+.post-navigation a:focus-visible {
+	color: var(--kivora-color-primary);
+}
+
+/* 3. Pagination */
+.pagination .nav-links {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--kivora-spacing-xs);
+	align-items: center;
+	justify-content: center;
+	margin-block: var(--kivora-spacing-lg);
+}
+
+.pagination .page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-width: 2.5rem;
+	min-height: 2.5rem;
+	padding-inline: var(--kivora-spacing-xs);
+	border: var(--kivora-border-width) solid color-mix(in srgb, var(--kivora-color-border-muted) 40%, transparent);
+	border-radius: var(--kivora-radius-sm);
+	color: var(--kivora-color-foreground);
+	text-decoration: none;
+}
+
+.pagination .page-numbers:hover,
+.pagination .page-numbers:focus-visible {
+	border-color: var(--kivora-color-primary);
+	color: var(--kivora-color-primary);
+}
+
+.pagination .page-numbers.current {
+	background: var(--kivora-color-primary);
+	border-color: var(--kivora-color-primary);
+	color: var(--kivora-color-background);
+}
+
+.pagination .page-numbers.dots {
+	border-color: transparent;
+}
+
+/* 4. Comments */
+.kivora-comments {
+	margin-block-start: var(--kivora-spacing-xl);
+}
+
+.kivora-comments__title {
+	font-size: var(--kivora-font-size-h4);
+	margin-block-end: var(--kivora-spacing-md);
+}
+
+.kivora-comments__list {
+	margin: 0 0 var(--kivora-spacing-lg);
+	padding: 0;
+	list-style: none;
+}
+
+.kivora-comments__list ol {
+	list-style: none;
+	padding-inline-start: var(--kivora-spacing-md);
+}
+
+.kivora-comments__list .comment-body {
+	padding-block: var(--kivora-spacing-md);
+	border-block-start: var(--kivora-border-width) solid color-mix(in srgb, var(--kivora-color-border-muted) 30%, transparent);
+}
+
+.kivora-comments__list .comment-meta {
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	gap: var(--kivora-spacing-xs);
+	font-size: var(--kivora-font-size-small);
+	color: var(--kivora-color-border-muted);
+	margin-block-end: var(--kivora-spacing-xs);
+}
+
+.kivora-comments__list .avatar {
+	border-radius: var(--kivora-radius-pill);
+}
+
+.comment-respond .comment-form {
+	display: flex;
+	flex-direction: column;
+	gap: var(--kivora-spacing-sm);
+}
+
+/*
+ * 5. Form controls shared by the comment form, search form, and widgets.
+ *
+ * Wrapped in :where() so these rules carry zero specificity: they style bare
+ * core markup, but any form plugin's own CSS (Contact Form 7, WPForms, and
+ * friends) overrides them without needing a compatibility shim or !important
+ * (12-plugin-compatibility.md §5, §10 "broad, unscoped compatibility hacks").
+ */
+:where(
+	input[type="text"],
+	input[type="email"],
+	input[type="url"],
+	input[type="search"],
+	input[type="number"],
+	input[type="tel"],
+	input[type="password"],
+	textarea,
+	select
+) {
+	width: 100%;
+	padding: var(--kivora-spacing-xs) var(--kivora-spacing-sm);
+	font: inherit;
+	color: var(--kivora-color-foreground);
+	background: var(--kivora-color-background);
+	border: var(--kivora-border-width) solid color-mix(in srgb, var(--kivora-color-border-muted) 50%, transparent);
+	border-radius: var(--kivora-radius-sm);
+}
+
+.kivora-entry--none .search-form,
+.widget .search-form,
+.kivora-search-modal .search-form {
+	display: flex;
+	gap: var(--kivora-spacing-xs);
+	align-items: flex-end;
+}
+
+:where(.search-form .search-submit, input[type="submit"], button[type="submit"]) {
+	padding: var(--kivora-spacing-xs) var(--kivora-spacing-md);
+	font: inherit;
+	font-weight: 600;
+	color: var(--kivora-color-background);
+	background: var(--kivora-color-primary);
+	border: 0;
+	border-radius: var(--kivora-radius-sm);
+	cursor: pointer;
+	transition: background var(--kivora-transition-base);
+}
+
+:where(.search-form .search-submit, input[type="submit"], button[type="submit"]):hover {
+	background: var(--kivora-color-foreground);
+}
+
+/* 6. Not-found / empty states */
+.kivora-entry--none {
+	padding-block: var(--kivora-spacing-xl);
+}

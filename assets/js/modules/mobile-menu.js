@@ -1,0 +1,76 @@
+/**
+ * Mobile navigation: hamburger toggle, submenu expand/collapse, focus
+ * trap, and Esc-to-close (04-content-areas/01-header-system.md §4,
+ * 03-navigation-system.md §4 and §7).
+ */
+
+import { trapFocus } from './focus-trap.js';
+
+export function initMobileMenu() {
+	const toggle = document.querySelector( '.kivora-menu-toggle' );
+	const nav = document.getElementById( 'kivora-primary-menu' );
+
+	if ( ! toggle || ! nav ) {
+		return;
+	}
+
+	let lastFocused = null;
+
+	function closeMenu() {
+		nav.classList.remove( 'is-open' );
+		toggle.setAttribute( 'aria-expanded', 'false' );
+		document.removeEventListener( 'keydown', onKeydown );
+
+		if ( lastFocused ) {
+			lastFocused.focus();
+		}
+	}
+
+	function openMenu() {
+		lastFocused = document.activeElement;
+		nav.classList.add( 'is-open' );
+		toggle.setAttribute( 'aria-expanded', 'true' );
+		document.addEventListener( 'keydown', onKeydown );
+
+		const firstLink = nav.querySelector( 'a' );
+
+		if ( firstLink ) {
+			firstLink.focus();
+		}
+	}
+
+	function onKeydown( event ) {
+		if ( event.key === 'Escape' ) {
+			closeMenu();
+			return;
+		}
+
+		trapFocus( nav, event );
+	}
+
+	toggle.addEventListener( 'click', () => {
+		if ( nav.classList.contains( 'is-open' ) ) {
+			closeMenu();
+		} else {
+			openMenu();
+		}
+	} );
+
+	// Click-to-expand submenus via the walker-rendered toggle button
+	// (dropdown behavior is hover-driven on desktop via CSS
+	// :hover/:focus-within; touch/mobile needs an explicit trigger since
+	// there is no hover, per 03-navigation-system.md §3).
+	nav.addEventListener( 'click', ( event ) => {
+		const submenuToggle = event.target.closest( '.kivora-submenu-toggle' );
+
+		if ( ! submenuToggle ) {
+			return;
+		}
+
+		const parentItem = submenuToggle.closest( '.menu-item-has-children' );
+		const isOpen = submenuToggle.getAttribute( 'aria-expanded' ) === 'true';
+
+		submenuToggle.setAttribute( 'aria-expanded', isOpen ? 'false' : 'true' );
+		parentItem.setAttribute( 'data-kivora-submenu-open', isOpen ? 'false' : 'true' );
+	} );
+}

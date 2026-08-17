@@ -1,0 +1,85 @@
+/**
+ * Sidebar and widget component (04-content-areas/10-sidebar-system.md §4,
+ * 04-content-areas/11-widget-system.md §5).
+ *
+ * Enqueued by Kivora\Assets\Manager only when a widget area actually renders
+ * on the current request (04-css-architecture.md §5).
+ */
+
+.kivora-sidebar {
+	display: flex;
+	flex-direction: column;
+	gap: var(--kivora-spacing-md);
+}
+
+/*
+ * Sticky sidebar (10-sidebar-system.md §8). Scoped to the breakpoint where
+ * the sidebar is its own column — sticky on a stacked mobile layout would
+ * pin the widgets over the content.
+ */
+@media (min-width: 782px) {
+	.kivora-sidebar--sticky {
+		position: sticky;
+		top: var(--kivora-spacing-md);
+		max-height: calc(100vh - var(--kivora-spacing-xl));
+		overflow-y: auto;
+	}
+}
+
+/* Widget container: separated by spacing plus a subtle rule (§5). */
+.kivora-widget {
+	padding-block-end: var(--kivora-spacing-md);
+	border-block-end: 1px solid color-mix(in srgb, var(--kivora-color-border-muted) 30%, transparent);
+}
+
+.kivora-widget:last-child {
+	padding-block-end: 0;
+	border-block-end: 0;
+}
+
+.kivora-widget__title {
+	margin-block: 0 var(--kivora-spacing-xs);
+	font-size: var(--kivora-font-size-base);
+	font-weight: 700;
+	text-transform: uppercase;
+	letter-spacing: 0.05em;
+}
+
+.kivora-widget ul,
+.kivora-widget ol {
+	margin: 0;
+	padding: 0;
+	list-style: none;
+	display: flex;
+	flex-direction: column;
+	gap: var(--kivora-spacing-xs);
+}
+
+.kivora-widget li ul,
+.kivora-widget li ol {
+	margin-block-start: var(--kivora-spacing-xs);
+	padding-inline-start: var(--kivora-spacing-sm);
+}
+
+.kivora-widget a {
+	color: var(--kivora-color-foreground);
+	text-decoration: none;
+}
+
+.kivora-widget a:hover,
+.kivora-widget a:focus-visible {
+	color: var(--kivora-color-primary);
+	text-decoration: underline;
+}
+
+.kivora-widget img {
+	height: auto;
+}
+
+/* Optional before/after content areas (11-widget-system.md §4). */
+.kivora-widget-area {
+	display: flex;
+	flex-direction: column;
+	gap: var(--kivora-spacing-md);
+	margin-block: var(--kivora-spacing-md);
+}

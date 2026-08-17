@@ -1,0 +1,121 @@
+/**
+ * Post Card component + blog/archive grid
+ * (04-content-areas/04-blog-system.md §2-3).
+ *
+ * Only present on index/archive/search templates, so it is enqueued
+ * conditionally by Kivora\Assets\Manager rather than globally
+ * (04-css-architecture.md §5).
+ */
+
+.kivora-post-grid {
+	display: grid;
+	grid-template-columns: repeat(3, 1fr);
+	gap: var(--kivora-spacing-md);
+	margin-block: var(--kivora-spacing-lg);
+}
+
+@media (max-width: 960px) {
+	.kivora-post-grid {
+		grid-template-columns: repeat(2, 1fr);
+	}
+}
+
+@media (max-width: 640px) {
+	.kivora-post-grid {
+		grid-template-columns: 1fr;
+	}
+}
+
+.kivora-post-card {
+	display: flex;
+	flex-direction: column;
+	gap: var(--kivora-spacing-xs);
+}
+
+/* Featured Post: full-width row above the grid, side-by-side on larger
+   screens (04-content-areas/04-blog-system.md §4). */
+.kivora-post-card--featured {
+	margin-block-end: var(--kivora-spacing-lg);
+}
+
+@media (min-width: 641px) {
+	.kivora-post-card--featured {
+		flex-direction: row;
+		align-items: center;
+		gap: var(--kivora-spacing-lg);
+	}
+
+	.kivora-post-card--featured .kivora-post-card__thumbnail,
+	.kivora-post-card--featured .kivora-post-card__body {
+		flex: 1 1 50%;
+	}
+}
+
+.kivora-post-card--featured .kivora-post-card__title {
+	font-size: var(--kivora-font-size-h3);
+}
+
+.kivora-post-card__thumbnail {
+	display: block;
+	aspect-ratio: 16 / 10;
+	overflow: hidden;
+}
+
+.kivora-post-card__thumbnail img {
+	width: 100%;
+	height: 100%;
+	object-fit: cover;
+}
+
+.kivora-post-card__body {
+	display: flex;
+	flex-direction: column;
+	gap: var(--kivora-spacing-xs);
+}
+
+.kivora-post-card__badge {
+	align-self: flex-start;
+	padding: 0.125rem var(--kivora-spacing-xs);
+	font-size: var(--kivora-font-size-small);
+	color: var(--kivora-color-primary);
+	background: color-mix(in srgb, var(--kivora-color-primary) 12%, transparent);
+	text-decoration: none;
+}
+
+.kivora-post-card__title {
+	margin: 0;
+	font-size: var(--kivora-font-size-h5);
+}
+
+.kivora-post-card__title a {
+	color: var(--kivora-color-foreground);
+	text-decoration: none;
+}
+
+.kivora-post-card__meta {
+	display: flex;
+	gap: var(--kivora-spacing-xs);
+	font-size: var(--kivora-font-size-small);
+	color: var(--kivora-color-border-muted);
+}
+
+.kivora-post-card__excerpt {
+	color: var(--kivora-color-border-muted);
+}
+
+/* Archive header (04-content-areas/05-archive-system.md §2) */
+.kivora-archive-header {
+	margin-block-end: var(--kivora-spacing-md);
+}
+
+.kivora-archive-header__author {
+	display: flex;
+	flex-direction: column;
+	align-items: flex-start;
+	gap: var(--kivora-spacing-xs);
+	margin-block-start: var(--kivora-spacing-sm);
+}
+
+.kivora-archive-header__author img {
+	border-radius: 50%;
+}

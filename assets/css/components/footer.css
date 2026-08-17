@@ -1,0 +1,80 @@
+/**
+ * Site footer: widget columns, footer navigation, and the copyright bar
+ * (04-content-areas/02-footer-system.md §2-5).
+ *
+ * The footer renders on every page, so it is enqueued unconditionally by
+ * Kivora\Assets\Manager (04-css-architecture.md §5).
+ */
+
+.kivora-site-footer {
+	margin-block-start: var(--kivora-spacing-xl);
+	padding-block: var(--kivora-spacing-lg);
+	border-block-start: 1px solid color-mix(in srgb, var(--kivora-color-border-muted) 30%, transparent);
+}
+
+/* Matches the header: footer columns line up with the page content above
+   them, which uses the wide container. */
+.kivora-site-footer .kivora-container {
+	max-width: var(--wp--style--global--wide-size, 1200px);
+}
+
+/*
+ * Auto-fit grid: the rendered column count follows how many footer widget
+ * areas the user filled, so no count is hardcoded (§3, §8).
+ */
+.kivora-footer-widgets {
+	display: grid;
+	grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr));
+	gap: var(--kivora-spacing-lg);
+	margin-block-end: var(--kivora-spacing-lg);
+}
+
+.kivora-footer-widgets__column {
+	display: flex;
+	flex-direction: column;
+	gap: var(--kivora-spacing-md);
+}
+
+/* Bottom bar: navigation and copyright side by side once there is room. */
+.kivora-footer-bottom {
+	display: flex;
+	flex-direction: column;
+	align-items: center;
+	gap: var(--kivora-spacing-sm);
+	text-align: center;
+}
+
+@media (min-width: 600px) {
+	.kivora-footer-bottom {
+		flex-direction: row;
+		justify-content: space-between;
+		text-align: start;
+	}
+}
+
+.kivora-footer-nav__list {
+	display: flex;
+	flex-wrap: wrap;
+	justify-content: center;
+	gap: var(--kivora-spacing-sm);
+	margin: 0;
+	padding: 0;
+	list-style: none;
+}
+
+.kivora-footer-nav__list a {
+	color: var(--kivora-color-foreground);
+	text-decoration: none;
+}
+
+.kivora-footer-nav__list a:hover,
+.kivora-footer-nav__list a:focus-visible {
+	color: var(--kivora-color-primary);
+	text-decoration: underline;
+}
+
+.kivora-copyright {
+	margin: 0;
+	font-size: var(--kivora-font-size-small);
+	color: var(--kivora-color-border-muted);
+}

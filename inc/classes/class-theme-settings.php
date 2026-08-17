@@ -1,0 +1,93 @@
+<?php
+/**
+ * Centralized theme settings storage: single serialized option, in-memory
+ * cache, and safe defaults (03-ui-system/03-theme-settings.md §2-4).
+ *
+ * @package Kivora
+ */
+
+namespace Kivora;
+
+if ( ! defined( 'ABSPATH' ) ) {
+	exit;
+}
+
+/**
+ * Theme_Settings
+ *
+ * Named to match the exact class referenced in
+ * 03-ui-system/03-theme-settings.md §3 ("Theme_Settings::get('setting_name')"),
+ * flat under the Kivora\ root namespace.
+ */
+class Theme_Settings {
+
+	/**
+	 * In-memory cache of the merged (defaults + saved) settings array.
+	 *
+	 * @var array<string, mixed>|null
+	 */
+	private static ?array $cache = null;
+
+	/**
+	 * Option key: a single serialized array (03-theme-settings.md §3).
+	 *
+	 * @var string
+	 */
+	private const OPTION_KEY = 'kivora_theme_settings';
+
+	/**
+	 * Retrieve a single setting, falling back to its default when unset.
+	 *
+	 * The theme remains functional and visually correct with no saved
+	 * settings at all (03-theme-settings.md §4).
+	 *
+	 * @param string $key Setting key (snake_case, no kivora_ prefix; see §6).
+	 * @return mixed
+	 */
+	public static function get( string $key ): mixed {
+		if ( null === self::$cache ) {
+			$saved       = get_option( self::OPTION_KEY, array() );
+			self::$cache = array_merge( self::defaults(), is_array( $saved ) ? $saved : array() );
+		}
+
+		return self::$cache[ $key ] ?? null;
+	}
+
+	/**
+	 * Default values for every registered setting.
+	 *
+	 * @return array<string, mixed>
+	 */
+	public static function defaults(): array {
+		return array(
+			// Header (04-content-areas/01-header-system.md §8).
+			'header_layout'             => 'standard',
+			'header_sticky'             => false,
+			'header_transparent'        => false,
+			// Search (04-content-areas/08-search-system.md §7).
+			'search_trigger_style'      => 'modal',
+			'live_search_enabled'       => false,
+			// Blog (04-content-areas/04-blog-system.md §8).
+			'blog_layout'               => 'grid-3col',
+			'blog_pagination_type'      => 'numbered',
+			'blog_show_excerpt'         => true,
+			'blog_excerpt_length'       => 30,
+			'blog_show_meta'            => true,
+			// Single post (04-content-areas/06-single-post-system.md §2, §4-6).
+			'single_show_reading_time'  => true,
+			'single_show_author_bio'    => true,
+			'single_show_related_posts' => true,
+			'single_show_share_links'   => true,
+			// Sidebar (04-content-areas/10-sidebar-system.md §7).
+			'sidebar_layout'            => 'right',
+			'sidebar_layout_singular'   => 'inherit',
+			'sidebar_sticky'            => false,
+			// Widgets (04-content-areas/11-widget-system.md §8).
+			'widget_title_visibility'   => true,
+			// Footer (04-content-areas/02-footer-system.md §4).
+			// Empty means "use the translated default string" so the default
+			// follows the site language instead of being frozen at install.
+			'footer_copyright_text'     => '',
+		);
+	}
+}
