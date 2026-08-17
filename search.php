@@ -33,6 +33,7 @@ get_header();
 				<?php
 				while ( have_posts() ) :
 					the_post();
+
 					/*
 					 * content.php is the Loop wrapper and renders the Post Card
 					 * (04-content-areas/04-blog-system.md §8). The post type is

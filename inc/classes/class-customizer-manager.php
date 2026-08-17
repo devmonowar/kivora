@@ -109,8 +109,8 @@ class Manager {
 	 * Register a single setting/control pair bound to the settings option.
 	 *
 	 * @param WP_Customize_Manager $wp_customize Customizer manager instance.
-	 * @param string                $key          Setting key (see Theme_Settings::defaults()).
-	 * @param array                 $control_args wp_customize->add_control() arguments (minus 'settings').
+	 * @param string               $key          Setting key (see Theme_Settings::defaults()).
+	 * @param array                $control_args wp_customize->add_control() arguments (minus 'settings').
 	 */
 	private function add_setting( WP_Customize_Manager $wp_customize, string $key, array $control_args ): void {
 		$defaults = Theme_Settings::defaults();

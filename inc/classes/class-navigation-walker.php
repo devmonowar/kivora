@@ -27,12 +27,13 @@ class Walker extends Walker_Nav_Menu {
 	 * Add a submenu toggle button and aria-haspopup/aria-expanded before
 	 * closing each parent <li>'s opening tag output.
 	 *
-	 * @param string   $item_output The menu item's starting HTML output.
-	 * @param \WP_Post $item        Menu item data object.
-	 * @param int      $depth       Depth of menu item.
-	 * @param \stdClass $args       An object of wp_nav_menu() arguments.
-	 * @param int      $id          Current item ID.
-	 * @return string
+	 * @param string    $item_output The menu item's starting HTML output.
+	 * @param \WP_Post  $item        Menu item data object.
+	 * @param int       $depth       Depth of menu item.
+	 * @param \stdClass $args        An object of wp_nav_menu() arguments.
+	 * @param int       $id          Current item ID.
+	 * @return void The parent method mutates $item_output by reference; core's
+	 *              Walker_Nav_Menu::start_el() returns nothing, and so does this.
 	 */
 	public function start_el( &$item_output, $item, $depth = 0, $args = null, $id = 0 ) {
 		parent::start_el( $item_output, $item, $depth, $args, $id );

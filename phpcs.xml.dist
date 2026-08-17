@@ -49,4 +49,16 @@
 	<rule ref="WordPress.NamingConventions.ValidHookName">
 		<severity>0</severity>
 	</rule>
+
+	<!--
+		Class files are named for the *namespaced* class, flattened into one
+		folder: Kivora\Sidebar\Manager lives in class-sidebar-manager.php
+		(02-development/03-php-standards.md §2). This sniff only looks at the
+		bare class name and so expects class-manager.php — which would collide
+		for all twelve services. The autoloader depends on the flattened form,
+		so the sniff is what gives way.
+	-->
+	<rule ref="WordPress.Files.FileName.InvalidClassFileName">
+		<severity>0</severity>
+	</rule>
 </ruleset>

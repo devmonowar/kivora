@@ -30,8 +30,8 @@ class StyleRegistry {
 	/**
 	 * Register the theme's core-block style variations and their CSS.
 	 *
-	 * wp_enqueue_block_style() prints the rules only on pages where the block
-	 * is actually rendered, which is the per-block form of the conditional
+	 * Note that wp_enqueue_block_style() prints the rules only on pages where
+	 * the block is actually rendered, which is the per-block form of the conditional
 	 * loading rule in 04-css-architecture.md §5 — a separate stylesheet in
 	 * assets/css/components/ would have to be enqueued on every page instead.
 	 */

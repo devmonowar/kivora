@@ -1,0 +1,57 @@
+Working notes handed over between sessions. Superseded by CLAUDE.md (project
+memory) and docs/v1-progress.md (detailed status) — kept only as a record of
+where the v1 handover stood on 2026-08-15.
+
+---
+
+**Claude (ধাপ ১২ শেষ — v1 সম্পূর্ণ):**
+
+শেষ ধাপটাও হয়ে গেল। ১২টার মধ্যে ১২টাই শেষ।
+
+## PHPCS — ০ error, ০ warning
+
+`composer install` চালিয়ে PHPCS বসিয়ে WordPress-Extra স্ট্যান্ডার্ডে পুরো থিম চেক করেছি। শুরুতে ছিল ৩৭ error + ৩৬ warning, এখন ৬৮টা ফাইলে শূন্য।
+
+ঠিক করতে গিয়ে আসল সমস্যা বেরিয়েছে: একটা global variable-এ prefix ছিল না, দুই জায়গায় PHP-র সংরক্ষিত শব্দ (`$class`, `$default`) parameter নাম হিসেবে ছিল, একটা hook parameter অব্যবহৃত ছিল।
+
+দুইটা নিয়ম যুক্তিসহ বন্ধ করেছি: `bin/` (রিলিজ স্ক্রিপ্ট, থিমের অংশ না) আর `ValidHookName` — কারণ স্পেক নিজেই `kivora/location/action` ফরম্যাট বাধ্যতামূলক করেছে, WPCS আন্ডারস্কোর চায়। স্পেক জেতে।
+
+আরেকটা লুকানো সমস্যা: `composer.json` এ `psr-4` লেখা ছিল, কিন্তু আমাদের ফাইলের নাম `class-{name}.php` — PSR-4 এটা মানে না। ফলে Composer ১২টা ক্লাসই বাদ দিয়ে দিচ্ছিল। classmap করে ঠিক করেছি।
+
+## WordPress.org রিভিউ চেক — ০ failure
+
+দরকারি ফাইল, style.css হেডার, screenshot সাইজ, নিষিদ্ধ ফাংশন (`eval`, `base64_decode`, `extract`…), deprecated ফাংশন, WordPress API ব্যবহার, i18n, আর zip-এ dev ফাইল ঢুকেছে কিনা — সব পাশ।
+
+## Accessibility চেকলিস্ট — ২টা আসল ত্রুটি ধরা পড়ল
+
+গতবার বলেছিলাম "চেকলিস্ট না চালিয়ে `accessibility-ready` tag দেব না"। চালিয়ে ভালোই হলো:
+
+১. ব্লগ পেজে কোনো `h1` ছিলই না। পোস্ট কার্ডের টাইটেল সব `h2`, পেজের নিজের কোনো প্রধান শিরোনাম নেই। এখন Blog পেজের নাম `h1` হিসেবে বসেছে।
+
+২. থাম্বনেইল লিংকের কোনো নাম ছিল না। যেসব পোস্টে featured image নেই, সেখানে লিংকের ভেতরে শুধু খালি-alt প্লেসহোল্ডার — স্ক্রিন রিডারে "লিংক" বলত, কোথায় যাবে বলত না (WCAG 2.4.4)। এখন ওগুলো decorative হিসেবে চিহ্নিত, নিচের টাইটেল লিংকটাই আসল।
+
+ঠিক করার পর ৬ ধরনের পেজেই সব চেক পাশ — landmark, heading order, form label, alt, tab order, skip link।
+
+কীবোর্ড টেস্টও করেছি: search modal Enter-এ খোলে, ভেতরে focus আটকে থাকে, Escape-এ বন্ধ হয়ে focus আবার বাটনে ফিরে আসে; মোবাইল মেনুও একইভাবে কাজ করে। সব পাশ।
+
+তাই `accessibility-ready` tag ফিরিয়ে দিয়েছি — এবার যাচাই করে।
+
+## readme.txt নতুন করে লিখেছি
+
+আসল ফিচার তালিকা, কাজের FAQ (page builder লাগে না, Pro ভার্সন নেই, রঙ কীভাবে বদলাবে, SEO/builder প্লাগইনের সাথে কী হয়), আর bundled resource-এর লাইসেন্স ঘোষণা।
+
+---
+
+## সাবমিট করার আগে যা তোমাকে করতে হবে
+
+১. স্ক্রিন রিডার দিয়ে একবার শুনে দেখা (NVDA বা VoiceOver)।
+২. অফিসিয়াল Theme Check প্লাগইন ইনস্টল করে চালানো।
+৩. নতুন একটা WordPress-এ Theme Unit Test data দিয়ে পরীক্ষা।
+
+v2 এর কাজ (dark mode, WooCommerce, ৫০+ ডেমো) v1 approve হওয়ার আগে শুরু করা যাবে না — স্পেকের নিয়ম।
+
+---
+
+**পরের অবস্থা (২০২৬-০৮-১৭):** উপরের ২ নম্বর কাজটা হয়ে গেছে — অফিসিয়াল Theme
+Check চালানো হয়েছে, ৩টা আসল সমস্যা ধরা পড়েছে এবং ঠিক করা হয়েছে। বিস্তারিত
+docs/v1-progress.md §13 এ।
