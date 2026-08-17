@@ -1,0 +1,11 @@
+{
+	"core": "WordPress/WordPress#6.5",
+	"phpVersion": "8.0",
+	"themes": [ "." ],
+	"plugins": [ "https://downloads.wordpress.org/plugin/theme-check.zip" ],
+	"config": {
+		"WP_DEBUG": true,
+		"WP_DEBUG_DISPLAY": true,
+		"SCRIPT_DEBUG": true
+	}
+}

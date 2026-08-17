@@ -1,0 +1,39 @@
+{
+	"name": "kivora",
+	"version": "1.0.0",
+	"description": "Kivora - a fast, accessible, zero-dependency WordPress theme.",
+	"license": "GPL-2.0-or-later",
+	"private": true,
+	"engines": {
+		"node": ">=18"
+	},
+	"scripts": {
+		"env:start": "wp-env start",
+		"env:stop": "wp-env stop",
+		"lint:css": "stylelint \"assets/css/**/*.css\"",
+		"lint:js": "eslint assets/js",
+		"lint:php": "composer lint:php",
+		"lint": "npm run lint:css && npm run lint:js && npm run lint:php",
+		"check:theme": "php tests/theme-check.php",
+		"check:theme-check-plugin": "php tests/theme-check-plugin.php",
+		"check:contrast": "php tests/contrast-check.php",
+		"check:patterns": "php tests/pattern-check.php",
+		"check:i18n": "php tests/i18n-test.php",
+		"check:templates": "php tests/page-template-test.php && php tests/single-post-test.php",
+		"check:php": "npm run check:theme && npm run check:contrast && npm run check:patterns && npm run check:i18n && npm run check:templates",
+		"check:visual": "node tests/visual/shots.js && node tests/visual/rtl-check.js",
+		"check:a11y": "node tests/visual/a11y-check.js && node tests/visual/keyboard-check.js",
+		"check": "npm run check:php && npm run check:visual && npm run check:a11y",
+		"format": "prettier --write \"assets/**/*.{css,js}\"",
+		"i18n": "php \"%USERPROFILE%/bin/wp-cli.phar\" i18n make-pot . languages/kivora.pot --domain=kivora --exclude=docs,node_modules,vendor,bin,tests",
+		"package": "php bin/package.php"
+	},
+	"devDependencies": {
+		"@wordpress/env": "^10.0.0",
+		"@wordpress/eslint-plugin": "^20.0.0",
+		"@wordpress/stylelint-config": "^22.0.0",
+		"eslint": "^8.57.0",
+		"prettier": "^3.3.0",
+		"stylelint": "^16.6.0"
+	}
+}

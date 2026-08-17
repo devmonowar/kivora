@@ -1,0 +1,52 @@
+<?xml version="1.0"?>
+<ruleset name="Kivora">
+	<description>Coding standards for the Kivora theme (02-development/01-coding-standards.md).</description>
+
+	<file>.</file>
+
+	<!-- Development tooling that never ships, so it is not held to theme rules. -->
+	<exclude-pattern>/vendor/*</exclude-pattern>
+	<exclude-pattern>/node_modules/*</exclude-pattern>
+	<exclude-pattern>/bin/*</exclude-pattern>
+	<exclude-pattern>/tests/*</exclude-pattern>
+
+	<arg name="extensions" value="php"/>
+	<arg name="basepath" value="."/>
+	<arg name="colors"/>
+	<arg name="parallel" value="8"/>
+	<arg value="sp"/>
+
+	<rule ref="WordPress-Extra"/>
+	<rule ref="WordPress-Docs"/>
+
+	<config name="minimum_wp_version" value="6.5"/>
+	<config name="testVersion" value="8.0-"/>
+	<rule ref="PHPCompatibilityWP"/>
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="kivora"/>
+			</property>
+		</properties>
+	</rule>
+
+	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
+		<properties>
+			<property name="prefixes" type="array">
+				<element value="kivora"/>
+				<element value="Kivora"/>
+			</property>
+		</properties>
+	</rule>
+
+	<!--
+		The project mandates a kivora/{location}/{action} hook format
+		(02-development/02-naming-conventions.md §4), which WPCS's ValidHookName
+		rejects because it wants underscores. The specification is the authority
+		here, so the sniff is disabled rather than the hooks renamed.
+	-->
+	<rule ref="WordPress.NamingConventions.ValidHookName">
+		<severity>0</severity>
+	</rule>
+</ruleset>

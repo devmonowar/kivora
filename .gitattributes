@@ -1,0 +1,8 @@
+# Theme sources ship with LF, including on Windows checkouts — a WordPress.org
+# release must not carry CRLF into the ZIP.
+* text=auto eol=lf
+
+*.png binary
+*.jpg binary
+*.zip binary
+*.mo binary
