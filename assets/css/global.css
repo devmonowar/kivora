@@ -159,6 +159,18 @@ svg {
 	margin-block-start: 0;
 }
 
+/*
+ * ...but only a full-bleed first section can sit *under* the header. A page
+ * that is not stretched — an ordinary contained page that still shows its
+ * title — has nothing to hide behind, so the title would render inside the
+ * header band, on top of the branding. Such pages reserve the header's height
+ * instead. The header is position:absolute in this state, so nothing else
+ * pushes the content down.
+ */
+.kivora-has-transparent-header .kivora-layout:not(.kivora-layout--stretched) {
+	padding-block-start: var(--kivora-header-height, 5rem);
+}
+
 /* 4. Component styles: see assets/css/components/ (enqueued conditionally) */
 
 /*

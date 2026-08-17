@@ -231,11 +231,58 @@ deliberately does not implement, and informational notes.
 
 Current release artifact: `../kivora-build/kivora-1.0.0.zip` — 100 files, 153 KB.
 
-Remaining before submitting, all needing a human:
+### Verified on 2026-08-17
 
-1. **Manual screen-reader pass** (NVDA/VoiceOver).
-2. **Fresh WordPress install with the Theme Unit Test data.**
-3. Upload to WordPress.org.
+| Check | Result |
+|---|---|
+| Official Theme Check plugin (against the ZIP) | 0 required, 0 warnings |
+| PHPCS, WordPress-Extra + WordPress-Docs | 0 errors, 0 warnings, 68 files |
+| WordPress.org review checks | 0 failures |
+| Block patterns | 18/18 registered, 6/6 categories |
+| i18n | POT valid, compiles, loads, falls back |
+| Single post system | 19/19 assertions |
+| Page templates + overrides | 21/21 assertions |
+| WCAG AA contrast | 8/8 palettes, worst pair 4.83:1 |
+| Visual, desktop + mobile | 14/14, no overflow, no JS errors |
+| RTL | 12/14 (the two are the same 404 console-error false positive, now filtered) |
+| Accessibility | 7 page types, 0 problems |
+| Keyboard | 14/14 |
+
+### Remaining
+
+1. **Open bug: transparent header overlaps the page title.** See below.
+2. **Verify against the fresh install** carrying the Theme Unit Test data — it is
+   built and loaded (`C:\xampp\htdocs\kivora-fresh`, details in `CLAUDE.md`) but
+   the theme has not been visually checked there yet, and its menus and widgets
+   are not configured.
+3. **Manual screen-reader pass** (NVDA/VoiceOver) — needs a human.
+4. Upload to WordPress.org.
+
+### Open bug — transparent header overlaps the page title
+
+On the front page the `h1` renders inside the header band, over the branding:
+the header occupies 0–81px and the title starts at 32px.
+
+The condition that turns the header transparent and the condition that adds the
+compensating body class are not the same condition:
+
+- `header.php` — transparent when the Customizer's `header_transparent` is on
+  **and** it is the front page, **or** the page's `_kivora_transparent_header`
+  meta is set.
+- `Page\Settings::filter_body_class()` (`inc/classes/class-page-settings.php:264`)
+  — adds `kivora-has-transparent-header` **only** from the per-page meta.
+
+So the Customizer route produces a transparent header with no body class, and
+every rule written to compensate for the overlay never matches.
+
+The CSS half is done and committed: `global.css` §3 reserves
+`--kivora-header-height` on any non-stretched layout under a transparent header,
+and `header.css` defines the token from the header's own padding and branding
+line box. Both are currently dead code.
+
+The fix is to give the two callers one shared helper for the condition, so they
+cannot drift apart again, then re-check the overlap and re-run
+`node tests/visual/shots.js`.
 
 ---
 
