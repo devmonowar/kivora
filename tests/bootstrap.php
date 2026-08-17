@@ -12,9 +12,19 @@ if ( ! function_exists( 'kivora_locate_wp_load' ) ) {
 	/**
 	 * Absolute path to the WordPress bootstrap file.
 	 *
+	 * Set KIVORA_WP_LOAD to point the checks at a different install — that is
+	 * how they are run against a fresh WordPress carrying the Theme Unit Test
+	 * data, without copying tests/ into it.
+	 *
 	 * @return string
 	 */
 	function kivora_locate_wp_load(): string {
+		$override = getenv( 'KIVORA_WP_LOAD' );
+
+		if ( $override && is_readable( $override ) ) {
+			return $override;
+		}
+
 		$dir = __DIR__;
 
 		for ( $i = 0; $i < 8; $i++ ) {

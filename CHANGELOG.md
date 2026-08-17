@@ -27,9 +27,10 @@ All notable changes to Kivora are documented in this file.
 - `screenshot.png` (1200x900), captured from the Business Home demo pattern.
 - Real SVG icons for the header search and mobile menu triggers, replacing placeholder circles.
 
-- `languages/kivora.pot` translation template covering all 266 strings.
-- Release packaging via `bin/package.php` (`npm run package`): builds a clean, dependency-free ZIP under the `kivora-theme` slug and fails if a required file is missing.
-- Development scaffolding: `package.json`, `.wp-env.json`, `.editorconfig`, `.gitignore`.
+- `languages/kivora.pot` translation template covering all 262 strings.
+- Release packaging via `bin/package.php` (`npm run package`): builds a clean, dependency-free ZIP under the `kivora` slug and fails if a required file is missing.
+- Development scaffolding: `package.json`, `.wp-env.json`, `.editorconfig`, `.gitignore`, `.gitattributes`.
+- Styles for the CSS classes WordPress generates rather than the theme: `.alignleft`, `.alignright`, `.aligncenter`, `.alignnone`, `.wp-caption`, `.wp-caption-text`, `.gallery-caption`, `.sticky`, `.bypostauthor`, and `.screen-reader-text` (with its focus state). Without these, captions, galleries, comment navigation, and the password form rendered unstyled.
 - Plugin compatibility layer: SEO plugins suppress the theme's duplicate structured data, and page-builder-owned posts drop the sidebar and reading-width cap.
 - `rtl.css`, loaded automatically by WordPress in right-to-left locales.
 - Custom logo support, and core's `comment-reply` script on singular views with threading enabled.
@@ -43,10 +44,19 @@ All notable changes to Kivora are documented in this file.
   form plugins' own CSS wins without a compatibility shim.
 - `style.css` tags now describe only features the theme actually ships:
   dropped `full-site-editing` (the theme is classic/hybrid and has no block
-  templates) and `accessibility-ready` (its review checklist has not been run
-  yet); added `block-styles`, `style-variations`, `footer-widgets`,
+  templates); added `block-styles`, `style-variations`, `footer-widgets`,
   `full-width-template`, `theme-options`, `left-sidebar`, `right-sidebar`,
-  `one-column`, `two-columns`, and `wide-blocks`.
+  `one-column`, `two-columns`, and `wide-blocks`. `accessibility-ready` was
+  restored once its checklist had actually been run.
+- The theme slug is `kivora`, not `kivora-theme`. It has to equal both the text
+  domain and `sanitize_title_with_dashes()` of the Theme Name: the official Theme
+  Check plugin warns on a directory that does not match, and WordPress.org
+  language packs are keyed on the slug, so the old pairing would have received no
+  translations.
+- The `no-js`/`js` class swap moved out of `header.php` into
+  `Kivora\Assets\Manager::print_js_detection()` on `wp_head`, so a child theme or
+  plugin can remove it. It stays inline and un-deferred because the class must be
+  correct before first paint.
 
 ### Fixed
 
@@ -63,6 +73,19 @@ All notable changes to Kivora are documented in this file.
   the Customizer offered no way to set a logo.
 - `threaded-comments` was advertised but core's `comment-reply` script was never
   enqueued, leaving the "Reply" links inert.
+- Nine CSS classes that WordPress generates itself — `.alignleft`, `.alignright`,
+  `.aligncenter`, `.wp-caption`, `.wp-caption-text`, `.gallery-caption`,
+  `.sticky`, `.bypostauthor`, `.screen-reader-text` — had no styles at all. The
+  theme styled its own `.kivora-sr-only` but never core's equivalent, so anything
+  core renders (captions, galleries, comment navigation, the password form) was
+  unstyled. Found by the official Theme Check plugin.
+- `languages/kivora.pot` sent translators to
+  `wordpress.org/support/theme/Kivora`, built from the local directory name
+  rather than the slug — a 404. `tests/i18n-test.php` now checks that header
+  case-sensitively.
+- `Kivora\Navigation\Walker::start_el()` was documented as returning a string.
+  Core's `Walker_Nav_Menu::start_el()` returns nothing and mutates its first
+  argument by reference, which is what the override does too.
 
 - The site header and footer were constrained to the 720px reading width while
   content templates use the 1200px wide width, so branding and navigation did
