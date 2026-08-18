@@ -60,6 +60,27 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- A transparent header overlapped the page title. Two conditions that had to
+  agree did not: `header.php` made the header transparent from the Customizer
+  setting on the front page *or* from the per-page meta, while the body class
+  that reserves room for the overlay came from the per-page meta alone. Both now
+  come from one function, `kivora_has_transparent_header()`, so they cannot
+  drift apart again.
+- `--kivora-header-height`, the space a transparent header's page has to
+  reserve, was derived from the container padding and the branding line box and
+  came out 24px short of the rendered header — so even where the reserving rule
+  did match, the title still landed inside the header band. The header is now
+  built from parts that cannot exceed the token: the branding and the logo are
+  capped at the same control size as the search and menu buttons, the site title
+  paragraph no longer carries default margins, and the token counts the bottom
+  border.
+- A transparent header painted its text and icons in the background color
+  whether or not anything dark sat underneath, so on an ordinary page the
+  branding and menu were invisible — white on white. The light treatment now
+  applies only where a full-bleed section actually runs under the header (the
+  stretched page template with the title hidden, marked by the new
+  `kivora-header-over-hero` body class); everywhere else the header keeps its
+  normal colors and the content below reserves its height.
 - The blog index rendered no `h1` at all, leaving the page without a top-level
   heading; it now uses the posts page's title.
 - Post card thumbnail links had no accessible name when a post had no featured

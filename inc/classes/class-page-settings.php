@@ -251,7 +251,15 @@ class Settings {
 
 	/**
 	 * Flag pages carrying a background override so the inline style has
-	 * something to hook onto.
+	 * something to hook onto, and pages the header overlays so the layout can
+	 * reserve room for it.
+	 *
+	 * The transparent-header flag deliberately goes through
+	 * \kivora_has_transparent_header(), the same function header.php uses to
+	 * decide whether the header is transparent at all. Reading the per-page
+	 * meta directly here left the Customizer's front-page route with a
+	 * transparent header and no body class, so the CSS that compensates for
+	 * the overlay never matched and the header sat on top of the page title.
 	 *
 	 * @param string[] $classes Body classes.
 	 * @return string[]
@@ -261,8 +269,20 @@ class Settings {
 			$classes[] = 'kivora-has-page-background';
 		}
 
-		if ( self::get( self::META_TRANSPARENT_HEADER ) ) {
+		if ( \kivora_has_transparent_header() ) {
 			$classes[] = 'kivora-has-transparent-header';
+
+			/*
+			 * The overlay only has something to overlay when the layout is
+			 * stretched and the page title is out of the way: that is the one
+			 * combination whose first block runs edge to edge, directly under
+			 * the header. Only then may the header paint its text in the
+			 * background color — over an ordinary page it would be invisible.
+			 */
+			if ( is_page_template( 'templates/full-width-stretched.php' )
+				&& self::get( self::META_HIDE_TITLE ) ) {
+				$classes[] = 'kivora-header-over-hero';
+			}
 		}
 
 		return $classes;

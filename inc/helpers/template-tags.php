@@ -81,6 +81,39 @@ if ( ! function_exists( 'kivora_show_site_chrome' ) ) {
 	}
 }
 
+if ( ! function_exists( 'kivora_has_transparent_header' ) ) {
+	/**
+	 * Whether the site header overlays the content instead of sitting above it.
+	 *
+	 * A transparent header needs a hero-style backdrop underneath it, otherwise
+	 * the navigation text is illegible against a plain background. That is the
+	 * front page when the Customizer opts in, plus any individual page carrying
+	 * the per-page override (04-content-areas/01-header-system.md §4 and
+	 * 07-page-system.md §4).
+	 *
+	 * Both the header's own class and the compensating `body` class come from
+	 * this one function on purpose: when the two conditions were written out
+	 * separately they drifted, the body class stopped being added on the
+	 * Customizer route, and every rule reserving space for the overlay silently
+	 * stopped matching.
+	 *
+	 * @return bool
+	 */
+	function kivora_has_transparent_header(): bool {
+		// No header rendered at all — the Landing Page template — means there
+		// is no overlay, whatever the settings say.
+		if ( ! kivora_show_site_chrome() ) {
+			return false;
+		}
+
+		if ( (bool) \Kivora\Theme_Settings::get( 'header_transparent' ) && is_front_page() ) {
+			return true;
+		}
+
+		return (bool) \Kivora\Page\Settings::get( \Kivora\Page\Settings::META_TRANSPARENT_HEADER );
+	}
+}
+
 if ( ! function_exists( 'kivora_widget_area' ) ) {
 	/**
 	 * Render one of the optional content widget areas, if it holds widgets

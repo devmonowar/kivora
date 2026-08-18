@@ -27,14 +27,9 @@ if ( kivora_show_site_chrome() ) :
 	// is what triggers the .is-sticky class (04-content-areas/01-header-system.md §5).
 	$kivora_header_sticky = (bool) \Kivora\Theme_Settings::get( 'header_sticky' );
 
-	/*
-	 * Transparent needs a hero-style backdrop underneath it, otherwise the nav
-	 * text is illegible against a plain background. That is the front page by
-	 * default, plus any individual page whose own setting opts in
-	 * (04-content-areas/07-page-system.md §4).
-	 */
-	$kivora_header_transparent = ( (bool) \Kivora\Theme_Settings::get( 'header_transparent' ) && is_front_page() )
-		|| (bool) \Kivora\Page\Settings::get( \Kivora\Page\Settings::META_TRANSPARENT_HEADER );
+	// Shared with the body class that reserves space for the overlay — see
+	// kivora_has_transparent_header().
+	$kivora_header_transparent = kivora_has_transparent_header();
 
 	$kivora_header_classes  = 'kivora-site-header';
 	$kivora_header_classes .= $kivora_header_sticky ? ' kivora-site-header--sticky' : '';

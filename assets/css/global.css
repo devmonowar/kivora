@@ -151,23 +151,27 @@ svg {
 }
 
 /*
- * A transparent header overlays the content, so the first section needs to
- * start at the top of the viewport rather than below a header that is no
- * longer taking up space in the flow.
+ * A transparent header overlays the content, so a page that has a hero to
+ * overlay starts its first section at the top of the viewport rather than
+ * below a header that no longer takes up space in the flow.
  */
-.kivora-has-transparent-header .kivora-layout--stretched > .kivora-entry > .kivora-entry__content > :first-child {
+.kivora-header-over-hero .kivora-layout--stretched > .kivora-entry > .kivora-entry__content > :first-child {
 	margin-block-start: 0;
 }
 
 /*
  * ...but only a full-bleed first section can sit *under* the header. A page
- * that is not stretched — an ordinary contained page that still shows its
- * title — has nothing to hide behind, so the title would render inside the
- * header band, on top of the branding. Such pages reserve the header's height
- * instead. The header is position:absolute in this state, so nothing else
- * pushes the content down.
+ * that shows its title, or that is contained rather than stretched, has
+ * nothing to hide behind, so the title would render inside the header band, on
+ * top of the branding. Those pages reserve the header's height instead. The
+ * header is position:absolute in this state, so nothing else pushes the
+ * content down.
  */
-.kivora-has-transparent-header .kivora-layout:not(.kivora-layout--stretched) {
+.kivora-has-transparent-header:not(.kivora-header-over-hero) .kivora-layout {
+	padding-block-start: calc(var(--kivora-header-height, 5rem) + var(--kivora-spacing-lg));
+}
+
+.kivora-has-transparent-header:not(.kivora-header-over-hero) .kivora-layout--stretched {
 	padding-block-start: var(--kivora-header-height, 5rem);
 }
 

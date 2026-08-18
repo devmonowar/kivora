@@ -39,44 +39,47 @@ classes · 10 stylesheets · 21 validated `style.css` tags.
 
 ## Remaining before submission
 
-1. **Open bug: the transparent header overlaps the page title** — below. The
-   only known open defect.
-2. **Verify against the fresh install** carrying Theme Unit Test data. It is
+1. **Verify against the fresh install** carrying Theme Unit Test data. It is
    built and the theme is installed there (`C:\xampp\htdocs\kivora-fresh`,
    details in `CLAUDE.md`), but nothing has been looked at yet, and its **menus
    and widgets are not configured** — the Theme Unit Test procedure expects a
    menu in every location and widgets in every area before judging visuals.
-3. **Manual screen-reader pass** (NVDA/VoiceOver) — needs a human. Automated
+2. **Manual screen-reader pass** (NVDA/VoiceOver) — needs a human. Automated
    checks cannot judge announcement quality, and the accessibility-ready review
    is done by a person.
-4. **Upload to WordPress.org.**
+3. **Upload to WordPress.org.**
 
-### Open bug — transparent header overlaps the page title
+No known open defects.
 
-On the front page the `h1` renders inside the header band, over the branding:
-the header occupies 0–81px and the title starts at 32px.
+### How the transparent header now behaves — fixed 2026-08-18
 
-The condition that turns the header transparent and the condition that adds the
-compensating body class are **not the same condition**:
+Three separate faults, all in one feature:
 
-- `header.php` — transparent when the Customizer's `header_transparent` is on
-  **and** it is the front page, **or** the page's `_kivora_transparent_header`
-  meta is set.
-- `Page\Settings::filter_body_class()` (`inc/classes/class-page-settings.php:264`)
-  — adds `kivora-has-transparent-header` **only** from the per-page meta.
+1. The header went transparent from the Customizer setting on the front page or
+   from the per-page meta, but the body class that reserves room for the overlay
+   was added from the meta alone — so on the Customizer route the compensating
+   CSS never matched and the title rendered inside the header band. Both callers
+   now go through `kivora_has_transparent_header()`.
+2. `--kivora-header-height` was a guess (container padding + branding line box)
+   and came out 24px short of the rendered 81px header, so the reserved space
+   did not clear it either way. The header is now built so it cannot exceed the
+   token: `--kivora-header-control-size` (2.5rem) sizes the search and menu
+   buttons, caps the logo and the branding line box, and the token is that plus
+   the container padding plus the 1px border — 57px, measured and confirmed.
+3. The light-on-dark text was applied whenever the header was transparent, so on
+   a page with no hero the branding was white on white. It is now scoped to
+   `.kivora-header-over-hero`, added only for the stretched page template with
+   the title hidden — the one combination whose first block runs edge to edge
+   under the header.
 
-So the Customizer route produces a transparent header with no body class, and
-every rule written to compensate for the overlay never matches. Confirmed in the
-browser: `bodyHasClass: false` while the header carries
-`kivora-site-header--transparent`.
+Verified in the browser at 1440x900 and 390x844: header 0–57px, `h1` starts at
+57px, no overlap; and on a stretched hero page the header overlays the cover
+with legible white branding. Full suite re-run afterwards, all green.
 
-The CSS half is done and committed, and is currently dead code: `global.css` §3
-reserves `--kivora-header-height` on any non-stretched layout under a transparent
-header, and `header.css` defines that token from the header's own padding and
-branding line box.
-
-**Fix:** give both callers one shared helper for the condition so they cannot
-drift again, then re-check the overlap and re-run `node tests/visual/shots.js`.
+**Related behaviour, by design, not a bug:** the stretched template has no
+container at all, so an ordinary paragraph on such a page sits flush against the
+viewport edge. That template is meant for page-builder content and full-bleed
+patterns, which carry their own widths.
 
 ---
 

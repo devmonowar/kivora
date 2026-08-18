@@ -62,13 +62,16 @@ the last run:
 
 ### Remaining before submission
 
-1. **Finish the transparent-header bug below** — the only known open defect.
-2. **Verify against the fresh install** (built and loaded, see below; the theme
+1. **Verify against the fresh install** (built and loaded, see below; the theme
    is installed there but has not been visually checked yet).
-3. **Manual screen-reader pass** (NVDA/VoiceOver) — needs a human. Automated
+2. **Manual screen-reader pass** (NVDA/VoiceOver) — needs a human. Automated
    checks cannot judge announcement quality, and the accessibility-ready review
    is done by a person.
-4. Upload to WordPress.org.
+3. Upload to WordPress.org.
+
+No known open defects. The transparent-header bug is fixed (2026-08-18) — see
+`docs/v1-progress.md` for what it actually was and how its three parts were
+repaired.
 
 Spec fold-back is **done** (2026-08-17): six inconsistencies are corrected in
 `C:\github\theme-spec`, with the reasoning recorded in `docs/v1-progress.md`.
@@ -76,40 +79,9 @@ Spec and theme now agree.
 
 ---
 
-## ⚠️ Pick up here — open bug, root cause already found
-
-**The transparent header overlaps the page title.** On the front page the title
-renders *inside* the header band, on top of the branding: header occupies
-0–81px, the `h1` starts at 32px.
-
-**Root cause — two conditions that should agree, don't:**
-
-- `header.php` makes the header transparent when *either* the Customizer setting
-  `header_transparent` is on **and** it is the front page, **or** the page's own
-  `_kivora_transparent_header` meta is set.
-- `Page\Settings::filter_body_class()` (`inc/classes/class-page-settings.php:264`)
-  adds the `kivora-has-transparent-header` body class **only** from the per-page
-  meta.
-
-So on the front page with the Customizer setting, the header goes transparent
-but the body class is never added, and every stylesheet rule that compensates
-for the overlay is inert. Confirmed in the browser: `bodyHasClass: false` while
-the header carries `kivora-site-header--transparent`.
-
-**The CSS half is already written and committed** — `global.css` §3 reserves
-`--kivora-header-height` for any non-stretched layout under a transparent
-header, and `header.css` defines that token. Both are correct and both are
-currently dead code.
-
-**The fix:** make `filter_body_class()` use the same condition as `header.php`.
-Best done by extracting that condition into one helper both call, so they cannot
-drift again. Then re-check the overlap and re-run `node tests/visual/shots.js`.
-
----
-
 ## Fresh WordPress install for Theme Unit Test data
 
-Built 2026-08-17 and ready to use — this is task 2 above.
+Built 2026-08-17 and ready to use — this is task 1 above.
 
 | | |
 |---|---|
