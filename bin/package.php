@@ -64,7 +64,6 @@ $excluded_files = array(
 	'.gitignore',
 	'.wp-env.json',
 	'CLAUDE.md',
-	'chat.txt',
 	'composer.json',
 	'composer.lock',
 	'package.json',
