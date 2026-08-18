@@ -62,16 +62,15 @@ the last run:
 
 ### Remaining before submission
 
-1. **Verify against the fresh install** (built and loaded, see below; the theme
-   is installed there but has not been visually checked yet).
-2. **Manual screen-reader pass** (NVDA/VoiceOver) — needs a human. Automated
+1. **Manual screen-reader pass** (NVDA/VoiceOver) — needs a human. Automated
    checks cannot judge announcement quality, and the accessibility-ready review
    is done by a person.
-3. Upload to WordPress.org.
+2. Upload to WordPress.org.
 
-No known open defects. The transparent-header bug is fixed (2026-08-18) — see
-`docs/v1-progress.md` for what it actually was and how its three parts were
-repaired.
+No known open defects. The transparent-header bug is fixed (2026-08-18), and the
+fresh install carrying Theme Unit Test data has been verified — that pass found
+and fixed three more defects (blog index on a posts-on-front site, a `<pre>` that
+scrolled the page sideways, unstyled tables). Details in `docs/v1-progress.md`.
 
 Spec fold-back is **done** (2026-08-17): six inconsistencies are corrected in
 `C:\github\theme-spec`, with the reasoning recorded in `docs/v1-progress.md`.
@@ -81,7 +80,9 @@ Spec and theme now agree.
 
 ## Fresh WordPress install for Theme Unit Test data
 
-Built 2026-08-17 and ready to use — this is task 1 above.
+Built 2026-08-17. Verified against 2026-08-18: menus are assigned in both
+locations and all seven widget areas hold widgets, so the visuals can be judged
+as the Theme Unit Test procedure intends.
 
 | | |
 |---|---|
@@ -100,9 +101,9 @@ KIVORA_WP_LOAD=C:/xampp/htdocs/kivora-fresh/wp-load.php node tests/visual/shots.
 KIVORA_WP_LOAD=C:/xampp/htdocs/kivora-fresh/wp-load.php node tests/visual/a11y-check.js
 ```
 
-Menus and widgets are **not** set up there yet — the Theme Unit Test procedure
-expects a menu assigned to each location and widgets in each area, so do that
-before judging the visuals.
+After changing the theme, reinstall it there from the release ZIP rather than
+copying single files — the reviewer runs the ZIP, and hand-copied files hide
+packaging mistakes.
 
 ---
 

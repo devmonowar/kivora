@@ -39,17 +39,33 @@ classes · 10 stylesheets · 21 validated `style.css` tags.
 
 ## Remaining before submission
 
-1. **Verify against the fresh install** carrying Theme Unit Test data. It is
-   built and the theme is installed there (`C:\xampp\htdocs\kivora-fresh`,
-   details in `CLAUDE.md`), but nothing has been looked at yet, and its **menus
-   and widgets are not configured** — the Theme Unit Test procedure expects a
-   menu in every location and widgets in every area before judging visuals.
-2. **Manual screen-reader pass** (NVDA/VoiceOver) — needs a human. Automated
+1. **Manual screen-reader pass** (NVDA/VoiceOver) — needs a human. Automated
    checks cannot judge announcement quality, and the accessibility-ready review
    is done by a person.
-3. **Upload to WordPress.org.**
+2. **Upload to WordPress.org.**
 
 No known open defects.
+
+### Theme Unit Test verification — done 2026-08-18
+
+`C:\xampp\htdocs\kivora-fresh` now has a menu in both locations (with a submenu
+and a Greek entry) and widgets in all seven widget areas, so the visuals could
+actually be judged. The theme there is installed from the release ZIP; reinstall
+it after a change with `Expand-Archive` over `wp-content/themes/`, since a copy
+is what the reviewer will run.
+
+Everything passes against it — 7 page types, RTL, a11y, keyboard, plus a pass
+over the unit data's stress pages (markup and formatting, image alignment,
+clearing floats, comments, Greek, gallery and featured-image posts) at both
+viewports. Getting there found three real defects that this install could never
+show, all fixed and recorded in `CHANGELOG.md`:
+
+- The blog index rendered full page entries with twelve `h1` elements on a
+  posts-on-front site, because `front-page.php` also serves the blog home.
+  `tests/blog-index-test.php` now covers that configuration by filter, without
+  changing any setting.
+- A wide `<pre>` scrolled the whole page sideways (1002px at 390px).
+- Plain HTML tables had no styling whatsoever.
 
 ### How the transparent header now behaves — fixed 2026-08-18
 

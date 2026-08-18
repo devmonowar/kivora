@@ -12,6 +12,18 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
+/*
+ * WordPress picks this template for the front page whichever way the site is
+ * configured — a static page *or* the blog index. Only the static page belongs
+ * here: on a site that shows posts on the front page, is_home() is true, and
+ * every post would otherwise render through content-page.php as a full page
+ * entry with its own h1. Hand those over to the posts index.
+ */
+if ( is_home() ) {
+	require __DIR__ . '/home.php';
+	return;
+}
+
 get_header();
 ?>
 

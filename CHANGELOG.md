@@ -60,6 +60,22 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- On a site that shows posts on the front page, the blog index rendered every
+  post as a full page entry — whole post bodies stacked on the index, each with
+  its own `h1`, twelve of them on one page. WordPress picks `front-page.php` for
+  the front page whichever way the site is configured, and that template only
+  ever handled the static-page case; it now hands the blog case to the posts
+  index. `tests/blog-index-test.php` covers the configuration this install does
+  not use.
+- A `<pre>` block wider than the column made the entire page scroll sideways —
+  1002px of horizontal overflow at 390px on the Theme Unit Test's "Markup: HTML
+  Tags and Formatting" post. Preformatted text now scrolls inside its own box,
+  and long unbroken strings in entry and comment content break instead of
+  pushing the column open.
+- Plain HTML tables (imported content, classic posts — anything that is not a
+  core Table block) had no styling at all and rendered as cramped, borderless
+  columns. They now get collapsed borders, cell padding, and a styled caption,
+  all through `:where()` so the Table block's own styles still win.
 - A transparent header overlapped the page title. Two conditions that had to
   agree did not: `header.php` made the header transparent from the Customizer
   setting on the front page *or* from the per-page meta, while the body class

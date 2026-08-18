@@ -55,6 +55,56 @@
 	margin-block-start: var(--kivora-spacing-lg);
 }
 
+/*
+ * Preformatted text is the one block that keeps its own width no matter how
+ * narrow the column is: the Theme Unit Test's "Markup: HTML Tags and
+ * Formatting" post carries a 1376px <pre>, which made the whole page scroll
+ * sideways at both viewports. It scrolls inside its own box instead.
+ */
+.kivora-entry__content pre,
+.kivora-comments pre {
+	max-inline-size: 100%;
+	overflow-x: auto;
+}
+
+/*
+ * Long unbroken strings — pasted URLs, code spans, German compounds — would
+ * push the column open the same way.
+ */
+.kivora-entry__content,
+.kivora-comments .comment-content {
+	overflow-wrap: break-word;
+}
+
+/*
+ * Plain HTML tables — imported content, classic editor posts, anything not a
+ * core Table block — arrive with no styling at all and render as cramped,
+ * borderless columns. Wrapped in :where() so they carry no specificity: the
+ * Table block's own styles, and any plugin's, still win.
+ */
+:where(.kivora-entry__content, .kivora-comments .comment-content) table {
+	inline-size: 100%;
+	border-collapse: collapse;
+}
+
+:where(.kivora-entry__content, .kivora-comments .comment-content) th,
+:where(.kivora-entry__content, .kivora-comments .comment-content) td {
+	padding: var(--kivora-spacing-xs);
+	border-block-end: 1px solid var(--kivora-color-border-muted);
+	text-align: start;
+	vertical-align: top;
+}
+
+:where(.kivora-entry__content, .kivora-comments .comment-content) th {
+	font-weight: 700;
+}
+
+:where(.kivora-entry__content, .kivora-comments .comment-content) caption {
+	padding-block-end: var(--kivora-spacing-xs);
+	font-size: var(--kivora-font-size-small);
+	color: var(--kivora-color-border-muted);
+}
+
 /* 2. Post navigation (06-single-post-system.md §2) */
 .post-navigation {
 	margin-block: var(--kivora-spacing-xl);

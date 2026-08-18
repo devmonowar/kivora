@@ -24,6 +24,7 @@ php tests/pattern-check.php       # block pattern headers, markup, registration
 php tests/i18n-test.php           # compiles a throwaway translation and proves it loads
 php tests/single-post-test.php    # every Single Post System feature end to end
 php tests/page-template-test.php  # page templates and per-page overrides
+php tests/blog-index-test.php     # the posts index on a posts-on-front site
 ```
 
 `contrast-check.php` needs no WordPress; the rest bootstrap it via
@@ -36,11 +37,15 @@ not be activated):
 wp plugin install theme-check
 ```
 
-`render-single.php` and `render-page.php` are helpers, not standalone checks:
-they render one post or page through the template hierarchy in a fresh process.
-That avoids depending on permalink behaviour and stops enqueue state leaking
-between cases. Both take an optional `CONSTANT=value` argument that is defined
-before WordPress loads — which is how plugin compatibility is tested, since the
+`render-single.php`, `render-page.php` and `render-home.php` are helpers, not
+standalone checks: they render one post, page, or the posts index through the
+template hierarchy in a fresh process. That avoids depending on permalink
+behaviour and stops enqueue state leaking between cases. `render-home.php`
+additionally forces `show_on_front` to `posts` by filter, so the configuration
+this install does not use is still covered without changing any setting.
+
+The first two take an optional `CONSTANT=value` argument that is defined before
+WordPress loads — which is how plugin compatibility is tested, since the
 compatibility layer detects plugins by constant:
 
 ```
