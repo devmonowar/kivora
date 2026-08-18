@@ -80,6 +80,7 @@ $kivora_services = array(
 	'\\Kivora\\Page\\Settings',
 	'\\Kivora\\Post\\Manager',
 	'\\Kivora\\Compatibility\\Manager',
+	'\\Kivora\\Demo\\Library',
 );
 
 foreach ( $kivora_services as $kivora_service_class ) {

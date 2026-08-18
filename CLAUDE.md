@@ -7,6 +7,7 @@ This file is loaded automatically; keep it current when a decision changes.
 - **Shipped history:** `CHANGELOG.md`
 - **Specification (source of truth):** `C:\github\theme-spec`
 - **Verification scripts:** `tests/README.md`
+- **Demos:** `docs/demo-library.md` (the demo library, how one is built and tested)
 
 ---
 
@@ -58,7 +59,7 @@ the last run:
 - Accessibility: 7 page types, 0 problems; 14/14 keyboard checks
 - WCAG AA contrast: all 8 palettes, worst pair 4.83:1
 - RTL, visual (desktop + mobile): pass
-- Counts: 18 patterns · 7 style variations · 3 page templates · 12 services
+- Counts: 18 patterns · 7 style variations · 3 page templates · 13 services
 
 ### Remaining before submission
 
@@ -66,6 +67,11 @@ the last run:
    checks cannot judge announcement quality, and the accessibility-ready review
    is done by a person.
 2. Upload to WordPress.org.
+3. Optional: the second demo v1 allows (blog/portfolio). The first one,
+   **Creative Studio**, is built, imported and verified end to end — the demo
+   library, the build recipe and the import test rig are in
+   `docs/demo-library.md`. Service count is now 13: `Kivora\Demo\Library` hooks
+   only into One Click Demo Import, so a site without that plugin is untouched.
 
 No known open defects. The transparent-header bug is fixed (2026-08-18), and the
 fresh install carrying Theme Unit Test data has been verified — that pass found

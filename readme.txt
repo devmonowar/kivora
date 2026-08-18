@@ -50,6 +50,10 @@ Open Appearance > Editor > Styles. Colours, spacing, and type sizes are design t
 
 Yes. When an SEO plugin such as Yoast or Rank Math is active, the theme stops emitting its own structured data so the page is not described twice. When a page is built with Elementor or Beaver Builder, the theme steps back and lets the builder control that page's layout.
 
+= How do I import the demo site? =
+
+Install the free One Click Demo Import plugin and open Appearance > Import Demo Data. Kivora's starter demos appear there, and importing one brings in its pages, posts, images, menus, widgets and theme settings. The theme bundles no demo content and adds no admin screen of its own: without that plugin, nothing about the theme changes.
+
 = Where are the sidebar and footer widgets? =
 
 Appearance > Widgets. The theme registers a Main Sidebar, four footer columns, and optional Before Content and After Content areas. Empty footer columns are skipped, so the footer grid adapts to how many you use.
@@ -75,6 +79,20 @@ placeholder.svg
 Source: bundled with the theme, assets/images/placeholder.svg
 Created for this theme by the Kivora Team.
 License: GPLv2 or later
+
+== External Services ==
+
+Kivora offers starter demos through the One Click Demo Import plugin. If, and only if, that plugin is installed and activated, the theme reads a list of available demos from the Kivora demo library:
+
+Service: Kivora demo library, hosted on GitHub Pages
+Requested: https://devmonowar.github.io/wp-theme-demo-library/kivora/demo-library.json and the demo files it links to
+When: only in wp-admin, when the Import Demo Data screen is opened; the result is cached for six hours
+Sent: nothing. The request carries no site data, no personal data and no identifiers; it is an ordinary read of a static file.
+Provider: GitHub Pages, https://pages.github.com/
+Terms of service: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
+Privacy policy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
+
+Importing a demo then downloads that demo's content, widget, settings and image files from the same address, so the images end up in your own Media Library. Nothing is requested unless you open that screen or start an import.
 
 == Changelog ==
 

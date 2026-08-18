@@ -21,6 +21,6 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<h2 class="wp-block-heading"><?php echo esc_html_x( 'Latest writing', 'Sample section heading', 'kivora' ); ?></h2>
 	<!-- /wp:heading -->
 
-	<!-- wp:latest-posts {"postsToShow":3,"displayPostContent":true,"excerptLength":22,"displayPostDate":true,"postLayout":"grid","columns":3,"displayFeaturedImage":true,"featuredImageAlign":"left","align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|lg"}}}} /-->
+	<!-- wp:latest-posts {"postsToShow":3,"displayPostContent":true,"excerptLength":22,"displayPostDate":true,"postLayout":"grid","columns":3,"displayFeaturedImage":true,"featuredImageSizeSlug":"medium","align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|lg"}}}} /-->
 </div>
 <!-- /wp:group -->

@@ -234,6 +234,18 @@ svg {
 	opacity: 0.8;
 }
 
+/*
+ * core/latest-posts in its grid layout, which the Latest Posts pattern uses.
+ * Core sizes each thumbnail to its own proportions, so a row of posts whose
+ * featured images differ in shape comes out ragged, with every title starting
+ * at a different height. Only the grid is touched; a list keeps core's sizing.
+ */
+.wp-block-latest-posts.is-grid .wp-block-latest-posts__featured-image img {
+	width: 100%;
+	aspect-ratio: 16 / 9;
+	object-fit: cover;
+}
+
 /* Sticky posts are marked, not restyled — the badge is added by the blog
    template; this keeps the card itself distinguishable without colour alone. */
 .sticky {

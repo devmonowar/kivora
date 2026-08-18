@@ -6,6 +6,14 @@ All notable changes to Kivora are documented in this file.
 
 ### Added
 
+- Starter demos, offered through the free One Click Demo Import plugin. The
+  theme bundles no demo content and adds no admin screen: `Kivora\Demo\Library`
+  hooks only into that plugin's own filters, reads the demo list from the
+  Kivora demo library (cached six hours, version-gated by each demo's
+  `requires`), and after an import assigns the front page, posts page, privacy
+  page, menu locations and site icon, and repoints the demo's internal links at
+  the site it landed on. The external request is disclosed in `readme.txt`.
+
 - v1 foundation: theme architecture, PSR-4-style service autoloading, folder structure per `theme-spec`.
 - Core theme setup (title tag, post thumbnails, HTML5 support, nav menus, sidebar widget area).
 - Design tokens via `theme.json` with `kivora-` prefixed CSS custom property aliases.
@@ -60,6 +68,11 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- The Latest Posts pattern floated each post's featured image to the left of its
+  own excerpt, so in the three-column grid the text wrapped around the image and
+  spilled under the neighbouring columns. The image now sits above the text at
+  the medium size, and the theme keeps grid thumbnails to one shape so the
+  titles line up.
 - On a site that shows posts on the front page, the blog index rendered every
   post as a full page entry — whole post bodies stacked on the index, each with
   its own `h1`, twelve of them on one page. WordPress picks `front-page.php` for

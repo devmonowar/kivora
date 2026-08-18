@@ -17,7 +17,7 @@ Last verified: 2026-08-17. Release artifact: `../kivora-build/kivora-1.0.0.zip`
 ## Status: v1 is feature-complete
 
 All 12 planned steps plus the official Theme Check pass are done.
-Counts: 18 patterns · 7 style variations · 3 page templates · 12 service
+Counts: 18 patterns · 7 style variations · 3 page templates · 13 service
 classes · 10 stylesheets · 21 validated `style.css` tags.
 
 | Check | Result (2026-08-17) |
@@ -43,8 +43,21 @@ classes · 10 stylesheets · 21 validated `style.css` tags.
    checks cannot judge announcement quality, and the accessibility-ready review
    is done by a person.
 2. **Upload to WordPress.org.**
+3. **Second demo** (the niche blog/portfolio one) — v1 allows two
+   (`03-v1-demo-strategy.md`); one is built. Optional before submission.
 
 No known open defects.
+
+## Demos — first one built 2026-08-19
+
+v1 allows two demos and the first is done: **Creative Studio**, a design-studio
+site, in `C:\github\wp-theme-demo-library\kivora\`. Details, the build recipe
+and what is left are in `docs/demo-library.md`.
+
+The theme side is `Kivora\Demo\Library`: it hooks *only* into One Click Demo
+Import's filters, so a site without that plugin is untouched — no bundled
+importer, no admin screen, no plugin nag. The manifest fetch is disclosed in
+`readme.txt` under **External Services**, which WordPress.org requires.
 
 ### Theme Unit Test verification — done 2026-08-18
 
