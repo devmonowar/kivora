@@ -72,6 +72,16 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- Wide and Full width did nothing outside a pattern. `align-wide` support is
+  what puts those two buttons in the editor and `theme.json` declares both
+  widths, so the editor drew a wide block breaking out of the text column --
+  but nothing styled `.alignwide` on the front end, and a block anyone aligned
+  by hand came out at the reading width. Patterns were never affected, which is
+  why it survived every demo: their own constrained groups get layout rules
+  from WordPress. Both alignments now break out where there is room, stay
+  inside the column beside a sidebar, and collapse to the column on a phone.
+  `tests/visual/align-check.js` measures all three cases.
+
 - Every Kivora control in the Customizer did nothing in the live preview. The
   preview works by filtering the settings option, and it installs those filters
   at `customize_preview_init` — but `Theme_Settings` caches the merged settings

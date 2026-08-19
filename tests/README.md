@@ -52,6 +52,15 @@ compatibility layer detects plugins by constant:
 php tests/render-single.php 15 WPSEO_VERSION=99.9
 ```
 
+`align-check.js` is the odd one: it creates a throwaway page carrying a wide-
+and a full-aligned block (`align-fixture.php`), measures them against the
+reading column at both viewports, and deletes it again. No install is
+guaranteed to have content using those two buttons, and the failure it guards
+is invisible to markup assertions -- the block renders, it is simply the wrong
+width. It checks both directions: wide has to break out of the column where
+there is room, and has to stay inside it beside a sidebar, where breaking out
+puts the block on top of the widgets.
+
 ## The demo library
 
 ```

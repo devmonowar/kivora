@@ -24,7 +24,8 @@
 		"check:demo-library": "php tests/demo-library-check.php",
 		"check:visual": "node tests/visual/shots.js && node tests/visual/rtl-check.js",
 		"check:a11y": "node tests/visual/a11y-check.js && node tests/visual/keyboard-check.js",
-		"check": "npm run check:php && npm run check:visual && npm run check:a11y",
+		"check:align": "node tests/visual/align-check.js",
+		"check": "npm run check:php && npm run check:visual && npm run check:a11y && npm run check:align",
 		"format": "prettier --write \"assets/**/*.{css,js}\"",
 		"i18n": "php \"%USERPROFILE%/bin/wp-cli.phar\" i18n make-pot . languages/kivora.pot --domain=kivora --exclude=docs,node_modules,vendor,bin,tests",
 		"package": "php bin/package.php"

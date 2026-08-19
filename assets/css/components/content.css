@@ -49,6 +49,50 @@
 	margin-block-end: 0;
 }
 
+/*
+ * Wide and full alignment inside ordinary content.
+ *
+ * add_theme_support( 'align-wide' ) is what puts the Wide and Full buttons in
+ * the editor, and theme.json declares both widths, so the editor showed a
+ * wide-aligned block breaking out of the text column -- while the front end
+ * left it at the reading width, because nothing here styled .alignwide. The
+ * two disagreed on every post anyone aligned by hand. Patterns were never
+ * affected: their own constrained groups get layout rules from WordPress.
+ *
+ * The width is clamped against the viewport as well as against wideSize, so a
+ * wide block on a narrow screen simply stays the width of the column instead of
+ * pushing the page sideways. The gutter subtracted (2rem) is wider than any
+ * scrollbar, which is what keeps 100vw honest here.
+ */
+/*
+ * Only where there is room. Beside a sidebar the column is all the width there
+ * is, and breaking out of it puts the image straight over the widgets -- which
+ * is what the Theme Unit Test's "Block: Image" post did on the first attempt.
+ */
+.kivora-layout:not([class*="kivora-layout--sidebar-"]) .kivora-entry__content > .alignwide,
+.kivora-layout:not([class*="kivora-layout--sidebar-"]) .kivora-entry__content > .alignfull {
+	margin-inline: calc((100% - var(--kivora-align-width)) / 2);
+	inline-size: var(--kivora-align-width);
+	max-inline-size: var(--kivora-align-width);
+}
+
+.kivora-layout:not([class*="kivora-layout--sidebar-"]) .kivora-entry__content > .alignwide {
+	--kivora-align-width: max(
+		100%,
+		min(var(--wp--style--global--wide-size, 1200px), 100vw - (var(--kivora-spacing-sm) * 2))
+	);
+}
+
+.kivora-layout:not([class*="kivora-layout--sidebar-"]) .kivora-entry__content > .alignfull {
+	--kivora-align-width: max(100%, 100vw - (var(--kivora-spacing-sm) * 2));
+}
+
+/* An image or gallery that has grown wider should fill the room it took. */
+.kivora-entry__content > .alignwide img,
+.kivora-entry__content > .alignfull img {
+	inline-size: 100%;
+}
+
 .kivora-entry__content h2,
 .kivora-entry__content h3,
 .kivora-entry__content h4 {
