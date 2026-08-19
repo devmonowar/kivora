@@ -59,7 +59,7 @@ the last run:
 - Accessibility: 7 page types, 0 problems; 14/14 keyboard checks
 - WCAG AA contrast: all 8 palettes, worst pair 4.83:1
 - RTL, visual (desktop + mobile): pass
-- Counts: 18 patterns · 7 style variations · 3 page templates · 13 services
+- Counts: 18 patterns · 7 style variations · 3 page templates · 14 services
 
 ### Remaining before submission
 
@@ -73,7 +73,13 @@ the last run:
    `docs/demo-library.md`. Service count is now 13: `Kivora\Demo\Library` hooks
    only into One Click Demo Import, so a site without that plugin is untouched.
 
-No known open defects. The transparent-header bug is fixed (2026-08-18), and the
+No known open defects. A code-review pass over the shipping code on 2026-08-19
+found and fixed nine, none of which the checks could have caught — the worst
+left every Kivora Customizer control inert in the live preview. The reasoning is
+in `docs/v1-progress.md`; the rule it leaves behind is in the architecture notes
+below.
+
+The transparent-header bug is fixed (2026-08-18), and the
 fresh install carrying Theme Unit Test data has been verified — that pass found
 and fixed three more defects (blog index on a posts-on-front site, a `<pre>` that
 scrolled the page sideways, unstyled tables). Details in `docs/v1-progress.md`.
@@ -126,6 +132,12 @@ packaging mistakes.
   Composer is dev-only (PHPCS); it must never be required to run the theme.
 - **Every service exposes `boot()`** and is registered in the `$kivora_services`
   array in `functions.php`.
+- **Never read a setting during theme load.** `boot()` runs while the theme
+  loads. `Theme_Settings` caches on first read, and the Customizer preview only
+  installs the option filters it works through at `customize_preview_init`, much
+  later — so one early read freezes the saved values into the preview and every
+  control stops doing anything. `boot()` registers hooks; the gate goes inside
+  the callback. `Theme_Settings::flush()` is hooked as a backstop, not a licence.
 - **Hook format is `kivora/{location}/{action}`** (`02-naming-conventions.md` §4).
   This conflicts with WPCS `ValidHookName`, which is excluded in
   `phpcs.xml.dist` for that reason. The spec wins — do not "fix" the hooks.
@@ -138,9 +150,15 @@ packaging mistakes.
 - **Compatibility layer** loads `inc/compatibility/{key}.php` only when a plugin
   constant is detected (SEO plugins suppress the theme's JSON-LD; page builders
   drop the sidebar only on posts they actually own).
+- **Templates that delegate use `locate_template()`, never `__DIR__`.**
+  `category.php`, `tag.php`, `home.php` and `front-page.php` hand off to another
+  template; a hard-coded path skips a child theme's override.
 - **Intentionally empty folders:** `parts/` (classic/hybrid theme, no block
   templates — `full-site-editing` tag was deliberately dropped),
   `assets/fonts/` (system fonts only), `template-parts/layouts/`.
+  They are declared in `$intentionally_empty` in `bin/package.php`, which fails
+  the build on any other directory that reaches the ZIP empty — that is how a
+  stray `inc/customizer/` was caught still shipping.
 - **Text domain is `kivora`.** Never use the `_()` shorthand. Regenerate the POT
   whenever strings change: `npm run i18n`. Check the `Report-Msgid-Bugs-To`
   header afterwards — WP-CLI builds it from the *directory* name, so it comes out

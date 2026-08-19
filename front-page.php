@@ -17,10 +17,11 @@ if ( ! defined( 'ABSPATH' ) ) {
  * configured — a static page *or* the blog index. Only the static page belongs
  * here: on a site that shows posts on the front page, is_home() is true, and
  * every post would otherwise render through content-page.php as a full page
- * entry with its own h1. Hand those over to the posts index.
+ * entry with its own h1. Hand those over to the posts index -- through
+ * locate_template(), so a child theme's home.php is the one that answers.
  */
 if ( is_home() ) {
-	require __DIR__ . '/home.php';
+	require locate_template( 'home.php' );
 	return;
 }
 

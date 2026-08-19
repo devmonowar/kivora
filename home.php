@@ -9,4 +9,5 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-require __DIR__ . '/index.php';
+// See category.php: locate_template() so a child theme's index.php still wins.
+require locate_template( 'index.php' );

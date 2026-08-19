@@ -49,6 +49,17 @@ class Library {
 	private const CACHE_TTL = 6 * HOUR_IN_SECONDS;
 
 	/**
+	 * How long a failed fetch is remembered.
+	 *
+	 * Long enough that a library that is down does not mean a request on every
+	 * load of the import screen, short enough that the screen stops claiming
+	 * there are no demos once the host is back.
+	 *
+	 * @var int
+	 */
+	private const CACHE_TTL_FAILED = 15 * MINUTE_IN_SECONDS;
+
+	/**
 	 * Boot: only the plugin's own hooks, so a site without it is untouched.
 	 */
 	public function boot(): void {
@@ -133,7 +144,14 @@ class Library {
 		}
 
 		$manifest = $this->fetch( self::MANIFEST_URL );
-		$demos    = array();
+
+		if ( ! $manifest ) {
+			set_transient( self::CACHE_KEY, array(), self::CACHE_TTL_FAILED );
+
+			return array();
+		}
+
+		$demos = array();
 
 		foreach ( (array) ( $manifest['demos'] ?? array() ) as $entry ) {
 			if ( empty( $entry['file'] ) || empty( $entry['name'] ) ) {
@@ -165,7 +183,7 @@ class Library {
 			);
 		}
 
-		set_transient( self::CACHE_KEY, $demos, self::CACHE_TTL );
+		set_transient( self::CACHE_KEY, $demos, $demos ? self::CACHE_TTL : self::CACHE_TTL_FAILED );
 
 		return $this->gate( $demos );
 	}
@@ -314,10 +332,13 @@ class Library {
 			$content = str_replace( $source, $target, $post->post_content );
 
 			if ( $content !== $post->post_content ) {
+				// wp_update_post() unslashes what it is given, so content that
+				// legitimately contains a backslash -- a Windows path in a code
+				// block, a regex in a snippet -- would lose it on every import.
 				wp_update_post(
 					array(
 						'ID'           => $post->ID,
-						'post_content' => $content,
+						'post_content' => wp_slash( $content ),
 					)
 				);
 			}

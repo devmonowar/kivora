@@ -47,7 +47,12 @@ class Manager {
 		$featured_id = self::get_featured_post_id();
 
 		if ( $featured_id ) {
-			$query->set( 'post__not_in', array( $featured_id ) );
+			// Merged, not assigned: a plugin or a child theme filtering the same
+			// query earlier may already be excluding posts, and overwriting the
+			// list would quietly put them back.
+			$excluded = (array) $query->get( 'post__not_in', array() );
+
+			$query->set( 'post__not_in', array_values( array_unique( array_merge( $excluded, array( $featured_id ) ) ) ) );
 		}
 	}
 

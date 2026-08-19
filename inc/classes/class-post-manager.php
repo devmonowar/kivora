@@ -220,16 +220,29 @@ class Manager {
 			'headline'         => wp_strip_all_tags( get_the_title( $post ) ),
 			'datePublished'    => get_the_date( DATE_W3C, $post ),
 			'dateModified'     => get_the_modified_date( DATE_W3C, $post ),
-			'author'           => array(
-				'@type' => 'Person',
-				'name'  => get_the_author_meta( 'display_name', (int) $post->post_author ),
-				'url'   => get_author_posts_url( (int) $post->post_author ),
-			),
 			'publisher'        => array(
 				'@type' => 'Organization',
 				'name'  => get_bloginfo( 'name', 'display' ),
 			),
 		);
+
+		/*
+		 * Imported content often carries post_author 0, which resolves to no
+		 * display name and to an author URL ending in a bare slash. A Person
+		 * with an empty name is worse than no author at all, so the property is
+		 * left out -- the same call kivora_posted_by() already makes for the
+		 * visible byline.
+		 */
+		$author_id   = (int) $post->post_author;
+		$author_name = $author_id ? (string) get_the_author_meta( 'display_name', $author_id ) : '';
+
+		if ( '' !== trim( $author_name ) ) {
+			$schema['author'] = array(
+				'@type' => 'Person',
+				'name'  => $author_name,
+				'url'   => get_author_posts_url( $author_id ),
+			);
+		}
 
 		$description = wp_strip_all_tags( get_the_excerpt( $post ) );
 

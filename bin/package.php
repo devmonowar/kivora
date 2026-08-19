@@ -76,6 +76,22 @@ $excluded_files = array(
 );
 
 /**
+ * Directories that ship empty on purpose, and why.
+ *
+ * An empty folder is fine; an unannotated empty folder is a defect, because it
+ * cannot be told apart from work that was started and abandoned. Anything that
+ * ends up empty in the archive and is not named here stops the build rather
+ * than travelling to a reviewer -- inc/customizer/ did exactly that. It was
+ * dropped from the spec as unused, but git does not track empty directories
+ * and this script walks the filesystem, so it kept shipping unnoticed.
+ */
+$intentionally_empty = array(
+	'assets/fonts'           => 'system font stack, no bundled fonts',
+	'parts'                  => 'classic/hybrid theme, no block templates',
+	'template-parts/layouts' => 'reserved by the spec, unused in v1',
+);
+
+/**
  * Files WordPress or the review process requires. A missing one is a hard fail
  * rather than a warning: shipping without any of them fails review outright.
  */
@@ -173,6 +189,7 @@ $dir_count     = 0;
 $excluded      = 0;
 $uncompressed  = 0;
 $shipped_files = array();
+$shipped_dirs  = array();
 
 foreach ( $iterator as $item ) {
 	$relative = str_replace( '\\', '/', substr( $item->getPathname(), strlen( $theme_dir ) + 1 ) );
@@ -184,6 +201,7 @@ foreach ( $iterator as $item ) {
 
 	if ( $item->isDir() ) {
 		$zip->addEmptyDir( $slug . '/' . $relative );
+		$shipped_dirs[] = $relative;
 		++$dir_count;
 		continue;
 	}
@@ -204,6 +222,33 @@ foreach ( $required_files as $required ) {
 	}
 }
 
+/*
+ * Directories that made it into the archive holding nothing. A folder whose
+ * only contents were excluded counts too: what matters is what the reviewer
+ * unzips, not what sits on this machine.
+ */
+$stray_empty = array();
+
+foreach ( $shipped_dirs as $shipped_dir ) {
+	if ( isset( $intentionally_empty[ $shipped_dir ] ) ) {
+		continue;
+	}
+
+	$prefix = $shipped_dir . '/';
+	$holds  = false;
+
+	foreach ( $shipped_files as $shipped_file ) {
+		if ( str_starts_with( $shipped_file, $prefix ) ) {
+			$holds = true;
+			break;
+		}
+	}
+
+	if ( ! $holds ) {
+		$stray_empty[] = $shipped_dir;
+	}
+}
+
 printf( "Packaged %s %s\n", $slug, $version );
 printf( "  %s\n", $zip_path );
 printf(
@@ -216,6 +261,12 @@ printf( "  %d dev paths excluded, %d entries in archive\n", $excluded, $file_cou
 
 if ( $missing ) {
 	printf( "  MISSING REQUIRED FILES: %s\n", implode( ', ', $missing ) );
+	exit( 1 );
+}
+
+if ( $stray_empty ) {
+	printf( "  EMPTY AND UNDECLARED: %s\n", implode( ', ', $stray_empty ) );
+	echo "  Delete them, or list them in \$intentionally_empty with a reason.\n";
 	exit( 1 );
 }
 

@@ -9,8 +9,8 @@ What is **left** and **why** decisions were made. What already **shipped** is in
 - **No new npm/composer packages without explicit approval** (`02-ai-development-rules.md` §3).
 - This `docs/` folder is dev-only and excluded from the release ZIP.
 
-Last verified: 2026-08-17. Release artifact: `../kivora-build/kivora-1.0.0.zip`
-(100 files, 153 KB).
+Last verified: 2026-08-19. Release artifact: `../kivora-build/kivora-1.0.0.zip`
+(101 files, 163 KB).
 
 ---
 
@@ -47,6 +47,39 @@ classes · 10 stylesheets · 21 validated `style.css` tags.
    (`03-v1-demo-strategy.md`); one is built. Optional before submission.
 
 No known open defects.
+
+## Code review pass — 2026-08-19
+
+A deliberate review of the shipping code (`functions.php`, `inc/`, the root
+templates, `template-parts/`), separate from the checks. It found nine defects,
+all fixed and listed in `CHANGELOG.md`. What is worth carrying forward is *why*
+the existing checks could not have found them:
+
+- **The Customizer preview was inert for every Kivora setting** — the worst of
+  them, and invisible to every automated check the theme has. `Theme_Settings`
+  caches on first read; the sidebar reads at `widgets_init`; the preview installs
+  its option filters at `customize_preview_init`, later. Nothing renders wrong,
+  so a screenshot cannot see it: the preview simply shows the saved site.
+  **Rule this leaves behind:** never read a setting during theme load. `boot()`
+  registers hooks; the gate belongs inside the callback.
+- **Child themes were broken in two ways** — `style.css` was never enqueued, and
+  four templates delegated with `require __DIR__`, so a child's `archive.php` or
+  `index.php` was skipped. This install has no child theme, so nothing exercised
+  either path. Proven by building a throwaway child theme, rendering with it,
+  and confirming the pre-fix code ignored it.
+- **Two defects only appear on content this install does not have** — a site
+  with exactly one post ("Nothing Found" printed under the featured card), and a
+  post with `post_author` 0 (an empty author in the JSON-LD).
+- **A double `h1` on empty search results** — the a11y check passes over pages
+  that have results.
+
+`bin/package.php` now fails on any directory that reaches the archive empty
+without being declared in `$intentionally_empty`. That is how `inc/customizer/`
+was found: it was dropped from the spec as unused, but git does not track empty
+directories and the packager walks the filesystem, so it kept shipping.
+
+Full suite re-run afterwards: Theme Check 0 required / 0 warnings, PHPCS 0/0,
+a11y 0 problems, keyboard 14/14, visual and RTL 0 failures.
 
 ## Demos — first one built 2026-08-19
 

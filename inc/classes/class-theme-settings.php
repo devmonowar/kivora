@@ -36,6 +36,29 @@ class Theme_Settings {
 	private const OPTION_KEY = 'kivora_theme_settings';
 
 	/**
+	 * Boot: keep the request cache honest.
+	 *
+	 * The cache exists so a page render does not re-read the option for every
+	 * setting, but it is only safe while nothing changes underneath it. Two
+	 * things do: the Customizer preview installs its own option filters at
+	 * customize_preview_init, long after the theme has loaded, and an import or
+	 * a save writes the option mid-request. Either one leaves a primed cache
+	 * answering with values that are no longer true.
+	 */
+	public function boot(): void {
+		add_action( 'customize_preview_init', array( __CLASS__, 'flush' ) );
+		add_action( 'add_option_' . self::OPTION_KEY, array( __CLASS__, 'flush' ) );
+		add_action( 'update_option_' . self::OPTION_KEY, array( __CLASS__, 'flush' ) );
+	}
+
+	/**
+	 * Drop the cached settings so the next read goes back to the option.
+	 */
+	public static function flush(): void {
+		self::$cache = null;
+	}
+
+	/**
 	 * Retrieve a single setting, falling back to its default when unset.
 	 *
 	 * The theme remains functional and visually correct with no saved

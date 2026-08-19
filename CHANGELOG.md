@@ -45,6 +45,10 @@ All notable changes to Kivora are documented in this file.
 
 ### Changed
 
+- `Tested up to` now reads 7.0. The theme is verified against WordPress 7.0.4
+  — a clean install carrying the Theme Unit Test data — and claiming 6.7 would
+  have shown visitors a compatibility warning the theme does not deserve.
+
 - Darkened the `success` (`#15803D`) and `warning` (`#B45309`) palette colors so
   every token pair meets WCAG AA contrast; the previous values failed at 3.3:1
   and 3.2:1 on white.
@@ -67,6 +71,53 @@ All notable changes to Kivora are documented in this file.
   correct before first paint.
 
 ### Fixed
+
+- Every Kivora control in the Customizer did nothing in the live preview. The
+  preview works by filtering the settings option, and it installs those filters
+  at `customize_preview_init` — but `Theme_Settings` caches the merged settings
+  the first time anything asks for one, and the sidebar's widget registration
+  asks at `widgets_init`, several hooks earlier. The preview frame therefore
+  rendered the saved values, whatever the panel said. The live-search gate has
+  moved out of `Search\Manager::boot()` into the callbacks it guards, and
+  `Theme_Settings` now drops its cache when the preview starts or the option is
+  written, so an early read cannot freeze it again.
+- A no-results search or archive rendered two `h1` elements: the template's own
+  heading and a second one inside the "Nothing Found" fragment. On a theme
+  tagged `accessibility-ready` that is a review failure. The fragment now uses
+  an `h2`.
+- On a site with exactly one published post, the blog index printed "Nothing
+  Found" directly beneath that post. The post is the Featured Post, so it
+  renders as the card above the grid and is excluded from the loop below —
+  leaving the loop empty and the empty-state message wrong. The message now
+  appears only when the page really has nothing on it.
+- A child theme's `style.css` never loaded, because the theme enqueued its own
+  four stylesheets and never `get_stylesheet_uri()`. The one file every child
+  theme author is told to edit had no effect. It is now enqueued last, and only
+  when a child theme is active — Kivora's own `style.css` holds nothing but the
+  theme header and is not worth a request.
+- `category.php`, `tag.php`, `home.php` and `front-page.php` delegate to another
+  template, and did it with `require __DIR__ . '/…'`. WordPress hands the parent
+  theme's `category.php` to a child theme that overrides only `archive.php`, and
+  a hard-coded path never looks back at the child — so the override was silently
+  ignored. They now go through `locate_template()`. Verified with a real child
+  theme: before, the child's `archive.php` was skipped; after, it renders.
+- The `BlogPosting` structured data named an author even when the post had none.
+  Imported content commonly carries `post_author` 0, which produced a `Person`
+  with an empty `name` and a URL ending in a bare slash. The property is now
+  omitted, matching what the visible byline already did.
+- The Featured Post exclusion assigned `post__not_in` rather than merging into
+  it, discarding exclusions any other `pre_get_posts` callback had already set.
+- Demo import: post content was handed to `wp_update_post()` unslashed during
+  the URL rewrite, so a backslash anywhere in an imported demo — a path in a
+  code block, a regex in a snippet — was stripped on arrival.
+- Demo import: a failed fetch of the demo library was cached as "no demos" for
+  six hours, and stayed that way after the host recovered. A failure is now
+  remembered for fifteen minutes and a success still for six hours.
+- `inc/customizer/` shipped inside the release ZIP as an empty directory. It was
+  dropped from the spec as unused, but git does not track empty directories and
+  `bin/package.php` walks the filesystem, so nothing noticed. The packager now
+  fails on any directory that lands in the archive empty without being declared
+  intentional, which is how the folder was found.
 
 - The Latest Posts pattern floated each post's featured image to the left of its
   own excerpt, so in the three-column grid the text wrapped around the image and

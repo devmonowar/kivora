@@ -27,22 +27,35 @@ class Manager {
 	const MAX_RESULTS = 5;
 
 	/**
-	 * Boot: register the REST route and print the JS config, both gated
-	 * on the "Enable Live Search (Ajax)" Customizer setting.
+	 * Boot: register the REST route and the JS config, both gated on the
+	 * "Enable Live Search (Ajax)" Customizer setting.
+	 *
+	 * The gate is inside each callback rather than here. boot() runs while the
+	 * theme loads, and reading a setting that early fills Theme_Settings's
+	 * request cache before the Customizer has installed the option filters its
+	 * preview works through -- which froze the saved values into the preview
+	 * frame and left every Kivora control in the Customizer doing nothing.
 	 */
 	public function boot(): void {
-		if ( ! \Kivora\Theme_Settings::get( 'live_search_enabled' ) ) {
-			return;
-		}
-
 		add_action( 'rest_api_init', array( $this, 'register_routes' ) );
 		add_action( 'wp_footer', array( $this, 'print_config' ) );
+	}
+
+	/**
+	 * Whether live search is switched on.
+	 */
+	private function is_enabled(): bool {
+		return (bool) \Kivora\Theme_Settings::get( 'live_search_enabled' );
 	}
 
 	/**
 	 * Register the `kivora/v1/search` REST route.
 	 */
 	public function register_routes(): void {
+		if ( ! $this->is_enabled() ) {
+			return;
+		}
+
 		register_rest_route(
 			'kivora/v1',
 			'/search',
@@ -106,6 +119,10 @@ class Manager {
 	 * follow instead.
 	 */
 	public function print_config(): void {
+		if ( ! $this->is_enabled() ) {
+			return;
+		}
+
 		wp_print_inline_script_tag(
 			wp_json_encode(
 				array(

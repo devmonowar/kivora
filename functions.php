@@ -68,6 +68,9 @@ require KIVORA_THEME_DIR . '/inc/helpers/template-tags.php';
  * each one must expose a boot() method (03-php-standards.md core architecture).
  */
 $kivora_services = array(
+	// First: it flushes its own request cache when the Customizer preview or an
+	// import changes the option underneath it.
+	'\\Kivora\\Theme_Settings',
 	'\\Kivora\\Theme\\Manager',
 	'\\Kivora\\Assets\\Manager',
 	'\\Kivora\\Customizer\\Manager',

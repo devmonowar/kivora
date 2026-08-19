@@ -50,8 +50,16 @@ $kivora_featured_id = ( is_home() && ! is_paged() ) ? \Kivora\Blog\Manager::get_
 			</div>
 
 			<?php the_posts_pagination(); ?>
-		<?php else : ?>
-			<?php get_template_part( 'template-parts/content/content', 'none' ); ?>
+		<?php elseif ( ! $kivora_featured_id ) : ?>
+			<?php
+			/*
+			 * Only when the page really is empty. On a site with one published
+			 * post that post is the Featured Post, so it renders as the card
+			 * above and is excluded from this loop -- which used to print
+			 * "Nothing Found" directly underneath it.
+			 */
+			get_template_part( 'template-parts/content/content', 'none' );
+			?>
 		<?php endif; ?>
 
 		<?php kivora_widget_area( 'after-content' ); ?>

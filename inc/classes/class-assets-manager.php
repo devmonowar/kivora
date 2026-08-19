@@ -130,6 +130,23 @@ class Manager {
 			wp_enqueue_script( 'comment-reply' );
 		}
 
+		/*
+		 * A child theme's style.css, last so its rules win.
+		 *
+		 * Kivora's own style.css carries nothing but the theme header, so it is
+		 * not worth a request on its own -- but get_stylesheet_uri() resolves to
+		 * the child's file when one is active, and without this the only
+		 * stylesheet a child theme author is told to edit never loads at all.
+		 */
+		if ( is_child_theme() ) {
+			wp_enqueue_style(
+				'kivora-child',
+				get_stylesheet_uri(),
+				array( 'kivora-global', 'kivora-header', 'kivora-footer', 'kivora-content' ),
+				wp_get_theme()->get( 'Version' )
+			);
+		}
+
 		$this->add_page_background_style();
 
 		wp_enqueue_script_module(

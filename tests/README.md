@@ -109,6 +109,12 @@ vendor/bin/phpcbf       # auto-fix what is fixable
   simulating plugin constants, not by installing Elementor or Yoast.
 - **A fresh install with Theme Unit Test data.** These run against whatever
   content this site has.
+- **Child themes.** Nothing here runs with one active, and two defects lived
+  there: `style.css` was never enqueued, and four templates delegated with
+  `require __DIR__` instead of `locate_template()`. Verified once by hand --
+  drop a `style.css` with `Template: Kivora` and an `archive.php` into
+  `wp-content/themes/`, point the `stylesheet` option at it, load the site and a
+  category archive, then put the option back.
 - **Importing a demo.** `demo-library-check.php` proves the library is
   reachable and coherent, not that a real import lands correctly. That rig is in
   `docs/demo-library.md` and needs a throwaway install.
