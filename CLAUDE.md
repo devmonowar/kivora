@@ -68,6 +68,11 @@ the last run:
    is done by a person.
 2. Upload to WordPress.org.
 
+Neither is blocked by anything. `docs/v1-progress.md` also lists three
+judgement calls left for a person — two Customizer controls that deliberately do
+nothing in v1, that CSS and JS have never been linted (`node_modules/` is
+empty), and old local credentials still in the git history.
+
 **Both demos v1 allows are built** (2026-08-20): **Creative Studio** (business)
 and **Fieldnotes** (personal blog), each imported and verified end to end on a
 clean install. A third demo is v2 work. The demo library, the build recipe and
@@ -151,6 +156,13 @@ packaging mistakes.
 - **Compatibility layer** loads `inc/compatibility/{key}.php` only when a plugin
   constant is detected (SEO plugins suppress the theme's JSON-LD; page builders
   drop the sidebar only on posts they actually own).
+- **Wide and Full alignment is the theme's job, and only without a sidebar.**
+  `add_theme_support( 'align-wide' )` puts the buttons in the editor;
+  WordPress styles `.alignwide` only inside a `layout: constrained` group, so
+  patterns worked and ordinary content did not. The rules are in
+  `content.css`, scoped to `.kivora-layout:not([class*="--sidebar-"])` — beside
+  a sidebar the column is all the width there is, and breaking out of it puts
+  the block on top of the widgets. `npm run check:align` measures all of it.
 - **Templates that delegate use `locate_template()`, never `__DIR__`.**
   `category.php`, `tag.php`, `home.php` and `front-page.php` hand off to another
   template; a hard-coded path skips a child theme's override.
@@ -171,6 +183,22 @@ packaging mistakes.
   utility is `.kivora-sr-only`; both are styled.
 
 ---
+
+## The three throwaway installs, and what is in them
+
+All disposable; none of them is the theme's source of truth. Paths, databases
+and sign-ins are in `docs/local-env.md` (not committed).
+
+| Install | Holds | Notes |
+|---|---|---|
+| `kivora-fresh` | Theme Unit Test data | judge visuals here; it has the alignment and markup stress posts |
+| `kivora-demo` | the **Fieldnotes** demo | the demo build site; every build clears it first |
+| `kivora-import-test` | **Fieldnotes**, imported | its `MANIFEST_URL` is patched to `127.0.0.1:8099`, on purpose |
+
+Each carries its **own copy of the theme**, installed from the release ZIP. A
+copy goes stale the moment the theme changes: Demo 2 was first judged against
+a four-day-old copy without anyone noticing. Reinstall before trusting what
+you see there.
 
 ## Verifying changes
 

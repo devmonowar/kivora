@@ -9,7 +9,7 @@ What is **left** and **why** decisions were made. What already **shipped** is in
 - **No new npm/composer packages without explicit approval** (`02-ai-development-rules.md` §3).
 - This `docs/` folder is dev-only and excluded from the release ZIP.
 
-Last verified: 2026-08-19. The release ZIP is built last, from the finished
+Last verified: 2026-08-20. The release ZIP is built last, from the finished
 code, and `kivora-build/` is left empty in between — see `CLAUDE.md`. The last
 build was 101 files, 163 KB.
 
@@ -152,6 +152,45 @@ viewport edge. That template is meant for page-builder content and full-bleed
 patterns, which carry their own widths.
 
 ---
+
+## Open questions a person has to answer
+
+None of these blocks anything. They are judgement calls that were noticed and
+deliberately left alone, written down so they are not re-discovered as if new.
+
+### Two Customizer controls that do nothing
+
+`header_layout` offers Standard, Centered and Stacked; `search_trigger_style`
+offers Modal and Inline. Only the first option of each is implemented, and both
+controls say so in their own description ("Only 'Standard' is implemented in v1;
+other layouts are reserved for a future release"). Nothing reads either setting.
+
+That is honest but arguable: a reviewer may take the view that a theme should
+not offer an option that does nothing, however plainly it is labelled. The
+choices are: leave them, drop the unimplemented choices so each control has one
+option (pointless), or remove the controls until v2 implements them.
+
+`blog_layout` and `blog_pagination_type` are worse in one sense and better in
+another: they sit in `Theme_Settings::defaults()` with no control and no reader
+at all, so nobody can see them. Dead, but invisible.
+
+### CSS and JavaScript have never been linted
+
+`node_modules/` is empty on this machine, so `npm run lint:css`, `lint:js`,
+`format` and the `wp-env` scripts have never run. Playwright is resolved
+separately, which is why the browser checks work. PHPCS covers the PHP and
+nothing covers the rest.
+
+`stylelint`, `eslint` and `prettier` are already declared in `package.json`, so
+installing them is not adding a dependency -- but it is a change to the
+environment and was not made without asking.
+
+### The old local credentials are still in the git history
+
+They were removed from the working tree on 2026-08-19 and moved to
+`docs/local-env.md`, which is ignored. The earlier commits still contain them.
+Rewriting that means force-pushing over published commits; for localhost-only
+accounts on throwaway installs it did not seem worth it.
 
 ## Deviation from spec: no Vite pipeline
 

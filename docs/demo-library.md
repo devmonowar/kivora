@@ -13,7 +13,7 @@ The theme itself ships **no demo content** — this is all outside the package.
 | Theme side | `Kivora\Demo\Library` (`inc/classes/class-demo-library.php`) |
 | Demo build site | `C:\xampp\htdocs\kivora-demo` |
 | Import test site | `C:\xampp\htdocs\kivora-import-test` |
-| Build scripts | scratchpad `demo/` and `img/` (see below) |
+| Build scripts | `kivora/build/` **in the library repo** — committed, not scratch |
 | Their databases and sign-ins | `docs/local-env.md`, not committed |
 
 The manifest URL is a **frozen public API**: released installs ask for that
@@ -79,11 +79,12 @@ there is no admin page and no nag, and the outbound request is disclosed in
 
 ## Rebuilding or adding a demo
 
-1. Build the site on `kivora-demo` (`php <scratchpad>/demo/build-demo.php` —
-   re-runnable; it clears the previous run first). Copy lives in
-   `demo/content.php`, images are cropped by `img/build-assets.php` from
-   CC0 sources fetched through Openverse (`img/fetch-openverse.php`, which paces
-   itself: Openverse answers a burst of anonymous searches with a 429).
+1. Build the site on `kivora-demo` from the library repo:
+   `php kivora/build/fieldnotes/build.php` (or `creative-studio/build-demo.php`).
+   Re-runnable; each run clears the previous one. The copy is in that folder's
+   `content.php`; the images are the published ones in `assets/<id>/uploads/`.
+   `kivora/build/README.md` describes the whole loop, including how the CC0
+   photographs were found.
 2. Look at every page at 1440x900 and 390x844, and run the theme's own checks
    against it: `KIVORA_WP_LOAD=C:/xampp/htdocs/kivora-demo/wp-load.php node tests/visual/shots.js`
    (and `a11y-check.js`, `keyboard-check.js`, `rtl-check.js`).
