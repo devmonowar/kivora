@@ -44,7 +44,9 @@ No. There is no Pro tier and no upgrade prompts. The whole theme is free and GPL
 
 = How do I change the colours and fonts? =
 
-Open Appearance > Editor > Styles. Colours, spacing, and type sizes are design tokens, so every pattern and template picks up your changes automatically. You can also switch between the seven bundled style variations with one click.
+Kivora's own options - header, blog, sidebar, search and footer - are in Appearance > Customize, under Kivora Options.
+
+The colour palette, spacing and type scale are design tokens, so a change reaches every pattern and template at once. On a WordPress new enough to offer it, the seven bundled style variations are listed under Appearance > Design > Styles. Kivora is a classic theme rather than a block theme, so there is no Appearance > Editor item.
 
 = Does it work with SEO and page builder plugins? =
 
