@@ -94,11 +94,13 @@ as the Theme Unit Test procedure intends.
 |---|---|
 | Path | `C:\xampp\htdocs\kivora-fresh` |
 | URL | `http://localhost/kivora-fresh` |
-| Database | `kivora_fresh` (root, no password) |
-| Admin | `admin` / `admin` |
 | WordPress | 7.0.4, clean install |
 | Theme | installed **from the release ZIP** as slug `kivora`, activated |
 | Content | Theme Unit Test data imported: 59 posts, 23 pages, 37 attachments |
+
+The database name and the sign-in are in `docs/local-env.md`, which is not
+committed — this repository is public, and the same goes for the other two
+throwaway installs in `docs/demo-library.md`.
 
 Point the checks at it without copying `tests/` over:
 

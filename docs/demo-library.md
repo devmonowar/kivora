@@ -11,9 +11,10 @@ The theme itself ships **no demo content** — this is all outside the package.
 | Kivora's folder in it | `kivora/` — manifest, per-demo JSON, previews, assets |
 | Public manifest | `https://devmonowar.github.io/wp-theme-demo-library/kivora/demo-library.json` |
 | Theme side | `Kivora\Demo\Library` (`inc/classes/class-demo-library.php`) |
-| Demo build site | `C:\xampp\htdocs\kivora-demo` (DB `kivora_demo`, admin/admin) |
-| Import test site | `C:\xampp\htdocs\kivora-import-test` (DB `kivora_import_test`) |
+| Demo build site | `C:\xampp\htdocs\kivora-demo` |
+| Import test site | `C:\xampp\htdocs\kivora-import-test` |
 | Build scripts | scratchpad `demo/` and `img/` (see below) |
+| Their databases and sign-ins | `docs/local-env.md`, not committed |
 
 The manifest URL is a **frozen public API**: released installs ask for that
 exact address, so it must never move.

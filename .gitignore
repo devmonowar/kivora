@@ -13,6 +13,9 @@
 .wp-env-override.json
 *.log
 
+# Credentials for the throwaway local installs; see docs/local-env.md
+docs/local-env.md
+
 # Editors and OS
 .vscode/
 .idea/
