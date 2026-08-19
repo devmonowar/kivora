@@ -64,7 +64,8 @@ there is no admin page and no nag, and the outbound request is disclosed in
 4. By hand: `demos/<id>.json` (files + `setup`, including `source_url`),
    the `demo-library.json` entry, a 1200x675 preview, the `CREDITS.md` rows,
    and the browsable pages.
-5. Test the import end to end before pushing — below.
+5. `php tests/demo-library-check.php` — the shipped code against the real
+   public URLs. Then test the import end to end before pushing — below.
 6. Commit and push the library. **No theme release is needed.**
 
 ## Testing an import locally
@@ -86,6 +87,18 @@ WordPress blocks loopback HTTP requests, so the rig is:
 
 Last run: everything above passed, with no broken images and no horizontal
 overflow on any imported page.
+
+## Verified live
+
+GitHub Pages serves the whole library (2026-08-19): manifest, descriptor, the
+four asset files, the preview and all 15 images. `tests/demo-library-check.php`
+asks `Kivora\Demo\Library` itself for the demos, over the real URLs, and passes.
+
+That check found one defect immediately: neither theme in the library wrote
+`preview_url`, which the theme reads and hands to One Click Demo Import, so the
+demo card had no **Preview Demo** button and there was no way to see the demo
+without importing it. Fixed in the library, not the theme — no release needed,
+which is the point of hosting the demos outside the package.
 
 ## Open
 

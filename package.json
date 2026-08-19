@@ -21,6 +21,7 @@
 		"check:i18n": "php tests/i18n-test.php",
 		"check:templates": "php tests/page-template-test.php && php tests/single-post-test.php && php tests/blog-index-test.php",
 		"check:php": "npm run check:theme && npm run check:contrast && npm run check:patterns && npm run check:i18n && npm run check:templates",
+		"check:demo-library": "php tests/demo-library-check.php",
 		"check:visual": "node tests/visual/shots.js && node tests/visual/rtl-check.js",
 		"check:a11y": "node tests/visual/a11y-check.js && node tests/visual/keyboard-check.js",
 		"check": "npm run check:php && npm run check:visual && npm run check:a11y",

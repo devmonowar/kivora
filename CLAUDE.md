@@ -159,6 +159,11 @@ composer lint:php      # PHPCS, WordPress-Extra
 php bin/package.php    # build the release ZIP
 ```
 
+`npm run check` is offline. The demo library is checked separately, because it
+goes over the network: `php tests/demo-library-check.php` runs the shipped
+`Kivora\Demo\Library` against the real public manifest. Run it after any change
+to `C:\github\wp-theme-demo-library`.
+
 **Do not trust markup assertions alone.** Several real bugs (an empty author
 link, a header/content misalignment, a search-results overflow) passed string
 checks and were caught only by looking at rendered pages.

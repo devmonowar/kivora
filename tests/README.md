@@ -52,6 +52,22 @@ compatibility layer detects plugins by constant:
 php tests/render-single.php 15 WPSEO_VERSION=99.9
 ```
 
+## The demo library
+
+```
+php tests/demo-library-check.php   # the public demo library, as the theme reads it
+```
+
+This one goes over the network, so it is **not** part of `npm run check`; run
+it before publishing a demo and after any change to the library repo
+(`C:\github\wp-theme-demo-library`). It calls the shipped
+`Kivora\Demo\Library` against the real manifest URL, so it exercises the same
+path a buyer will, and asserts every URL resolves, every field the theme reads
+is actually written, the export is well-formed XML, and `setup.source_url`
+still appears inside it -- that last one fails silently otherwise, importing
+cleanly while every internal link keeps pointing at the machine the demo was
+built on. See `docs/demo-library.md`.
+
 ## Browser checks
 
 ```
@@ -93,3 +109,6 @@ vendor/bin/phpcbf       # auto-fix what is fixable
   simulating plugin constants, not by installing Elementor or Yoast.
 - **A fresh install with Theme Unit Test data.** These run against whatever
   content this site has.
+- **Importing a demo.** `demo-library-check.php` proves the library is
+  reachable and coherent, not that a real import lands correctly. That rig is in
+  `docs/demo-library.md` and needs a throwaway install.
