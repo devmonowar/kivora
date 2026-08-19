@@ -35,6 +35,32 @@ theme rather than the studio (the features row and the FAQ). If a pattern's
 wording changes in the theme, the build prints a warning instead of silently
 shipping the theme's marketing copy inside a client demo.
 
+## Demo 2 — Fieldnotes (2026-08-20)
+
+The niche demo v1 also allows, and the last one v1 gets. A personal journal of
+walking and writing: 6 pages (Home, About, Journal, Photographs, Contact,
+Privacy policy), 8 posts across 3 categories with one sticky and a comment
+thread, a wide gallery, 10 CC0 photographs, 2 menus, the sidebar and three of
+the four footer columns.
+
+Two decisions worth keeping:
+
+- **Its settings differ from Creative Studio's on purpose** — sidebar on the
+  left, none on a single post, no sticky header. Two demos that look alike
+  demonstrate nothing about the controls.
+- **No portrait, and nobody identifiable in any photograph.** The CC0 portraits
+  Openverse offers are of real people; a demo that lands on other people's
+  sites is the wrong place to carry a face. The footer copyright names nobody
+  either, because that string is a setting rather than content and would credit
+  a fictional author on the importer's own site.
+
+Building it found two defects in the theme, both now fixed: wide and full
+alignment did nothing outside a pattern, and the guard against leaving the
+build address in a page revision removed a hook WordPress stopped using in
+6.4. Openverse is also worth a note — it sits behind Cloudflare now and
+answers a burst of anonymous searches with a 429, so the image fetcher paces
+itself at one search every twenty-five seconds.
+
 ## How the theme offers it
 
 `Kivora\Demo\Library` adds `ocdi/import_files` and `ocdi/after_import` and
@@ -43,8 +69,9 @@ the manifest and each demo's descriptor, caches them for six hours, and drops
 any demo whose `requires` is newer than the running theme. After an import it
 sets the front page, posts page and privacy page by title, assigns menus by
 name, sideloads the site icon, and replaces the demo's build URL with the site's
-own — with revisions suppressed, so no page keeps a copy pointing at the
-machine the demo was authored on.
+own, and deletes any revision that still carries it — the content importer
+makes revisions of its own before the theme is called, so suppressing the
+hooks around the rewrite is necessary but not sufficient.
 
 WordPress.org sensitivities, all deliberate: no plugin is bundled or required,
 there is no admin page and no nag, and the outbound request is disclosed in
@@ -55,7 +82,8 @@ there is no admin page and no nag, and the outbound request is disclosed in
 1. Build the site on `kivora-demo` (`php <scratchpad>/demo/build-demo.php` —
    re-runnable; it clears the previous run first). Copy lives in
    `demo/content.php`, images are cropped by `img/build-assets.php` from
-   CC0 sources fetched through Openverse (`img/fetch-candidates.php`).
+   CC0 sources fetched through Openverse (`img/fetch-openverse.php`, which paces
+   itself: Openverse answers a burst of anonymous searches with a 429).
 2. Look at every page at 1440x900 and 390x844, and run the theme's own checks
    against it: `KIVORA_WP_LOAD=C:/xampp/htdocs/kivora-demo/wp-load.php node tests/visual/shots.js`
    (and `a11y-check.js`, `keyboard-check.js`, `rtl-check.js`).
@@ -91,8 +119,8 @@ overflow on any imported page.
 
 ## Verified live
 
-GitHub Pages serves the whole library (2026-08-19): manifest, descriptor, the
-four asset files, the preview and all 15 images. `tests/demo-library-check.php`
+GitHub Pages serves the whole library (both demos, rechecked 2026-08-20):
+manifest, both descriptors, the asset files, the previews and all 25 images. `tests/demo-library-check.php`
 asks `Kivora\Demo\Library` itself for the demos, over the real URLs, and passes.
 
 That check found one defect immediately: neither theme in the library wrote
@@ -103,8 +131,8 @@ which is the point of hosting the demos outside the package.
 
 ## Open
 
-- **Demo 2** — the niche blog/portfolio demo v1 also allows.
+- **Both demos v1 allows are built.** A third is v2 work.
 - The importer **adds** content, it does not replace it, so a site that already
   has posts ends up with both. The demo page says so; there is nothing to fix.
-- Images are 960px at their widest, which is what the CC0 sources offered.
+- Images are 1024px at their widest, which is what the CC0 sources offered.
   Fine for the layouts in use, and it keeps the import light.

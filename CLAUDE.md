@@ -67,11 +67,12 @@ the last run:
    checks cannot judge announcement quality, and the accessibility-ready review
    is done by a person.
 2. Upload to WordPress.org.
-3. Optional: the second demo v1 allows (blog/portfolio). The first one,
-   **Creative Studio**, is built, imported and verified end to end — the demo
-   library, the build recipe and the import test rig are in
-   `docs/demo-library.md`. Service count is now 13: `Kivora\Demo\Library` hooks
-   only into One Click Demo Import, so a site without that plugin is untouched.
+
+**Both demos v1 allows are built** (2026-08-20): **Creative Studio** (business)
+and **Fieldnotes** (personal blog), each imported and verified end to end on a
+clean install. A third demo is v2 work. The demo library, the build recipe and
+the import test rig are in `docs/demo-library.md`. `Kivora\Demo\Library` hooks
+only into One Click Demo Import, so a site without that plugin is untouched.
 
 No known open defects. A code-review pass over the shipping code on 2026-08-19
 found and fixed nine, none of which the checks could have caught — the worst

@@ -44,8 +44,8 @@ classes · 10 stylesheets · 21 validated `style.css` tags.
    checks cannot judge announcement quality, and the accessibility-ready review
    is done by a person.
 2. **Upload to WordPress.org.**
-3. **Second demo** (the niche blog/portfolio one) — v1 allows two
-   (`03-v1-demo-strategy.md`); one is built. Optional before submission.
+Both demos v1 allows are built (`03-v1-demo-strategy.md`). Nothing else is
+outstanding before the two items above.
 
 No known open defects.
 
@@ -82,11 +82,18 @@ directories and the packager walks the filesystem, so it kept shipping.
 Full suite re-run afterwards: Theme Check 0 required / 0 warnings, PHPCS 0/0,
 a11y 0 problems, keyboard 14/14, visual and RTL 0 failures.
 
-## Demos — first one built 2026-08-19
+## Demos — both built
 
-v1 allows two demos and the first is done: **Creative Studio**, a design-studio
-site, in `C:\github\wp-theme-demo-library\kivora\`. Details, the build recipe
-and what is left are in `docs/demo-library.md`.
+Both are built, in `C:\github\wp-theme-demo-library\kivora\`: **Creative Studio**
+(a design studio, 2026-08-19) and **Fieldnotes** (a personal journal,
+2026-08-20). Each was imported onto a clean WordPress and checked before it was
+published. Details and the build recipe are in `docs/demo-library.md`.
+
+Building the second one found two theme defects the first could not, both fixed
+and in `CHANGELOG.md`: Wide and Full width did nothing outside a pattern (the
+patterns' own constrained groups had been hiding it), and the guard meant to
+keep the demo's build address out of a page revision removed a hook WordPress
+stopped using in 6.4.
 
 The theme side is `Kivora\Demo\Library`: it hooks *only* into One Click Demo
 Import's filters, so a site without that plugin is untouched — no bundled
