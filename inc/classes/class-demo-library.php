@@ -324,9 +324,17 @@ class Library {
 			)
 		);
 
-		// Without this, every page keeps a revision of itself still carrying the
-		// demo's own address, which is a strange thing to restore later.
+		/*
+		 * Without this, every page keeps a revision of itself still carrying the
+		 * demo's own address, which is a strange thing to restore later.
+		 *
+		 * Both hooks have to go. WordPress has saved revisions from
+		 * wp_after_insert_post since 6.4, and that is the one that fires for
+		 * wp_update_post() now -- removing only the older post_updated hook
+		 * looked right and changed nothing.
+		 */
 		remove_action( 'post_updated', 'wp_save_post_revision', 10 );
+		remove_action( 'wp_after_insert_post', 'wp_save_post_revision_on_insert', 9 );
 
 		foreach ( $posts as $post ) {
 			$content = str_replace( $source, $target, $post->post_content );
@@ -342,9 +350,32 @@ class Library {
 					)
 				);
 			}
+
+			$this->drop_stale_revisions( $post->ID, $source );
 		}
 
 		add_action( 'post_updated', 'wp_save_post_revision', 10 );
+		add_action( 'wp_after_insert_post', 'wp_save_post_revision_on_insert', 9, 3 );
+	}
+
+	/**
+	 * Delete any revision of a post that still carries the demo's own address.
+	 *
+	 * Suppressing revisions around the rewrite is not enough: the content
+	 * importer creates them itself, before this class is given a turn, and each
+	 * one holds the page as it arrived -- pointing at the machine the demo was
+	 * built on. Restoring one would quietly put those links back. Only revisions
+	 * that actually contain that address are touched.
+	 *
+	 * @param int    $post_id Post whose revisions to check.
+	 * @param string $source  The address the demo was exported from.
+	 */
+	private function drop_stale_revisions( int $post_id, string $source ): void {
+		foreach ( (array) wp_get_post_revisions( $post_id ) as $revision ) {
+			if ( str_contains( (string) $revision->post_content, $source ) ) {
+				wp_delete_post_revision( $revision->ID );
+			}
+		}
 	}
 
 	/**

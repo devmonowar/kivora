@@ -117,6 +117,13 @@ All notable changes to Kivora are documented in this file.
   omitted, matching what the visible byline already did.
 - The Featured Post exclusion assigned `post__not_in` rather than merging into
   it, discarding exclusions any other `pre_get_posts` callback had already set.
+- Demo import: the code that stops the URL rewrite leaving a revision behind
+  removed only `wp_save_post_revision` from `post_updated`. WordPress has
+  saved revisions from `wp_after_insert_post` since 6.4, so the guard looked
+  right and did nothing. Both hooks are now removed and put back, and any
+  revision that still carries the address the demo was built on is deleted --
+  the content importer makes its own before the theme is given a turn.
+
 - Demo import: post content was handed to `wp_update_post()` unslashed during
   the URL rewrite, so a backslash anywhere in an imported demo — a path in a
   code block, a regex in a snippet — was stripped on arrival.
