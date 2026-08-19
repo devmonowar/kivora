@@ -213,6 +213,14 @@ checks and were caught only by looking at rendered pages.
   checklist actually ran and two real defects were fixed.
 - **`bin/` and `tests/` are dev tooling** — excluded from the release ZIP and
   from PHPCS.
+- **The version stays `1.0.0` until the first submission is accepted.** Nothing
+  has been published yet, so there is no released 1.0.0 for a bump to
+  distinguish from — the number keeps meaning "the first release", whatever the
+  code underneath it grows into.
+- **The release ZIP is built last, once, from the finished code.** `kivora-build/`
+  is kept empty in between: a stale ZIP beside a current one is how the wrong
+  file gets uploaded (an old `kivora-theme-1.0.0.zip` sat there for four days).
+  Build it with `php bin/package.php` when the work is done, not as you go.
 
 ---
 

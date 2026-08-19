@@ -9,8 +9,9 @@ What is **left** and **why** decisions were made. What already **shipped** is in
 - **No new npm/composer packages without explicit approval** (`02-ai-development-rules.md` §3).
 - This `docs/` folder is dev-only and excluded from the release ZIP.
 
-Last verified: 2026-08-19. Release artifact: `../kivora-build/kivora-1.0.0.zip`
-(101 files, 163 KB).
+Last verified: 2026-08-19. The release ZIP is built last, from the finished
+code, and `kivora-build/` is left empty in between — see `CLAUDE.md`. The last
+build was 101 files, 163 KB.
 
 ---
 

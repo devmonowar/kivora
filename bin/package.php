@@ -270,5 +270,17 @@ if ( $stray_empty ) {
 	exit( 1 );
 }
 
+/*
+ * Any other archive left in the build directory. Nothing here deletes it --
+ * that is the packager's business only to the extent of saying so -- but an old
+ * ZIP sitting beside the current one is how the wrong file reaches a reviewer,
+ * and one under the theme's previous slug went unnoticed for four days.
+ */
+$stale = array_diff( (array) glob( $build_dir . '/*.zip' ), array( $zip_path ) );
+
+if ( $stale ) {
+	printf( "  Other archives here, delete before uploading: %s\n", implode( ', ', array_map( 'basename', $stale ) ) );
+}
+
 echo "  All required theme files present.\n";
 exit( 0 );
