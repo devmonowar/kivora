@@ -36,8 +36,8 @@ $kivora_clients = array(
 	<!-- wp:group {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|lg"},"blockGap":"var:preset|spacing|xl"}},"layout":{"type":"flex","flexWrap":"wrap","justifyContent":"center","verticalAlignment":"center"}} -->
 	<div class="wp-block-group alignwide" style="margin-top:var(--wp--preset--spacing--lg)">
 		<?php foreach ( $kivora_clients as $kivora_client ) : ?>
-		<!-- wp:image {"width":"140px","sizeSlug":"large","linkDestination":"none"} -->
-		<figure class="wp-block-image size-large is-resized"><img src="<?php echo esc_url( $kivora_placeholder ); ?>" alt="<?php echo esc_attr( $kivora_client ); ?>" style="width:140px"/></figure>
+		<!-- wp:image {"width":"160px","sizeSlug":"large","linkDestination":"none"} -->
+		<figure class="wp-block-image size-large is-resized"><img src="<?php echo esc_url( $kivora_placeholder ); ?>" alt="<?php echo esc_attr( $kivora_client ); ?>" style="width:160px"/></figure>
 		<!-- /wp:image -->
 		<?php endforeach; ?>
 	</div>

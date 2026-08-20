@@ -37,7 +37,7 @@ shipping the theme's marketing copy inside a client demo.
 
 ## Demo 2 — Fieldnotes (2026-08-20)
 
-The niche demo v1 also allows, and the last one v1 gets. A personal journal of
+The niche demo of the original two. A personal journal of
 walking and writing: 6 pages (Home, About, Journal, Photographs, Contact,
 Privacy policy), 8 posts across 3 categories with one sticky and a comment
 thread, a wide gallery, 10 CC0 photographs, 2 menus, the sidebar and three of
@@ -61,6 +61,48 @@ build address in a page revision removed a hook WordPress stopped using in
 answers a burst of anonymous searches with a 429, so the image fetcher paces
 itself at one search every twenty-five seconds.
 
+## Demo 3 — Brackenmoor Roastery (2026-08-20)
+
+Built at the maintainer's request on 2026-08-20, which supersedes the two-demo
+rule in `03-v1-demo-strategy.md` §1 — see `v1-progress.md`. A small coffee
+roastery supplying cafés, delis and offices: 9 pages (Home, About, Services with
+Wholesale coffee nested under it, Stockists, Pricing, Journal, Contact, Privacy
+policy), 6 posts across 3 categories with one sticky and a comment thread, 16
+CC0 photographs, 7 drawn marks, 2 menus, the sidebar and all four footer
+columns.
+
+Its shape came from a reference the maintainer supplied — a long, dense,
+section-stacked business homepage of the kind sold as an HTML template. What was
+copied is the *arrangement*: hero, service cards, features, a grid of work,
+a band of numbers, a price list, quotes, recent writing, client logos, a closing
+call to action. Nothing else is shared. The colours are the theme's own Forest
+variation rather than the reference's indigo and pink, the type is the system
+stack rather than Poppins, and every word and photograph is this demo's.
+
+Three decisions worth keeping:
+
+- **It is the demo that changes the theme's colours.** `setup.style_variation`
+  is new, and this is the only demo that uses it. Two demos in the theme's
+  default navy demonstrate the palette; a third that arrives green demonstrates
+  that the palette is a setting.
+- **The industry was chosen by what could actually be photographed.** The first
+  attempt was a renewable-energy installer, and it died on the image supply:
+  Openverse's CC0 for technical subjects is almost entirely rawpixel, which
+  prints a watermark across the file it serves, and StockSnap — where the other
+  two demos' photographs came from — returns nothing at all for "solar panels".
+  Coffee it is. `--source=stocksnap` is now an option on the fetcher so the
+  next demo finds that out in one search rather than sixteen.
+- **No team section, and no portrait.** Same reasoning as Fieldnotes: the one
+  CC0 group photograph on offer was taken at a real event. Creative Studio
+  already demonstrates that pattern.
+
+Building it needed five new patterns in the theme — pricing, work grid, logo
+row, process steps and the composite homepage — and found one defect in the
+library's own tooling: the build scripts merged the demo's settings onto
+whatever was already saved on the rebuildable demo install, so Fieldnotes'
+footer line turned up at the bottom of a coffee roastery. They start from
+`Theme_Settings::defaults()` now.
+
 ## How the theme offers it
 
 `Kivora\Demo\Library` adds `ocdi/import_files` and `ocdi/after_import` and
@@ -68,8 +110,8 @@ nothing else, so it is inert unless One Click Demo Import is active. It fetches
 the manifest and each demo's descriptor, caches them for six hours, and drops
 any demo whose `requires` is newer than the running theme. After an import it
 sets the front page, posts page and privacy page by title, assigns menus by
-name, sideloads the site icon, and replaces the demo's build URL with the site's
-own, and deletes any revision that still carries it — the content importer
+name, sideloads the site icon, switches to the style variation the demo names,
+and replaces the demo's build URL with the site's own, and deletes any revision that still carries it — the content importer
 makes revisions of its own before the theme is called, so suppressing the
 hooks around the rewrite is necessary but not sufficient.
 
@@ -80,7 +122,8 @@ there is no admin page and no nag, and the outbound request is disclosed in
 ## Rebuilding or adding a demo
 
 1. Build the site on `kivora-demo` from the library repo:
-   `php kivora/build/fieldnotes/build.php` (or `creative-studio/build-demo.php`).
+   `php kivora/build/fieldnotes/build.php` (or `creative-studio/build-demo.php`,
+   or `roastery/build.php`).
    Re-runnable; each run clears the previous one. The copy is in that folder's
    `content.php`; the images are the published ones in `assets/<id>/uploads/`.
    `kivora/build/README.md` describes the whole loop, including how the CC0
@@ -91,7 +134,8 @@ there is no admin page and no nag, and the outbound request is disclosed in
 3. Export: `wp eval-file tools/export-demo.php <demo-id> C:\github\wp-theme-demo-library`
    from the demo site. It writes content, widgets, customizer, uploads and the
    attachment map, and rewrites media URLs to the library.
-4. By hand: `demos/<id>.json` (files + `setup`, including `source_url`),
+4. By hand: `demos/<id>.json` (files + `setup`: `source_url`, and optionally
+   `site_icon` and `style_variation`),
    the `demo-library.json` entry, a 1200x675 preview, the `CREDITS.md` rows,
    and the browsable pages.
 5. `php tests/demo-library-check.php` — the shipped code against the real
@@ -113,16 +157,30 @@ WordPress blocks loopback HTTP requests, so the rig is:
    `wp ocdi list` and `wp ocdi import --predefined=0`.
 5. Check: pages and posts, images actually sideloaded into the site's own
    uploads, menus in both locations, front/posts/privacy pages, the site icon,
-   `kivora_theme_settings`, and that no content still points at the build URL.
+   `kivora_theme_settings`, the colour of `--wp--preset--color--primary` if the
+   demo names a variation, and that no content still points at the build URL.
 
-Last run: everything above passed, with no broken images and no horizontal
-overflow on any imported page.
+Last run (Brackenmoor Roastery, 2026-08-20): 9 pages, 6 posts, 3 comments, both
+menus, all five widget areas, logo and site icon set, primary `#166534`, exactly
+one `wp_global_styles` post and it carries the `wp_theme` term. No broken
+images, no horizontal overflow, 0 accessibility problems.
+
+Two things this run caught. The export carried the site's `wp_global_styles`
+post, because WordPress marks that type `can_export` — so a colour scheme would
+have travelled twice, once as an opaque post and once through `style_variation`.
+The export tool drops it now. And the demo had no site icon after import, for
+the dull reason that the descriptor did not name one; `site_icon` is a `setup`
+key and it is easy to forget.
 
 ## Verified live
 
-GitHub Pages serves the whole library (both demos, rechecked 2026-08-20):
-manifest, both descriptors, the asset files, the previews and all 25 images. `tests/demo-library-check.php`
-asks `Kivora\Demo\Library` itself for the demos, over the real URLs, and passes.
+GitHub Pages serves the whole library: manifest, every descriptor, the asset
+files, the previews and the images. `tests/demo-library-check.php` asks
+`Kivora\Demo\Library` itself for the demos, over the real URLs, and passes.
+
+Brackenmoor Roastery is **not published yet** — it is committed and verified
+against a local copy of the library, and `demo-library-check.php` will only see
+it once the library repo is pushed.
 
 That check found one defect immediately: neither theme in the library wrote
 `preview_url`, which the theme reads and hands to One Click Demo Import, so the
@@ -132,7 +190,9 @@ which is the point of hosting the demos outside the package.
 
 ## Open
 
-- **Both demos v1 allows are built.** A third is v2 work.
+- **Three demos are built.** The spec said two; the third was authorised on
+  2026-08-20 and `03-v1-demo-strategy.md` has been updated to match. A fourth
+  is not planned.
 - The importer **adds** content, it does not replace it, so a site that already
   has posts ends up with both. The demo page says so; there is nothing to fix.
 - Images are 1024px at their widest, which is what the CC0 sources offered.

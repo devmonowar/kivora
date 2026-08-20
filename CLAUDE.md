@@ -59,7 +59,7 @@ the last run:
 - Accessibility: 7 page types, 0 problems; 14/14 keyboard checks
 - WCAG AA contrast: all 8 palettes, worst pair 4.83:1
 - RTL, visual (desktop + mobile): pass
-- Counts: 18 patterns · 7 style variations · 3 page templates · 14 services
+- Counts: 23 patterns · 7 style variations · 3 page templates · 14 services
 
 ### Remaining before submission
 
@@ -73,11 +73,15 @@ judgement calls left for a person — two Customizer controls that deliberately 
 nothing in v1, that CSS and JS have never been linted (`node_modules/` is
 empty), and old local credentials still in the git history.
 
-**Both demos v1 allows are built** (2026-08-20): **Creative Studio** (business)
-and **Fieldnotes** (personal blog), each imported and verified end to end on a
-clean install. A third demo is v2 work. The demo library, the build recipe and
-the import test rig are in `docs/demo-library.md`. `Kivora\Demo\Library` hooks
-only into One Click Demo Import, so a site without that plugin is untouched.
+**Three demos are built** (2026-08-20): **Creative Studio** (business),
+**Fieldnotes** (personal blog) and **Brackenmoor Roastery** (services with a
+price list), each imported and verified end to end on a clean install. The third
+was authorised by the maintainer over the spec's two-demo rule, and
+`03-v1-demo-strategy.md` has been updated to match — see `docs/v1-progress.md`.
+Only the roastery is unpublished; the library repo has it committed but not
+pushed. The demo library, the build recipe and the import test rig are in
+`docs/demo-library.md`. `Kivora\Demo\Library` hooks only into One Click Demo
+Import, so a site without that plugin is untouched.
 
 No known open defects. A code-review pass over the shipping code on 2026-08-19
 found and fixed nine, none of which the checks could have caught — the worst
@@ -192,8 +196,8 @@ and sign-ins are in `docs/local-env.md` (not committed).
 | Install | Holds | Notes |
 |---|---|---|
 | `kivora-fresh` | Theme Unit Test data | judge visuals here; it has the alignment and markup stress posts |
-| `kivora-demo` | the **Fieldnotes** demo | the demo build site; every build clears it first |
-| `kivora-import-test` | **Fieldnotes**, imported | its `MANIFEST_URL` is patched to `127.0.0.1:8099`, on purpose |
+| `kivora-demo` | the **Brackenmoor Roastery** demo | the demo build site; every build clears it first, global styles included |
+| `kivora-import-test` | **Brackenmoor Roastery**, imported | its `MANIFEST_URL` is patched to `127.0.0.1:8099`, on purpose |
 
 Each carries its **own copy of the theme**, installed from the release ZIP. A
 copy goes stale the moment the theme changes: Demo 2 was first judged against

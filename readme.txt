@@ -18,7 +18,7 @@ Every colour, spacing step, and type size is a design token defined in theme.jso
 
 Features:
 
-* 18 block patterns across headers, heroes, content sections, calls to action, footers, and two complete starter homepages.
+* 23 block patterns across headers, heroes, content sections, calls to action, footers, and three complete starter homepages.
 * 7 style variations — Warm Sand, Forest, Monochrome, Editorial, Vivid Plum, Slate Minimal, and High Contrast. Every one meets WCAG AA contrast on all rendered colour pairs.
 * Sidebar layouts (left, right, or none) with per-page overrides, a sticky option, and four auto-collapsing footer widget columns.
 * Page templates for Full Width, Full Width (Stretched), and a Landing Page that hides the site header and footer.
@@ -54,7 +54,7 @@ Yes. When an SEO plugin such as Yoast or Rank Math is active, the theme stops em
 
 = How do I import the demo site? =
 
-Install the free One Click Demo Import plugin and open Appearance > Import Demo Data. Kivora's starter demos appear there, and importing one brings in its pages, posts, images, menus, widgets and theme settings. The theme bundles no demo content and adds no admin screen of its own: without that plugin, nothing about the theme changes.
+Install the free One Click Demo Import plugin and open Appearance > Import Demo Data. Kivora's starter demos appear there, and importing one brings in its pages, posts, images, menus, widgets and theme settings, and — if the demo names one — switches the site to one of the theme's own style variations. The theme bundles no demo content and adds no admin screen of its own: without that plugin, nothing about the theme changes.
 
 = Where are the sidebar and footer widgets? =
 

@@ -6,6 +6,21 @@ All notable changes to Kivora are documented in this file.
 
 ### Added
 
+- Five more block patterns, taking the theme to 23: **Pricing Plans** (three
+  plans, the middle one marked as the usual choice), **Work Grid** (six pieces
+  of past work with captions), **Logo Row** (client or partner logos under a
+  short introduction), **Process Steps** (four numbered stages) and **Services
+  Home**, a longer full-page pattern composed from the sections through
+  `core/pattern`. The existing eighteen had no honest stand-in for a price list
+  or a grid of past work.
+
+- A demo may name one of the theme's style variations, and the import switches
+  the site to it. A demo is a colour scheme as much as it is content, and the
+  palette lives in `styles/`, which nothing in a content export carries.
+  `Kivora\Demo\Library` reads `setup.style_variation`, matches it against the
+  files the theme actually ships, and leaves global styles alone if they have
+  already been edited by hand.
+
 - Starter demos, offered through the free One Click Demo Import plugin. The
   theme bundles no demo content and adds no admin screen: `Kivora\Demo\Library`
   hooks only into that plugin's own filters, reads the demo list from the
@@ -25,7 +40,7 @@ All notable changes to Kivora are documented in this file.
 - Previous/next post navigation on single posts.
 - Block editor stylesheet (`assets/css/editor.css`) registered via `add_editor_style()`.
 - Stylesheets for entry content, pagination, comments, form controls, sidebar/widgets, and the footer.
-- 18 block patterns across six categories (header, hero, content, call to action, footer, full pages), including the two v1 demo homepages — Business and Blog/Portfolio — composed from the section patterns.
+- 23 block patterns across six categories (header, hero, content, call to action, footer, full pages), including the three full-page homepages — Business, Blog/Portfolio and Services — composed from the section patterns.
 - Custom block styles: "Plain" for `core/list` and "Card" for `core/group`, each with per-block CSS loaded only when the block renders.
 - Seven style variations in `styles/`: Warm Sand, Forest, Monochrome, Editorial, Vivid Plum, Slate Minimal, and High Contrast. Every variation keeps the core token slugs and passes WCAG AA on all rendered color pairs.
 - Page templates: Full Width, Full Width (Stretched), and Landing Page. The Landing Page template suppresses the site header and footer while still running `wp_head()` and `wp_footer()`.
@@ -35,7 +50,7 @@ All notable changes to Kivora are documented in this file.
 - `screenshot.png` (1200x900), captured from the Business Home demo pattern.
 - Real SVG icons for the header search and mobile menu triggers, replacing placeholder circles.
 
-- `languages/kivora.pot` translation template covering all 262 strings.
+- `languages/kivora.pot` translation template covering all 331 strings.
 - Release packaging via `bin/package.php` (`npm run package`): builds a clean, dependency-free ZIP under the `kivora` slug and fails if a required file is missing.
 - Development scaffolding: `package.json`, `.wp-env.json`, `.editorconfig`, `.gitignore`, `.gitattributes`.
 - Styles for the CSS classes WordPress generates rather than the theme: `.alignleft`, `.alignright`, `.aligncenter`, `.alignnone`, `.wp-caption`, `.wp-caption-text`, `.gallery-caption`, `.sticky`, `.bypostauthor`, and `.screen-reader-text` (with its focus state). Without these, captions, galleries, comment navigation, and the password form rendered unstyled.

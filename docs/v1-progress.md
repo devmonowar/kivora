@@ -18,7 +18,7 @@ build was 101 files, 163 KB.
 ## Status: v1 is feature-complete
 
 All 12 planned steps plus the official Theme Check pass are done.
-Counts: 18 patterns · 7 style variations · 3 page templates · 13 service
+Counts: 23 patterns · 7 style variations · 3 page templates · 13 service
 classes · 10 stylesheets · 21 validated `style.css` tags.
 
 | Check | Result (2026-08-17) |
@@ -26,7 +26,7 @@ classes · 10 stylesheets · 21 validated `style.css` tags.
 | Official Theme Check plugin (against the ZIP) | 0 required, 0 warnings |
 | PHPCS, WordPress-Extra + WordPress-Docs | 0 errors, 0 warnings, 68 files |
 | WordPress.org review checks | 0 failures |
-| Block patterns | 18/18 registered, 6/6 categories |
+| Block patterns | 23/23 registered, 6/6 categories |
 | i18n | POT valid, compiles, loads, falls back |
 | Single post system | 19/19 assertions |
 | Page templates + overrides | 21/21 assertions |
@@ -44,8 +44,7 @@ classes · 10 stylesheets · 21 validated `style.css` tags.
    checks cannot judge announcement quality, and the accessibility-ready review
    is done by a person.
 2. **Upload to WordPress.org.**
-Both demos v1 allows are built (`03-v1-demo-strategy.md`). Nothing else is
-outstanding before the two items above.
+Three demos are built. Nothing else is outstanding before the two items above.
 
 No known open defects.
 
@@ -82,18 +81,38 @@ directories and the packager walks the filesystem, so it kept shipping.
 Full suite re-run afterwards: Theme Check 0 required / 0 warnings, PHPCS 0/0,
 a11y 0 problems, keyboard 14/14, visual and RTL 0 failures.
 
-## Demos — both built
+## Demos — three built
 
-Both are built, in `C:\github\wp-theme-demo-library\kivora\`: **Creative Studio**
-(a design studio, 2026-08-19) and **Fieldnotes** (a personal journal,
-2026-08-20). Each was imported onto a clean WordPress and checked before it was
-published. Details and the build recipe are in `docs/demo-library.md`.
+All three are in `C:\github\wp-theme-demo-library\kivora\`: **Creative Studio**
+(a design studio, 2026-08-19), **Fieldnotes** (a personal journal, 2026-08-20)
+and **Brackenmoor Roastery** (a coffee roastery with a price list, 2026-08-20).
+Each was imported onto a clean WordPress and checked before it was published.
+Details and the build recipe are in `docs/demo-library.md`.
+
+**The third demo overrides the spec, on the maintainer's instruction.**
+`07-ai-and-roadmap/03-v1-demo-strategy.md` §1 said "only two demos will be
+included in v1", and on 2026-08-20 the maintainer asked for a third — built to
+the arrangement of a business-template homepage they supplied, in different
+colours and different type. The spec has been updated to say three rather than
+left disagreeing with the theme. Nothing else about the v1 scope rule moved:
+this is still v1 only, and the fourth demo, dark mode and WooCommerce remain
+v2 work that has not been started.
 
 Building the second one found two theme defects the first could not, both fixed
 and in `CHANGELOG.md`: Wide and Full width did nothing outside a pattern (the
 patterns' own constrained groups had been hiding it), and the guard meant to
 keep the demo's build address out of a page revision removed a hook WordPress
 stopped using in 6.4.
+
+The third needed five new patterns — a price list, a grid of past work, a logo
+row, numbered process steps, and the composite homepage that stacks them — and
+one new capability: a demo may name a style variation, and the import switches
+the site to it. Two things about that write are not obvious, and both are
+commented at the call site: kses strips global styles for anyone who cannot post
+unfiltered HTML, and a WP-CLI import has no current user at all, so the filter
+is lifted for that one write of the theme's own shipped file; and core attaches
+the `wp_theme` term only when the current user may assign terms, so the same
+import would otherwise leave the post orphaned and the styles would never load.
 
 The theme side is `Kivora\Demo\Library`: it hooks *only* into One Click Demo
 Import's filters, so a site without that plugin is untouched — no bundled
