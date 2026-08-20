@@ -116,6 +116,10 @@ class Library {
 			$this->set_site_icon( (string) $setup['site_icon'] );
 		}
 
+		if ( ! empty( $setup['style_variation'] ) ) {
+			$this->apply_style_variation( (string) $setup['style_variation'] );
+		}
+
 		if ( ! empty( $setup['source_url'] ) ) {
 			$this->rewrite_urls( (string) $setup['source_url'] );
 		}
@@ -296,6 +300,95 @@ class Library {
 		if ( ! is_wp_error( $id ) ) {
 			update_option( 'site_icon', (int) $id );
 		}
+	}
+
+	/**
+	 * Switch the site to one of the theme's own style variations.
+	 *
+	 * A demo is a colour scheme as much as it is content, and the palette lives
+	 * in styles/<slug>.json rather than in anything the content import carries.
+	 *
+	 * The name arrives from a remote manifest, so it is reduced to a key and
+	 * matched against the files this theme actually ships — nothing outside
+	 * styles/ can be reached, and an unknown name is ignored rather than
+	 * guessed at. Global styles already edited by hand are left alone: the
+	 * demo is a starting point, not a licence to overwrite somebody's work.
+	 *
+	 * @param string $variation Variation slug, matching a file in styles/.
+	 */
+	private function apply_style_variation( string $variation ): void {
+		$slug = sanitize_key( str_replace( '_', '-', $variation ) );
+
+		if ( '' === $slug || ! class_exists( 'WP_Theme_JSON_Resolver' ) ) {
+			return;
+		}
+
+		$file = get_theme_file_path( "styles/{$slug}.json" );
+
+		if ( ! is_readable( $file ) ) {
+			return;
+		}
+
+		$json = json_decode( (string) file_get_contents( $file ), true ); // phpcs:ignore WordPress.WP.AlternativeFunctions.file_get_contents_file_get_contents -- Reading a file that ships with the theme.
+
+		if ( ! is_array( $json ) ) {
+			return;
+		}
+
+		$post_id = \WP_Theme_JSON_Resolver::get_user_global_styles_post_id();
+		$post    = get_post( $post_id );
+
+		if ( ! $post ) {
+			return;
+		}
+
+		$existing = json_decode( (string) $post->post_content, true );
+
+		// Anything beyond the marker keys means somebody has already styled
+		// this site.
+		if ( is_array( $existing ) && array_diff_key( $existing, array_flip( array( 'version', 'isGlobalStylesUserThemeJSON' ) ) ) ) {
+			return;
+		}
+
+		unset( $json['title'], $json['slug'], $json['description'] );
+
+		$json['version']                     = \WP_Theme_JSON::LATEST_SCHEMA;
+		$json['isGlobalStylesUserThemeJSON'] = true;
+
+		/*
+		 * kses filters global styles on save for anyone who cannot post
+		 * unfiltered HTML, and reduces this file to its two marker keys — so an
+		 * import run from WP-CLI, which has no current user at all, would store
+		 * an empty palette and nothing would change colour. These styles are
+		 * the theme's own shipped file, not user input, so the filter is lifted
+		 * for this one write and put back exactly as it was found.
+		 */
+		$filtered = has_filter( 'content_save_pre', 'wp_filter_global_styles_post' );
+
+		if ( false !== $filtered ) {
+			remove_filter( 'content_save_pre', 'wp_filter_global_styles_post', (int) $filtered );
+		}
+
+		wp_update_post(
+			array(
+				'ID'           => $post_id,
+				'post_content' => wp_slash( (string) wp_json_encode( $json ) ),
+			)
+		);
+
+		if ( false !== $filtered ) {
+			add_filter( 'content_save_pre', 'wp_filter_global_styles_post', (int) $filtered );
+		}
+
+		/*
+		 * Core attaches the theme term when it creates the post, but only when
+		 * the current user may assign terms — an import run from WP-CLI has no
+		 * user, and the post is left orphaned, which makes the next lookup
+		 * create a second one and the styles never load.
+		 */
+		wp_set_object_terms( $post_id, get_stylesheet(), 'wp_theme' );
+
+		\WP_Theme_JSON_Resolver::clean_cached_data();
 	}
 
 	/**

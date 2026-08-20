@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-08-18T20:38:43+02:00\n"
+"POT-Creation-Date: 2026-08-20T05:20:19+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: kivora\n"
@@ -277,7 +277,7 @@ msgstr ""
 msgid "Leave empty for the default. {year} is replaced with the current year and {site_name} with your site title."
 msgstr ""
 
-#: inc/classes/class-demo-library.php:154
+#: inc/classes/class-demo-library.php:176
 msgid "Demos"
 msgstr ""
 
@@ -539,6 +539,259 @@ msgctxt "Sample section heading"
 msgid "Latest writing"
 msgstr ""
 
+#: patterns/content-logos.php
+msgctxt "Pattern title"
+msgid "Content: Logo Row"
+msgstr ""
+
+#: patterns/content-logos.php
+msgctxt "Pattern description"
+msgid "A row of client or partner logos under a short introduction."
+msgstr ""
+
+#: patterns/content-logos.php:22
+msgctxt "Sample client name"
+msgid "Riverside Trust"
+msgstr ""
+
+#: patterns/content-logos.php:23
+msgctxt "Sample client name"
+msgid "Harbour Press"
+msgstr ""
+
+#: patterns/content-logos.php:24
+msgctxt "Sample client name"
+msgid "Meadow Lane School"
+msgstr ""
+
+#: patterns/content-logos.php:25
+msgctxt "Sample client name"
+msgid "Kestrel Tools"
+msgstr ""
+
+#: patterns/content-logos.php:26
+msgctxt "Sample client name"
+msgid "Ashgrove Clinic"
+msgstr ""
+
+#: patterns/content-logos.php:33
+msgctxt "Sample section label"
+msgid "Working with"
+msgstr ""
+
+#: patterns/content-pricing.php
+msgctxt "Pattern title"
+msgid "Content: Pricing Plans"
+msgstr ""
+
+#: patterns/content-pricing.php
+msgctxt "Pattern description"
+msgid "Three plans side by side, with the middle one marked as the usual choice."
+msgstr ""
+
+#: patterns/content-pricing.php:19
+msgctxt "Sample pricing plan name"
+msgid "Starter"
+msgstr ""
+
+#: patterns/content-pricing.php:20
+msgctxt "Sample pricing plan price"
+msgid "£950"
+msgstr ""
+
+#: patterns/content-pricing.php:21
+#: patterns/content-pricing.php:34
+msgctxt "Sample pricing plan period"
+msgid "one-off"
+msgstr ""
+
+#: patterns/content-pricing.php:22
+msgctxt "Sample pricing plan summary"
+msgid "For a single site that needs to look after itself."
+msgstr ""
+
+#: patterns/content-pricing.php:24
+msgctxt "Sample pricing plan feature"
+msgid "Half-day discovery call"
+msgstr ""
+
+#: patterns/content-pricing.php:25
+msgctxt "Sample pricing plan feature"
+msgid "Up to five pages"
+msgstr ""
+
+#: patterns/content-pricing.php:26
+msgctxt "Sample pricing plan feature"
+msgid "Contact form and analytics"
+msgstr ""
+
+#: patterns/content-pricing.php:27
+msgctxt "Sample pricing plan feature"
+msgid "Thirty days of fixes"
+msgstr ""
+
+#: patterns/content-pricing.php:32
+msgctxt "Sample pricing plan name"
+msgid "Standard"
+msgstr ""
+
+#: patterns/content-pricing.php:33
+msgctxt "Sample pricing plan price"
+msgid "£2,400"
+msgstr ""
+
+#: patterns/content-pricing.php:35
+msgctxt "Sample pricing plan summary"
+msgid "What most projects turn out to need."
+msgstr ""
+
+#: patterns/content-pricing.php:37
+msgctxt "Sample pricing plan feature"
+msgid "Discovery week, fixed price after"
+msgstr ""
+
+#: patterns/content-pricing.php:38
+msgctxt "Sample pricing plan feature"
+msgid "Up to twenty pages"
+msgstr ""
+
+#: patterns/content-pricing.php:39
+msgctxt "Sample pricing plan feature"
+msgid "Content migration"
+msgstr ""
+
+#: patterns/content-pricing.php:40
+msgctxt "Sample pricing plan feature"
+msgid "Training session and handover notes"
+msgstr ""
+
+#: patterns/content-pricing.php:41
+msgctxt "Sample pricing plan feature"
+msgid "Ninety days of fixes"
+msgstr ""
+
+#: patterns/content-pricing.php:46
+msgctxt "Sample pricing plan name"
+msgid "Ongoing"
+msgstr ""
+
+#: patterns/content-pricing.php:47
+msgctxt "Sample pricing plan price"
+msgid "£180"
+msgstr ""
+
+#: patterns/content-pricing.php:48
+msgctxt "Sample pricing plan period"
+msgid "per month"
+msgstr ""
+
+#: patterns/content-pricing.php:49
+msgctxt "Sample pricing plan summary"
+msgid "For a site somebody has to keep an eye on."
+msgstr ""
+
+#: patterns/content-pricing.php:51
+msgctxt "Sample pricing plan feature"
+msgid "Core and plugin updates"
+msgstr ""
+
+#: patterns/content-pricing.php:52
+msgctxt "Sample pricing plan feature"
+msgid "Offsite backups, checked monthly"
+msgstr ""
+
+#: patterns/content-pricing.php:53
+msgctxt "Sample pricing plan feature"
+msgid "Uptime and performance reports"
+msgstr ""
+
+#: patterns/content-pricing.php:54
+msgctxt "Sample pricing plan feature"
+msgid "Two hours of changes a month"
+msgstr ""
+
+#: patterns/content-pricing.php:64
+msgctxt "Sample section heading"
+msgid "What it costs"
+msgstr ""
+
+#: patterns/content-pricing.php:68
+msgctxt "Sample section text"
+msgid "Every price below is the whole price. There is no separate licence, and nothing is billed by the hour without being agreed first."
+msgstr ""
+
+#: patterns/content-pricing.php:82
+msgctxt "Sample pricing plan label"
+msgid "Most projects"
+msgstr ""
+
+#: patterns/content-pricing.php:115
+msgctxt "Sample button label"
+msgid "Ask about this"
+msgstr ""
+
+#: patterns/content-process.php
+msgctxt "Pattern title"
+msgid "Content: Process Steps"
+msgstr ""
+
+#: patterns/content-process.php
+msgctxt "Pattern description"
+msgid "Four numbered stages explaining how a piece of work runs from start to finish."
+msgstr ""
+
+#: patterns/content-process.php:19
+msgctxt "Sample process step title"
+msgid "Ask"
+msgstr ""
+
+#: patterns/content-process.php:20
+msgctxt "Sample process step text"
+msgid "A conversation about what is not working. No proposal yet, and no obligation either way."
+msgstr ""
+
+#: patterns/content-process.php:23
+msgctxt "Sample process step title"
+msgid "Plan"
+msgstr ""
+
+#: patterns/content-process.php:24
+msgctxt "Sample process step text"
+msgid "We write down what is being built, what it costs, and when it is finished. You agree to that, not to an estimate."
+msgstr ""
+
+#: patterns/content-process.php:27
+msgctxt "Sample process step title"
+msgid "Build"
+msgstr ""
+
+#: patterns/content-process.php:28
+msgctxt "Sample process step text"
+msgid "You see the work every week, at real sizes, with your own words in it rather than placeholder text."
+msgstr ""
+
+#: patterns/content-process.php:31
+msgctxt "Sample process step title"
+msgid "Hand over"
+msgstr ""
+
+#: patterns/content-process.php:32
+msgctxt "Sample process step text"
+msgid "Training, notes, and the source. Nothing is locked to us, and there is no licence to renew."
+msgstr ""
+
+#: patterns/content-process.php:40
+msgctxt "Sample section heading"
+msgid "How the work runs"
+msgstr ""
+
+#. translators: %d: step number in a numbered list of process stages.
+#: patterns/content-process.php:54
+#, php-format
+msgctxt "Sample process step number"
+msgid "Step %d"
+msgstr ""
+
 #: patterns/content-services-grid.php
 msgctxt "Pattern title"
 msgid "Content: Services Grid"
@@ -732,6 +985,81 @@ msgstr ""
 #: patterns/content-testimonials.php:36
 msgctxt "Sample section heading"
 msgid "What clients say"
+msgstr ""
+
+#: patterns/content-work-grid.php
+msgctxt "Pattern title"
+msgid "Content: Work Grid"
+msgstr ""
+
+#: patterns/content-work-grid.php
+msgctxt "Pattern description"
+msgid "Six recent pieces of work in an image grid, each with a short caption."
+msgstr ""
+
+#: patterns/content-work-grid.php:21
+msgctxt "Sample project title"
+msgid "Riverside Trust"
+msgstr ""
+
+#: patterns/content-work-grid.php:22
+msgctxt "Sample project text"
+msgid "A grant-funded charity, and the twelve documents nobody could find."
+msgstr ""
+
+#: patterns/content-work-grid.php:25
+msgctxt "Sample project title"
+msgid "Harbour Press"
+msgstr ""
+
+#: patterns/content-work-grid.php:26
+msgctxt "Sample project text"
+msgid "Twelve stories a day, filed by editors who had stopped fighting the editor."
+msgstr ""
+
+#: patterns/content-work-grid.php:29
+msgctxt "Sample project title"
+msgid "Meadow Lane School"
+msgstr ""
+
+#: patterns/content-work-grid.php:30
+msgctxt "Sample project text"
+msgid "One term to replace a site that only worked on the office computer."
+msgstr ""
+
+#: patterns/content-work-grid.php:33
+msgctxt "Sample project title"
+msgid "Kestrel Tools"
+msgstr ""
+
+#: patterns/content-work-grid.php:34
+msgctxt "Sample project text"
+msgid "A product catalogue that had lived in a spreadsheet since 2009."
+msgstr ""
+
+#: patterns/content-work-grid.php:37
+msgctxt "Sample project title"
+msgid "Ashgrove Clinic"
+msgstr ""
+
+#: patterns/content-work-grid.php:38
+msgctxt "Sample project text"
+msgid "Appointments, directions, and nothing else competing for attention."
+msgstr ""
+
+#: patterns/content-work-grid.php:41
+msgctxt "Sample project title"
+msgid "Fell & Field"
+msgstr ""
+
+#: patterns/content-work-grid.php:42
+msgctxt "Sample project text"
+msgid "A small producer who needed the shop to look like the packaging."
+msgstr ""
+
+#: patterns/content-work-grid.php:50
+msgctxt "Sample section heading"
+msgid "Recent work"
 msgstr ""
 
 #: patterns/cta-banner.php
@@ -1002,6 +1330,16 @@ msgctxt "Pattern description"
 msgid "The complete Clean Corporate homepage — hero, features, services, about, testimonials, statistics, and a closing call to action."
 msgstr ""
 
+#: patterns/page-services-home.php
+msgctxt "Pattern title"
+msgid "Page: Services Home"
+msgstr ""
+
+#: patterns/page-services-home.php
+msgctxt "Pattern description"
+msgid "A longer services homepage — hero, what you offer, recent work, numbers, prices, quotes, writing, clients, and a closing call to action."
+msgstr ""
+
 #. translators: %s: search query.
 #: search.php:22
 #, php-format
@@ -1042,11 +1380,11 @@ msgid_plural "%s posts"
 msgstr[0] ""
 msgstr[1] ""
 
-#: template-parts/content/content-none.php:13
+#: template-parts/content/content-none.php:20
 msgid "Nothing Found"
 msgstr ""
 
-#: template-parts/content/content-none.php:14
+#: template-parts/content/content-none.php:21
 msgid "No content was found. Try a different search."
 msgstr ""
 
