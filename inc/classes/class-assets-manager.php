@@ -25,6 +25,7 @@ class Manager {
 	public function boot(): void {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_global_assets' ) );
 		add_action( 'wp_head', array( $this, 'print_js_detection' ), 0 );
+		add_action( 'wp_footer', array( $this, 'print_slider_config' ) );
 	}
 
 	/**
@@ -182,6 +183,62 @@ class Manager {
 			'kivora-global',
 			sprintf( 'body.kivora-has-page-background{background-color:%s;}', $color )
 		);
+	}
+
+	/**
+	 * Print the hero slider's translated control labels as a JSON data
+	 * block the slider module reads via getElementById() — main.js is a
+	 * native ES module, so wp_localize_script() doesn't apply. Printed
+	 * only where a slider is present, like the slider's own stylesheet.
+	 */
+	public function print_slider_config(): void {
+		if ( ! $this->has_slider() ) {
+			return;
+		}
+
+		wp_print_inline_script_tag(
+			wp_json_encode(
+				array(
+					'region' => __( 'Featured', 'kivora' ),
+					'prev'   => __( 'Previous slide', 'kivora' ),
+					'next'   => __( 'Next slide', 'kivora' ),
+					/* translators: %d: slide number. */
+					'goTo'   => __( 'Go to slide %d', 'kivora' ),
+					/* translators: 1: current slide number, 2: total slides. */
+					'slideOf' => __( 'Slide %1$d of %2$d', 'kivora' ),
+				)
+			),
+			array(
+				'type' => 'application/json',
+				'id'   => 'kivora-hero-slider-config',
+			)
+		);
+	}
+
+	/**
+	 * Whether the current view contains the hero slider pattern.
+	 *
+	 * Singular views and the static front/posts pages carry it in their own
+	 * post content; anywhere else the config stays unprinted.
+	 *
+	 * @return bool
+	 */
+	private function has_slider(): bool {
+		if ( is_singular() ) {
+			$post = get_post();
+			return $post instanceof \WP_Post && str_contains( $post->post_content, 'kivora/hero-slider' );
+		}
+
+		if ( is_front_page() || ( is_home() && ! is_front_page() ) ) {
+			$id = (int) get_option( is_front_page() ? 'page_on_front' : 'page_for_posts' );
+
+			if ( $id > 0 ) {
+				$content = get_post_field( 'post_content', $id );
+				return is_string( $content ) && str_contains( $content, 'kivora/hero-slider' );
+			}
+		}
+
+		return false;
 	}
 
 	/**

@@ -1,0 +1,135 @@
+/**
+ * Hero slider: a scroll-snap track of fullwidth covers.
+ *
+ * The track scrolls natively, so without JavaScript the slides still swipe.
+ * Script (assets/js/modules/hero-slider.js) adds arrows, dots, and autoplay
+ * on top. Everything below is scoped to .kivora-hero-slider, so other
+ * covers on the page are untouched.
+ */
+
+.kivora-hero-slider {
+	position: relative;
+}
+
+.kivora-hero-slider__track {
+	position: relative;
+	display: flex;
+	overflow-x: auto;
+	scroll-snap-type: x mandatory;
+	scrollbar-width: none;
+	-ms-overflow-style: none;
+}
+
+.kivora-hero-slider__track::-webkit-scrollbar {
+	display: none;
+}
+
+.kivora-hero-slider__slide {
+	flex: 0 0 100%;
+	max-width: 100%;
+	min-width: 0;
+	scroll-snap-align: center;
+	margin-top: 0;
+	margin-bottom: 0;
+}
+
+/*
+ * Gradient scrim instead of the flat cover dim: dark where the copy sits,
+ * opening up so the photograph shows through on the right. Built from the
+ * palette primary via color-mix, so style variations recolour it; browsers
+ * without color-mix keep the flat primary overlay from the block markup.
+ */
+.kivora-hero-slider__slide > .wp-block-cover__background {
+	background-image: linear-gradient(
+		100deg,
+		var(--wp--preset--color--primary) 0%,
+		color-mix(in srgb, var(--wp--preset--color--primary) 62%, transparent) 52%,
+		color-mix(in srgb, var(--wp--preset--color--primary) 18%, transparent) 100%
+	);
+}
+
+/* In the editor the slides stack, so each one stays editable. */
+.editor-styles-wrapper .kivora-hero-slider__track {
+	display: block;
+	overflow: visible;
+}
+
+/* Controls are injected by script; they never exist without it. */
+.kivora-hero-slider__prev,
+.kivora-hero-slider__next {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	width: 3rem;
+	height: 3rem;
+	border: 2px solid var(--wp--preset--color--background);
+	border-radius: 50%;
+	background: rgb(26 26 26 / 0.45);
+	color: var(--wp--preset--color--background);
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+	z-index: 2;
+}
+
+.kivora-hero-slider__prev:hover,
+.kivora-hero-slider__next:hover,
+.kivora-hero-slider__prev:focus-visible,
+.kivora-hero-slider__next:focus-visible {
+	background: var(--wp--preset--color--secondary);
+	border-color: var(--wp--preset--color--secondary);
+	color: var(--wp--preset--color--foreground);
+}
+
+.kivora-hero-slider__prev {
+	left: var(--wp--preset--spacing--md);
+}
+
+.kivora-hero-slider__next {
+	right: var(--wp--preset--spacing--md);
+}
+
+.kivora-hero-slider__dots {
+	position: absolute;
+	left: 50%;
+	bottom: var(--wp--preset--spacing--md);
+	transform: translateX(-50%);
+	display: flex;
+	gap: var(--wp--preset--spacing--xs);
+	list-style: none;
+	margin: 0;
+	padding: 0;
+	z-index: 2;
+}
+
+.kivora-hero-slider__dots button {
+	width: 0.875rem;
+	height: 0.875rem;
+	padding: 0;
+	border: 2px solid var(--wp--preset--color--background);
+	border-radius: 50%;
+	background: transparent;
+	cursor: pointer;
+}
+
+.kivora-hero-slider__dots button[aria-current="true"] {
+	background: var(--wp--preset--color--secondary);
+	border-color: var(--wp--preset--color--secondary);
+}
+
+@media (max-width: 48rem) {
+	.kivora-hero-slider__prev,
+	.kivora-hero-slider__next {
+		width: 2.5rem;
+		height: 2.5rem;
+		font-size: 1.25rem;
+	}
+
+	.kivora-hero-slider__prev {
+		left: var(--wp--preset--spacing--xs);
+	}
+
+	.kivora-hero-slider__next {
+		right: var(--wp--preset--spacing--xs);
+	}
+}

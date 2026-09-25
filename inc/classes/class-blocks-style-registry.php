@@ -71,5 +71,18 @@ class StyleRegistry {
 				'path'   => KIVORA_THEME_DIR . '/assets/css/blocks/group-card.css',
 			)
 		);
+
+		// The hero slider is built from core covers, so its CSS rides on
+		// that block and prints only where a cover renders. Every rule is
+		// scoped to .kivora-hero-slider, leaving other covers untouched.
+		wp_enqueue_block_style(
+			'core/cover',
+			array(
+				'handle' => 'kivora-cover-hero-slider',
+				'src'    => KIVORA_THEME_URI . '/assets/css/blocks/cover-hero-slider.css',
+				'ver'    => KIVORA_VERSION,
+				'path'   => KIVORA_THEME_DIR . '/assets/css/blocks/cover-hero-slider.css',
+			)
+		);
 	}
 }
