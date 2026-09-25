@@ -90,10 +90,10 @@ class Theme_Settings {
 			// Search (04-content-areas/08-search-system.md §7).
 			'search_trigger_style'      => 'modal',
 			'live_search_enabled'       => false,
-			// Blog (04-content-areas/04-blog-system.md §8).
-			'blog_layout'               => 'grid-3col',
-			'blog_pagination_type'      => 'numbered',
-			'blog_show_excerpt'         => true,
+		// Blog (04-content-areas/04-blog-system.md §8).
+		'blog_layout'               => 'grid',
+		'blog_pagination_type'      => 'numbered',
+		'blog_show_excerpt'         => true,
 			'blog_excerpt_length'       => 30,
 			'blog_show_meta'            => true,
 			// Single post (04-content-areas/06-single-post-system.md §2, §4-6).

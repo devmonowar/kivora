@@ -86,9 +86,12 @@ class Manager {
 	 * Override the default excerpt word count from Theme_Settings
 	 * (04-content-areas/04-blog-system.md §7-8).
 	 *
+	 * Clamped to the Customizer range: values saved before the range
+	 * existed (or written straight into the option) still render sanely.
+	 *
 	 * @return int
 	 */
 	public function excerpt_length(): int {
-		return (int) \Kivora\Theme_Settings::get( 'blog_excerpt_length' );
+		return min( 100, max( 5, (int) \Kivora\Theme_Settings::get( 'blog_excerpt_length' ) ) );
 	}
 }

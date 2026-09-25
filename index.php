@@ -38,7 +38,7 @@ $kivora_featured_id = ( is_home() && ! is_paged() ) ? \Kivora\Blog\Manager::get_
 		<?php endif; ?>
 
 		<?php if ( have_posts() ) : ?>
-			<div class="kivora-post-grid">
+			<div class="<?php echo esc_attr( \Kivora\Blog\Manager::grid_classes() ); ?>">
 				<?php
 				while ( have_posts() ) :
 					the_post();
@@ -49,7 +49,7 @@ $kivora_featured_id = ( is_home() && ! is_paged() ) ? \Kivora\Blog\Manager::get_
 				?>
 			</div>
 
-			<?php the_posts_pagination(); ?>
+			<?php \Kivora\Blog\Manager::render_pagination(); ?>
 		<?php elseif ( ! $kivora_featured_id ) : ?>
 			<?php
 			/*

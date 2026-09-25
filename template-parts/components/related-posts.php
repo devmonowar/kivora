@@ -30,7 +30,7 @@ if ( ! $kivora_related ) {
 				<a class="kivora-related__thumbnail" href="<?php echo esc_url( get_permalink( $kivora_related_post ) ); ?>" tabindex="-1" aria-hidden="true">
 					<?php
 					if ( has_post_thumbnail( $kivora_related_post ) ) :
-						echo get_the_post_thumbnail(
+						echo get_the_post_thumbnail( // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- core-filtered markup with hardcoded size and empty alt.
 							$kivora_related_post,
 							'kivora-post-card',
 							array(

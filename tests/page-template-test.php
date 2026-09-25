@@ -125,7 +125,10 @@ $created[] = $full_id;
 $full      = kivora_render_page( $full_id );
 
 kivora_assert( 'Full Width renders', str_contains( $full, 'Kivora full width' ), '', $failures );
-kivora_assert( 'Full Width drops the sidebar', ! str_contains( $full, 'kivora-sidebar' ), 'a sidebar was rendered on a full-width page', $failures );
+// Assert on the sidebar <aside>, not the bare 'kivora-sidebar' string: the
+// kivora-sidebar stylesheet legitimately loads whenever any widget area
+// (footer columns, before/after-content) renders, even on sidebar-less pages.
+kivora_assert( 'Full Width drops the sidebar', ! str_contains( $full, '<aside id="secondary"' ), 'a sidebar was rendered on a full-width page', $failures );
 
 /* -------------------------------------------------- Full Width (Stretched) */
 
@@ -163,7 +166,7 @@ $no_sidebar_id = kivora_make_page( 'Kivora no sidebar', array( '_kivora_sidebar_
 $created[]     = $no_sidebar_id;
 $no_sidebar    = kivora_render_page( $no_sidebar_id );
 
-kivora_assert( 'Override: sidebar none removes the sidebar', ! str_contains( $no_sidebar, 'kivora-sidebar' ), '', $failures );
+kivora_assert( 'Override: sidebar none removes the sidebar', ! str_contains( $no_sidebar, '<aside id="secondary"' ), '', $failures );
 
 $transparent_id = kivora_make_page( 'Kivora transparent header', array( '_kivora_transparent_header' => '1' ) );
 $created[]      = $transparent_id;

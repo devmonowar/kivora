@@ -269,6 +269,19 @@ class Settings {
 			$classes[] = 'kivora-has-page-background';
 		}
 
+		/*
+		 * Header layout on the body (not just the <header>) so the CSS can
+		 * reserve the right height for a transparent header, which leaves
+		 * the flow: centered and stacked are two rows tall, standard is one.
+		 */
+		$kivora_header_layout = (string) \Kivora\Theme_Settings::get( 'header_layout' );
+
+		if ( ! in_array( $kivora_header_layout, array( 'standard', 'centered', 'stacked' ), true ) ) {
+			$kivora_header_layout = 'standard';
+		}
+
+		$classes[] = 'kivora-header-layout-' . $kivora_header_layout;
+
 		if ( \kivora_has_transparent_header() ) {
 			$classes[] = 'kivora-has-transparent-header';
 

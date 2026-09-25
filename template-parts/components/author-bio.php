@@ -25,7 +25,7 @@ $kivora_author_name = get_the_author_meta( 'display_name', $kivora_author_id );
 ?>
 <aside class="kivora-author-bio">
 	<div class="kivora-author-bio__avatar">
-		<?php echo get_avatar( $kivora_author_id, 72, '', '' ); ?>
+		<?php echo get_avatar( $kivora_author_id, 72, '', '' ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_avatar() returns core-filtered markup. ?>
 	</div>
 
 	<div class="kivora-author-bio__body">

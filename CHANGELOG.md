@@ -4,8 +4,48 @@ All notable changes to Kivora are documented in this file.
 
 ## [1.0.0] - Unreleased
 
+### Fixed
+
+- Review hardening: the orphaned `blog_layout` / `blog_pagination_type`
+  defaults are gone (no control or consumer ever read them); every select
+  sanitizes against its own control choices instead of bare `sanitize_key`;
+  the excerpt length is clamped to 5–100 both on save and on read; and the
+  avatar/thumbnail echoes carry `phpcs:ignore` justifications like the rest
+  of the theme, since they print core-filtered markup.
+- **Hero Slider**: slide covers no longer carry `alignfull` (it broke them out
+  of the track into 100vw strips with sideways overflow); the track itself
+  breaks out instead, and slides are clamped to the track width.
+- **Latest Posts** section heading is centred, like every sibling section.
+  It sat at the constrained left while its card grid spanned wide, so the
+  heading looked detached from its own cards on business homepages.
+
 ### Added
 
+- **Blog layouts**: the Blog section gains Layout (Grid, three cards per row;
+  List, one full-width row per post) and Pagination Style (Numbered page
+  links; Older/Newer pair), applied to the index, archives, and search
+  results through `Kivora\Blog\Manager`, with unknown values falling back to
+  Grid and Numbered. Covered by `tests/blog-layout-test.php`.
+- **Header layouts**: the Customizer's Header Layout control now works —
+  Standard (one row), Centered (logo over a centered menu), and Stacked
+  (menu on its own divided row). The header and body carry layout classes,
+  unknown values fall back to Standard, and the transparent-header height
+  reserve follows the two-row height. Covered by `tests/header-layout-test.php`.
+- **Hero Slider** pattern (`kivora/hero-slider`): a fullwidth 92vh three-slide
+  hero over bundled CC0 photographs, with a gradient primary scrim (dark
+  where the copy sits, opening up over the photo), gold eyebrow and calls to
+  action. Slides scroll natively with scroll-snap (touch works with no
+  script); a zero-dependency ES module adds arrows, dots, autoplay that
+  pauses on hover/focus and honours reduced motion, and translated labels via
+  a JSON config block. Its CSS rides on `core/cover` so it prints only where
+  a cover renders.
+- Five more block patterns, taking the theme to 28: **Contact Section**
+  (contact details beside a navy call-to-action card), **Comparison Table**
+  (feature-by-feature across three plans), **Case Results** (a navy band with
+  a client quote and three gold outcome figures), **Awards Row** (four
+  certifications in bordered badges) and **Guarantee** (a gold-ruled promise
+  card). All five use the theme's own colour tokens, so they follow every
+  style variation.
 - Five more block patterns, taking the theme to 23: **Pricing Plans** (three
   plans, the middle one marked as the usual choice), **Work Grid** (six pieces
   of past work with captions), **Logo Row** (client or partner logos under a

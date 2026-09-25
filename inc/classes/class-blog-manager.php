@@ -57,6 +57,72 @@ class Manager {
 	}
 
 	/**
+	 * Valid post-grid layouts.
+	 */
+	private const LAYOUTS = array( 'grid', 'list' );
+
+	/**
+	 * Valid pagination types.
+	 */
+	private const PAGINATION_TYPES = array( 'numbered', 'simple' );
+
+	/**
+	 * Resolve the post-grid layout for index, archive, and search views.
+	 *
+	 * @return string One of self::LAYOUTS.
+	 */
+	public static function get_layout(): string {
+		$layout = (string) \Kivora\Theme_Settings::get( 'blog_layout' );
+
+		return in_array( $layout, self::LAYOUTS, true ) ? $layout : 'grid';
+	}
+
+	/**
+	 * Resolve the pagination type for index, archive, and search views.
+	 *
+	 * @return string One of self::PAGINATION_TYPES.
+	 */
+	public static function get_pagination_type(): string {
+		$type = (string) \Kivora\Theme_Settings::get( 'blog_pagination_type' );
+
+		return in_array( $type, self::PAGINATION_TYPES, true ) ? $type : 'numbered';
+	}
+
+	/**
+	 * CSS classes for the post-grid wrapper.
+	 *
+	 * @return string
+	 */
+	public static function grid_classes(): string {
+		$classes = 'kivora-post-grid';
+
+		if ( 'list' === self::get_layout() ) {
+			$classes .= ' kivora-post-grid--list';
+		}
+
+		return $classes;
+	}
+
+	/**
+	 * Print pagination for the current loop: numbered page links, or a
+	 * simple older/newer pair.
+	 */
+	public static function render_pagination(): void {
+		if ( 'simple' === self::get_pagination_type() ) {
+			the_posts_navigation(
+				array(
+					'prev_text' => __( 'Newer posts', 'kivora' ),
+					'next_text' => __( 'Older posts', 'kivora' ),
+				)
+			);
+
+			return;
+		}
+
+		the_posts_pagination();
+	}
+
+	/**
 	 * The Featured Post is the latest published post (§4).
 	 *
 	 * @return int Post ID, or 0 if there is no eligible post.

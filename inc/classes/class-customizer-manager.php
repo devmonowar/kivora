@@ -106,6 +106,38 @@ class Manager {
 	}
 
 	/**
+	 * Sanitize a select value against its own control choices.
+	 *
+	 * sanitize_key() alone still saves arbitrary keys; an out-of-list value
+	 * would silently fall back somewhere downstream instead of being
+	 * rejected at the boundary where it was entered.
+	 *
+	 * @param string     $input   Raw submitted value.
+	 * @param \WP_Customize_Setting $setting Setting being sanitized.
+	 * @return string
+	 */
+	public static function sanitize_select( $input, $setting ): string {
+		$input   = sanitize_key( $input );
+		$control = $setting->manager->get_control( $setting->id );
+
+		if ( $control instanceof \WP_Customize_Control && is_array( $control->choices ) && array_key_exists( $input, $control->choices ) ) {
+			return $input;
+		}
+
+		return is_string( $setting->default ) ? $setting->default : '';
+	}
+
+	/**
+	 * Sanitize the excerpt length into the range the number control offers.
+	 *
+	 * @param mixed $input Raw submitted value.
+	 * @return int
+	 */
+	public static function sanitize_excerpt_length( $input ): int {
+		return min( 100, max( 5, absint( $input ) ) );
+	}
+
+	/**
 	 * Register a single setting/control pair bound to the settings option.
 	 *
 	 * @param WP_Customize_Manager $wp_customize Customizer manager instance.
@@ -153,14 +185,14 @@ class Manager {
 			array(
 				'section'           => 'kivora_header',
 				'label'             => __( 'Header Layout', 'kivora' ),
-				'description'       => __( 'Only "Standard" is implemented in v1; other layouts are reserved for a future release.', 'kivora' ),
+				'description'       => __( 'Standard keeps everything on one row; Centered puts the logo over a centered menu; Stacked gives the menu its own divided row.', 'kivora' ),
 				'type'              => 'select',
 				'choices'           => array(
 					'standard' => __( 'Standard (Logo Left, Menu Right)', 'kivora' ),
 					'centered' => __( 'Centered', 'kivora' ),
 					'stacked'  => __( 'Stacked', 'kivora' ),
 				),
-				'sanitize_callback' => 'sanitize_key',
+				'sanitize_callback' => array( __CLASS__, 'sanitize_select' ),
 			)
 		);
 
@@ -205,6 +237,38 @@ class Manager {
 
 		$this->add_setting(
 			$wp_customize,
+			'blog_layout',
+			array(
+				'section'           => 'kivora_blog',
+				'label'             => __( 'Blog Layout', 'kivora' ),
+				'description'       => __( 'Grid shows three cards per row; List shows one full-width row per post with the image on the left.', 'kivora' ),
+				'type'              => 'select',
+				'choices'           => array(
+					'grid' => __( 'Grid', 'kivora' ),
+					'list' => __( 'List', 'kivora' ),
+				),
+				'sanitize_callback' => array( __CLASS__, 'sanitize_select' ),
+			)
+		);
+
+		$this->add_setting(
+			$wp_customize,
+			'blog_pagination_type',
+			array(
+				'section'           => 'kivora_blog',
+				'label'             => __( 'Pagination Style', 'kivora' ),
+				'description'       => __( 'Numbered page links, or a simple older/newer pair.', 'kivora' ),
+				'type'              => 'select',
+				'choices'           => array(
+					'numbered' => __( 'Numbered', 'kivora' ),
+					'simple'   => __( 'Older / Newer', 'kivora' ),
+				),
+				'sanitize_callback' => array( __CLASS__, 'sanitize_select' ),
+			)
+		);
+
+		$this->add_setting(
+			$wp_customize,
 			'blog_show_excerpt',
 			array(
 				'section'           => 'kivora_blog',
@@ -225,7 +289,7 @@ class Manager {
 					'min' => 5,
 					'max' => 100,
 				),
-				'sanitize_callback' => 'absint',
+				'sanitize_callback' => array( __CLASS__, 'sanitize_excerpt_length' ),
 			)
 		);
 
@@ -268,7 +332,7 @@ class Manager {
 					'modal'  => __( 'Modal', 'kivora' ),
 					'inline' => __( 'Inline', 'kivora' ),
 				),
-				'sanitize_callback' => 'sanitize_key',
+				'sanitize_callback' => array( __CLASS__, 'sanitize_select' ),
 			)
 		);
 
@@ -314,7 +378,7 @@ class Manager {
 					'left'  => __( 'Left', 'kivora' ),
 					'none'  => __( 'No Sidebar', 'kivora' ),
 				),
-				'sanitize_callback' => 'sanitize_key',
+				'sanitize_callback' => array( __CLASS__, 'sanitize_select' ),
 			)
 		);
 
@@ -331,7 +395,7 @@ class Manager {
 					'left'    => __( 'Left', 'kivora' ),
 					'none'    => __( 'No Sidebar', 'kivora' ),
 				),
-				'sanitize_callback' => 'sanitize_key',
+				'sanitize_callback' => array( __CLASS__, 'sanitize_select' ),
 			)
 		);
 

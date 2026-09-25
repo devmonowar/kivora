@@ -19,7 +19,7 @@ get_header();
 		<?php kivora_widget_area( 'before-content' ); ?>
 
 		<?php if ( have_posts() ) : ?>
-			<div class="kivora-post-grid">
+			<div class="<?php echo esc_attr( \Kivora\Blog\Manager::grid_classes() ); ?>">
 				<?php
 				while ( have_posts() ) :
 					the_post();
@@ -30,7 +30,7 @@ get_header();
 				?>
 			</div>
 
-			<?php the_posts_pagination(); ?>
+			<?php \Kivora\Blog\Manager::render_pagination(); ?>
 		<?php else : ?>
 			<?php get_template_part( 'template-parts/content/content', 'none' ); ?>
 		<?php endif; ?>

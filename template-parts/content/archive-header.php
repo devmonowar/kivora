@@ -19,7 +19,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php if ( is_author() ) : ?>
 		<?php $kivora_author = get_queried_object(); ?>
 		<div class="kivora-archive-header__author">
-			<?php echo get_avatar( $kivora_author->ID, 96 ); ?>
+			<?php echo get_avatar( $kivora_author->ID, 96 ); // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- get_avatar() returns core-filtered markup. ?>
 
 			<?php if ( get_the_author_meta( 'description', $kivora_author->ID ) ) : ?>
 				<p class="kivora-archive-header__author-bio">

@@ -18,7 +18,7 @@ Every colour, spacing step, and type size is a design token defined in theme.jso
 
 Features:
 
-* 23 block patterns across headers, heroes, content sections, calls to action, footers, and three complete starter homepages.
+* 28 block patterns across headers, heroes, content sections, calls to action, footers, and three complete starter homepages.
 * 7 style variations — Warm Sand, Forest, Monochrome, Editorial, Vivid Plum, Slate Minimal, and High Contrast. Every one meets WCAG AA contrast on all rendered colour pairs.
 * Sidebar layouts (left, right, or none) with per-page overrides, a sticky option, and four auto-collapsing footer widget columns.
 * Page templates for Full Width, Full Width (Stretched), and a Landing Page that hides the site header and footer.
@@ -81,6 +81,15 @@ placeholder.svg
 Source: bundled with the theme, assets/images/placeholder.svg
 Created for this theme by the Kivora Team.
 License: GPLv2 or later
+
+hero-slide-office.jpg ("Home Office" by Matt Bango, https://stocksnap.io/photo/home-office-YODJNTOBN9),
+hero-slide-desk.jpg ("Iphone Keyboard" by Bridget Braun, https://stocksnap.io/photo/iphone-keyboard-R7GVMRJWW9),
+hero-slide-city.jpg ("Streets Roads" by Daryan Shamkhali, https://stocksnap.io/photo/streets-roads-SQ0FRS7SG6)
+Source: bundled with the theme, assets/images/
+License: CC0 1.0 public domain (openly licensed photographs found through
+Openverse, WordPress's own search for open media, filtered to CC0 only).
+These particular files were first published through the Kivora demo library;
+their CC0 dedication allows redistribution.
 
 == External Services ==
 

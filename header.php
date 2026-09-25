@@ -31,7 +31,16 @@ if ( kivora_show_site_chrome() ) :
 	// kivora_has_transparent_header().
 	$kivora_header_transparent = kivora_has_transparent_header();
 
+	// Header layout (standard, centered, stacked): clamped to the known list
+	// so a hand-edited option can never emit an unknown class.
+	$kivora_header_layout = (string) \Kivora\Theme_Settings::get( 'header_layout' );
+
+	if ( ! in_array( $kivora_header_layout, array( 'standard', 'centered', 'stacked' ), true ) ) {
+		$kivora_header_layout = 'standard';
+	}
+
 	$kivora_header_classes  = 'kivora-site-header';
+	$kivora_header_classes .= ' kivora-site-header--layout-' . $kivora_header_layout;
 	$kivora_header_classes .= $kivora_header_sticky ? ' kivora-site-header--sticky' : '';
 	$kivora_header_classes .= $kivora_header_transparent ? ' kivora-site-header--transparent' : '';
 	?>

@@ -103,6 +103,44 @@
 	color: var(--kivora-color-border-muted);
 }
 
+/*
+ * List layout: one row per post, thumbnail left and body right — the same
+ * side-by-side shape as the featured card, so the feed stays one visual
+ * language in both layouts.
+ */
+.kivora-post-grid--list {
+	grid-template-columns: 1fr;
+}
+
+@media (min-width: 641px) {
+	.kivora-post-grid--list .kivora-post-card {
+		flex-direction: row;
+		align-items: center;
+		gap: var(--kivora-spacing-lg);
+	}
+
+	.kivora-post-grid--list .kivora-post-card__thumbnail {
+		flex: 0 0 16rem;
+	}
+
+	.kivora-post-grid--list .kivora-post-card__body {
+		flex: 1 1 auto;
+	}
+}
+
+/* Simple (older/newer) pagination pair. */
+.posts-navigation .nav-links {
+	display: flex;
+	justify-content: space-between;
+	gap: var(--kivora-spacing-sm);
+	margin-block: var(--kivora-spacing-lg);
+}
+
+.posts-navigation .nav-links a {
+	font-weight: 600;
+	text-decoration: none;
+}
+
 /* Archive header (04-content-areas/05-archive-system.md §2) */
 .kivora-archive-header {
 	margin-block-end: var(--kivora-spacing-md);

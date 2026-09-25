@@ -11,7 +11,10 @@
  * the blog case over to the posts index. The option is forced through a filter
  * rather than written, so the install's own settings are untouched.
  *
- * Usage: php tests/render-home.php
+ * Optional CONSTANT=value arguments force theme settings the same way,
+ * e.g. KIVORA_TEST_BLOG_LAYOUT=list.
+ *
+ * Usage: php tests/render-home.php [CONSTANT=value ...]
  *
  * @package Kivora
  */
@@ -20,12 +23,44 @@ if ( PHP_SAPI !== 'cli' ) {
 	exit( 1 );
 }
 
+foreach ( array_slice( $argv ?? array(), 1 ) as $pair ) {
+	if ( str_contains( $pair, '=' ) ) {
+		list( $constant_name, $constant_value ) = explode( '=', $pair, 2 );
+		define( $constant_name, $constant_value );
+	}
+}
+
 require_once __DIR__ . '/bootstrap.php';
 require_once kivora_locate_wp_load();
 
 add_filter( 'pre_option_show_on_front', static fn() => 'posts' );
 add_filter( 'pre_option_page_on_front', static fn() => 0 );
 add_filter( 'pre_option_page_for_posts', static fn() => 0 );
+
+// option_, not pre_option_: kivora_theme_settings is autoloaded, so it comes
+// back from the startup cache without pre_option_ ever firing. And flush:
+// widget-area registration reads a setting on widgets_init (during load),
+// priming the request cache before this filter exists — the same shape as a
+// mid-request import or save, which is what flush() is for.
+if ( defined( 'KIVORA_TEST_BLOG_LAYOUT' ) || defined( 'KIVORA_TEST_BLOG_PAGINATION' ) ) {
+	\Kivora\Theme_Settings::flush();
+	add_filter(
+		'option_kivora_theme_settings',
+		static function () {
+			$forced = array();
+
+			if ( defined( 'KIVORA_TEST_BLOG_LAYOUT' ) ) {
+				$forced['blog_layout'] = KIVORA_TEST_BLOG_LAYOUT;
+			}
+
+			if ( defined( 'KIVORA_TEST_BLOG_PAGINATION' ) ) {
+				$forced['blog_pagination_type'] = KIVORA_TEST_BLOG_PAGINATION;
+			}
+
+			return $forced;
+		}
+	);
+}
 
 $query = new WP_Query(
 	array(
