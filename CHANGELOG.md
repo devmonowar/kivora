@@ -6,6 +6,16 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- Sidebar block-widget headings set at the h5 step instead of full h2, and
+  the About pattern pairs an h3-size section heading with tablet stacking
+  (image above, copy below under 960px) instead of a squeezed 50/50 row.
+- Post grids use `minmax(0, …)` tracks so a long card title wraps instead of
+  shoving the grid past the viewport on mobile.
+- Deep desktop submenus fly out to the side (inward for the last item)
+  instead of piling onto one spot, toggle-opened submenus close on
+  outside-click, and the mobile overlay scrolls when its items exceed the
+  viewport height.
+- The search block label gets its gap above the field in widget areas.
 - Submenu items carry visible hierarchy cues: the walker-rendered toggle is
   now a styled chevron (it was an invisible keyboard stop), and nested links
   step further in with every level, on desktop dropdowns and in the mobile

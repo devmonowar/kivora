@@ -47,12 +47,32 @@
 }
 
 /*
+ * Block-widget headings (Recent Posts, Archives…) arrive as plain h2s at
+ * full heading size, which shouts in a 300px column. Set to the h5 step —
+ * the same scale as card titles — while keeping the h2 level for the
+ * document outline. Classic-widget titles above keep their small-caps label
+ * style; this only tames oversized block headings.
+ */
+.kivora-sidebar .widget_block h2.wp-block-heading {
+	font-size: var(--kivora-font-size-h5);
+	line-height: 1.3;
+	overflow-wrap: break-word;
+}
+
+/*
  * Widget content — recent-post links, long URLs, tag soup — must wrap like
  * everything else, or one 85-character post title scrolls the page sideways
  * from inside the sidebar.
  */
 .kivora-widget {
 	overflow-wrap: break-word;
+}
+
+/* The search block's label sits tight against its field without this. */
+.kivora-sidebar .wp-block-search__label,
+.kivora-footer-widgets .wp-block-search__label {
+	display: block;
+	margin-block-end: var(--kivora-spacing-xs);
 }
 
 .kivora-widget ul,

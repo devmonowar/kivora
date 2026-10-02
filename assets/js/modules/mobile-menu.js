@@ -79,4 +79,22 @@ export function initMobileMenu() {
 		submenuToggle.setAttribute( 'aria-expanded', isOpen ? 'false' : 'true' );
 		parentItem.setAttribute( 'data-kivora-submenu-open', isOpen ? 'false' : 'true' );
 	} );
+
+	// A toggle-opened submenu stays open until its toggle is pressed again —
+	// on desktop that reads as "the menu won't close". Clicking anywhere
+	// outside the navigation puts every submenu back.
+	document.addEventListener( 'click', ( event ) => {
+		if ( nav.contains( event.target ) ) {
+			return;
+		}
+
+		nav.querySelectorAll( '.menu-item-has-children[data-kivora-submenu-open="true"]' ).forEach( ( item ) => {
+			item.setAttribute( 'data-kivora-submenu-open', 'false' );
+			const submenuToggle = item.querySelector( '.kivora-submenu-toggle' );
+
+			if ( submenuToggle ) {
+				submenuToggle.setAttribute( 'aria-expanded', 'false' );
+			}
+		} );
+	} );
 }

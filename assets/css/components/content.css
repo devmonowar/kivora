@@ -128,6 +128,30 @@
 	--kivora-align-width: max(100%, 100vw - (var(--kivora-spacing-sm) * 2));
 }
 
+/*
+ * Tablet stacking for the pattern opt-in class: core only stacks media-text
+ * below 600px, which leaves a squeezed 50/50 row through the whole tablet
+ * range. Below 880px the image goes on top and the copy underneath. The
+ * content padding is inline in the markup, hence the !important — same as
+ * core's own stacking rule.
+ */
+@media (max-width: 60rem) {
+	.wp-block-media-text.kivora-stack-tablet {
+		grid-template-columns: 100%;
+	}
+
+	.wp-block-media-text.kivora-stack-tablet .wp-block-media-text__media {
+		grid-column: 1;
+		grid-row: 1;
+	}
+
+	.wp-block-media-text.kivora-stack-tablet .wp-block-media-text__content {
+		grid-column: 1;
+		grid-row: 2;
+		padding-inline-start: 0 !important;
+	}
+}
+
 /* An image or gallery that has grown wider should fill the room it took. */
 .kivora-entry__content > .alignwide img,
 .kivora-entry__content > .alignfull img {

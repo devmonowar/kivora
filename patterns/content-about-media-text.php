@@ -19,11 +19,11 @@ $kivora_placeholder = get_theme_file_uri( 'assets/images/placeholder.svg' );
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|xxl","bottom":"var:preset|spacing|xxl","left":"var:preset|spacing|sm","right":"var:preset|spacing|sm"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--xxl);padding-right:var(--wp--preset--spacing--sm);padding-bottom:var(--wp--preset--spacing--xxl);padding-left:var(--wp--preset--spacing--sm)">
-	<!-- wp:media-text {"align":"wide","mediaPosition":"right","mediaType":"image","imageFill":false,"style":{"spacing":{"padding":{"left":"var:preset|spacing|xl"}}}} -->
-	<div class="wp-block-media-text alignwide has-media-on-the-right is-stacked-on-mobile">
+	<!-- wp:media-text {"align":"wide","mediaPosition":"right","mediaType":"image","imageFill":false,"className":"kivora-stack-tablet","style":{"spacing":{"padding":{"left":"var:preset|spacing|xl"}}}} -->
+	<div class="wp-block-media-text alignwide has-media-on-the-right is-stacked-on-mobile kivora-stack-tablet">
 		<div class="wp-block-media-text__content" style="padding-left:var(--wp--preset--spacing--xl)">
-			<!-- wp:heading {"level":2} -->
-			<h2 class="wp-block-heading"><?php echo esc_html_x( 'A small studio with a long memory', 'Sample section heading', 'kivora' ); ?></h2>
+			<!-- wp:heading {"level":2,"fontSize":"h3"} -->
+			<h2 class="wp-block-heading has-h-3-font-size"><?php echo esc_html_x( 'A small studio with a long memory', 'Sample section heading', 'kivora' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->
