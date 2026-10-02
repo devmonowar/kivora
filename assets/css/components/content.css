@@ -213,6 +213,12 @@
 	gap: var(--kivora-spacing-md);
 }
 
+/* Grid items refuse to shrink past their longest word: one 85-character
+ * post title would otherwise shove the other column off the layout. */
+.post-navigation .nav-links > * {
+	min-width: 0;
+}
+
 @media (min-width: 600px) {
 	.post-navigation .nav-links {
 		grid-template-columns: 1fr 1fr;
@@ -231,6 +237,7 @@
 
 .kivora-post-nav__title {
 	font-weight: 600;
+	overflow-wrap: break-word;
 }
 
 .post-navigation a {
