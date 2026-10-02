@@ -78,3 +78,36 @@
 	font-size: var(--kivora-font-size-small);
 	color: var(--kivora-color-border-muted);
 }
+
+/*
+ * Back to top: fixed in the bottom corner, revealed by script past the
+ * first screen (the hidden attribute keeps it out of the tab order until
+ * then). Same round treatment as the slider arrows.
+ */
+.kivora-back-to-top {
+	position: fixed;
+	inset-inline-end: var(--kivora-spacing-md);
+	bottom: var(--kivora-spacing-md);
+	z-index: 600;
+	width: 3rem;
+	height: 3rem;
+	border: 2px solid var(--kivora-color-background);
+	border-radius: 50%;
+	background: var(--kivora-color-primary);
+	color: var(--kivora-color-background);
+	font-size: 1.5rem;
+	line-height: 1;
+	cursor: pointer;
+	box-shadow: 0 2px 8px rgb(0 0 0 / 20%);
+}
+
+.kivora-back-to-top:hover,
+.kivora-back-to-top:focus-visible {
+	background: var(--kivora-color-secondary);
+	border-color: var(--kivora-color-secondary);
+	color: var(--kivora-color-foreground);
+}
+
+.kivora-back-to-top[hidden] {
+	display: none;
+}

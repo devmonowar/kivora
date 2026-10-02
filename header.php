@@ -45,6 +45,10 @@ if ( kivora_show_site_chrome() ) :
 	$kivora_header_classes .= $kivora_header_transparent ? ' kivora-site-header--transparent' : '';
 	?>
 
+	<?php if ( kivora_has_announcement() ) : ?>
+		<?php get_template_part( 'template-parts/header/announcement' ); ?>
+	<?php endif; ?>
+
 	<?php if ( $kivora_header_sticky ) : ?>
 		<div class="kivora-header-sentinel" aria-hidden="true"></div>
 	<?php endif; ?>

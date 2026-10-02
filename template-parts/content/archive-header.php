@@ -13,6 +13,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 }
 ?>
 <header class="kivora-archive-header">
+	<?php kivora_breadcrumbs(); ?>
+
 	<?php the_archive_title( '<h1 class="kivora-archive-header__title">', '</h1>' ); ?>
 	<?php the_archive_description( '<div class="kivora-archive-header__description">', '</div>' ); ?>
 

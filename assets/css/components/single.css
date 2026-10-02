@@ -6,6 +6,33 @@
  * Kivora\Assets\Manager (04-css-architecture.md §5).
  */
 
+/*
+ * Reading progress: a slim gold bar pinned to the viewport top, filled by
+ * script via scaleX (no layout cost). Decorative — screen readers get the
+ * article itself, so the markup carries aria-hidden.
+ */
+.kivora-reading-progress {
+	position: fixed;
+	top: 0;
+	inset-inline: 0;
+	z-index: 600;
+	height: 0.25rem;
+	background: transparent;
+	pointer-events: none;
+}
+
+.kivora-reading-progress__bar {
+	display: block;
+	height: 100%;
+	background: var(--kivora-color-secondary);
+	transform: scaleX(0);
+	transform-origin: 0 50%;
+}
+
+[dir="rtl"] .kivora-reading-progress__bar {
+	transform-origin: 100% 50%;
+}
+
 /* 1. Entry footer: tags and sharing */
 .kivora-entry__footer {
 	display: flex;

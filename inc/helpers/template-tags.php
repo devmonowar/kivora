@@ -57,6 +57,177 @@ if ( ! function_exists( 'kivora_layout_classes' ) ) {
 	}
 }
 
+if ( ! function_exists( 'kivora_get_breadcrumb_trail' ) ) {
+	/**
+	 * Breadcrumb trail for the current view: ordered name/URL pairs.
+	 *
+	 * The last item has no URL — it is the current page, rendered with
+	 * aria-current="page" and carried into the BreadcrumbList schema by
+	 * kivora_print_breadcrumb_schema(). Empty on the front page and on
+	 * 404s, where a trail says nothing useful.
+	 *
+	 * @return array<int, array{name: string, url: string}>
+	 */
+	function kivora_get_breadcrumb_trail(): array {
+		if ( is_front_page() || is_404() ) {
+			return array();
+		}
+
+		$trail = array(
+			array(
+				'name' => get_bloginfo( 'name' ),
+				'url'  => home_url( '/' ),
+			),
+		);
+
+		if ( is_singular( 'post' ) ) {
+			$categories = get_the_category();
+
+			if ( $categories ) {
+				$primary = $categories[0];
+
+				foreach ( array_reverse( get_ancestors( $primary->term_id, 'category' ) ) as $ancestor_id ) {
+					$ancestor = get_category( $ancestor_id );
+
+					if ( $ancestor && ! is_wp_error( $ancestor ) ) {
+						$trail[] = array(
+							'name' => $ancestor->name,
+							'url'  => get_category_link( $ancestor ),
+						);
+					}
+				}
+
+				$trail[] = array(
+					'name' => $primary->name,
+					'url'  => get_category_link( $primary ),
+				);
+			}
+		} elseif ( is_page() && ! is_front_page() ) {
+			foreach ( array_reverse( get_post_ancestors( get_queried_object_id() ) ) as $ancestor_id ) {
+				$trail[] = array(
+					'name' => get_the_title( $ancestor_id ),
+					'url'  => get_permalink( $ancestor_id ),
+				);
+			}
+		} elseif ( is_category() || is_tag() || is_tax() ) {
+			$term = get_queried_object();
+
+			if ( $term instanceof WP_Term ) {
+				$trail[] = array( 'name' => $term->name, 'url' => '' );
+				return $trail;
+			}
+		} elseif ( is_search() ) {
+			$trail[] = array(
+				/* translators: %s: search query. */
+				'name' => sprintf( __( 'Search: %s', 'kivora' ), get_search_query() ),
+				'url'  => '',
+			);
+			return $trail;
+		} elseif ( is_archive() ) {
+			$trail[] = array( 'name' => get_the_archive_title(), 'url' => '' );
+			return $trail;
+		}
+
+		if ( is_singular() ) {
+			$trail[] = array( 'name' => get_the_title(), 'url' => '' );
+		}
+
+		return $trail;
+	}
+}
+
+if ( ! function_exists( 'kivora_breadcrumbs' ) ) {
+	/**
+	 * Output the breadcrumb trail, when the setting allows and the view
+	 * has one worth showing.
+	 */
+	function kivora_breadcrumbs(): void {
+		if ( ! \Kivora\Theme_Settings::get( 'breadcrumbs_enabled' ) ) {
+			return;
+		}
+
+		$trail = kivora_get_breadcrumb_trail();
+
+		if ( count( $trail ) < 2 ) {
+			return;
+		}
+
+		echo '<nav class="kivora-breadcrumbs" aria-label="' . esc_attr__( 'Breadcrumb', 'kivora' ) . '"><ol>';
+
+		$last = count( $trail ) - 1;
+
+		foreach ( $trail as $index => $crumb ) {
+			if ( $index === $last ) {
+				printf(
+					'<li aria-current="page">%s</li>',
+					esc_html( $crumb['name'] )
+				);
+			} else {
+				printf(
+					'<li><a href="%1$s">%2$s</a></li>',
+					esc_url( $crumb['url'] ),
+					esc_html( $crumb['name'] )
+				);
+			}
+		}
+
+		echo '</ol></nav>';
+	}
+}
+
+if ( ! function_exists( 'kivora_print_breadcrumb_schema' ) ) {
+	/**
+	 * BreadcrumbList structured data for the current trail.
+	 *
+	 * Stands down with the rest of the theme's schema when an SEO plugin is
+	 * active (see inc/compatibility/seo.php): those plugins emit their own
+	 * breadcrumb graph.
+	 */
+	function kivora_print_breadcrumb_schema(): void {
+		if ( ! \Kivora\Theme_Settings::get( 'breadcrumbs_enabled' ) ) {
+			return;
+		}
+
+		if ( ! apply_filters( 'kivora/post/print_schema', true ) ) {
+			return;
+		}
+
+		$trail = kivora_get_breadcrumb_trail();
+
+		if ( count( $trail ) < 2 ) {
+			return;
+		}
+
+		$items = array();
+
+		foreach ( $trail as $index => $crumb ) {
+			$item = array(
+				'@type'    => 'ListItem',
+				'position' => $index + 1,
+				'name'     => $crumb['name'],
+			);
+
+			if ( '' !== $crumb['url'] ) {
+				$item['item'] = $crumb['url'];
+			}
+
+			$items[] = $item;
+		}
+
+		wp_print_inline_script_tag(
+			wp_json_encode(
+				array(
+					'@context'        => 'https://schema.org',
+					'@type'           => 'BreadcrumbList',
+					'itemListElement' => $items,
+				),
+				JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
+			),
+			array( 'type' => 'application/ld+json' )
+		);
+	}
+}
+
 if ( ! function_exists( 'kivora_show_site_chrome' ) ) {
 	/**
 	 * Whether the site header and footer chrome should render.
@@ -78,6 +249,18 @@ if ( ! function_exists( 'kivora_show_site_chrome' ) ) {
 		 * @param bool $show Whether to render the header and footer markup.
 		 */
 		return (bool) apply_filters( 'kivora/layout/show_chrome', $show );
+	}
+}
+
+if ( ! function_exists( 'kivora_has_announcement' ) ) {
+	/**
+	 * Whether the announcement bar renders: switched on and given text.
+	 *
+	 * @return bool
+	 */
+	function kivora_has_announcement(): bool {
+		return (bool) \Kivora\Theme_Settings::get( 'announcement_enabled' )
+			&& '' !== trim( (string) \Kivora\Theme_Settings::get( 'announcement_text' ) );
 	}
 }
 
@@ -103,6 +286,12 @@ if ( ! function_exists( 'kivora_has_transparent_header' ) ) {
 		// No header rendered at all — the Landing Page template — means there
 		// is no overlay, whatever the settings say.
 		if ( ! kivora_show_site_chrome() ) {
+			return false;
+		}
+
+		// An announcement bar sits above the header, so there is no hero at
+		// the viewport top for the header to overlay.
+		if ( kivora_has_announcement() ) {
 			return false;
 		}
 

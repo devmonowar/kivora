@@ -88,6 +88,10 @@ class Manager {
 				'label'       => __( 'Show Share Links', 'kivora' ),
 				'description' => __( 'Plain links with no third-party scripts or tracking.', 'kivora' ),
 			),
+			'reading_progress_enabled'  => array(
+				'label'       => __( 'Show Reading Progress', 'kivora' ),
+				'description' => __( 'A slim gold bar under the header showing how far through the post the reader is.', 'kivora' ),
+			),
 		);
 
 		foreach ( $toggles as $key => $args ) {
@@ -218,6 +222,41 @@ class Manager {
 				'sanitize_callback' => 'rest_sanitize_boolean',
 			)
 		);
+
+		$this->add_setting(
+			$wp_customize,
+			'announcement_enabled',
+			array(
+				'section'           => 'kivora_header',
+				'label'             => __( 'Show Announcement Bar', 'kivora' ),
+				'description'       => __( 'A one-line notice above the header. While it shows, the transparent header stands down.', 'kivora' ),
+				'type'              => 'checkbox',
+				'sanitize_callback' => 'rest_sanitize_boolean',
+			)
+		);
+
+		$this->add_setting(
+			$wp_customize,
+			'announcement_text',
+			array(
+				'section'           => 'kivora_header',
+				'label'             => __( 'Announcement Text', 'kivora' ),
+				'type'              => 'text',
+				'sanitize_callback' => 'sanitize_text_field',
+			)
+		);
+
+		$this->add_setting(
+			$wp_customize,
+			'announcement_link',
+			array(
+				'section'           => 'kivora_header',
+				'label'             => __( 'Announcement Link', 'kivora' ),
+				'description'       => __( 'Optional: the whole notice links here.', 'kivora' ),
+				'type'              => 'url',
+				'sanitize_callback' => 'esc_url_raw',
+			)
+		);
 	}
 
 	/**
@@ -299,6 +338,18 @@ class Manager {
 			array(
 				'section'           => 'kivora_blog',
 				'label'             => __( 'Show Post Meta (date, author)', 'kivora' ),
+				'type'              => 'checkbox',
+				'sanitize_callback' => 'rest_sanitize_boolean',
+			)
+		);
+
+		$this->add_setting(
+			$wp_customize,
+			'breadcrumbs_enabled',
+			array(
+				'section'           => 'kivora_blog',
+				'label'             => __( 'Show Breadcrumbs', 'kivora' ),
+				'description'       => __( 'A Home-link trail above titles on posts, pages, and archives, with matching structured data.', 'kivora' ),
 				'type'              => 'checkbox',
 				'sanitize_callback' => 'rest_sanitize_boolean',
 			)

@@ -21,6 +21,12 @@ All notable changes to Kivora are documented in this file.
 
 ### Added
 
+- **Pro extras, free**: an announcement bar (text + optional link, above the
+  header; the transparent header stands down while it shows), breadcrumbs
+  with `aria-current` and matching BreadcrumbList schema (standing down with
+  the rest of the theme schema under SEO plugins), a back-to-top button, and
+  a reading progress bar on posts — all with Customizer toggles where one
+  makes sense, and covered by `tests/pro-features-test.php`.
 - **Blog layouts**: the Blog section gains Layout (Grid, three cards per row;
   List, one full-width row per post) and Pagination Style (Numbered page
   links; Older/Newer pair), applied to the index, archives, and search

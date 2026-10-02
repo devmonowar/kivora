@@ -19,6 +19,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 $kivora_show_meta = (bool) \Kivora\Theme_Settings::get( 'blog_show_meta' );
 ?>
 <article id="post-<?php the_ID(); ?>" <?php post_class( 'kivora-entry' ); ?>>
+	<?php kivora_breadcrumbs(); ?>
+
 	<header class="kivora-entry__header">
 		<?php the_title( '<h1 class="kivora-entry__title">', '</h1>' ); ?>
 

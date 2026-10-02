@@ -25,6 +25,7 @@ class Manager {
 	public function boot(): void {
 		add_action( 'after_setup_theme', array( $this, 'setup' ) );
 		add_filter( 'excerpt_length', array( $this, 'excerpt_length' ) );
+		add_action( 'wp_head', 'kivora_print_breadcrumb_schema' );
 	}
 
 	/**

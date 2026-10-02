@@ -28,6 +28,33 @@
 	border-block-end: 1px solid var(--kivora-color-border-muted);
 }
 
+/*
+ * Announcement bar: a one-line navy notice above the header. It scrolls
+ * away with the page — only the header itself ever sticks.
+ */
+.kivora-announcement {
+	background: var(--kivora-color-primary);
+	color: var(--kivora-color-background);
+}
+
+.kivora-announcement__text {
+	margin: 0;
+	padding-block: var(--kivora-spacing-xs);
+	padding-inline: var(--kivora-spacing-sm);
+	text-align: center;
+	font-size: var(--kivora-font-size-small);
+}
+
+.kivora-announcement__link {
+	color: var(--kivora-color-secondary);
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
+}
+
+.kivora-announcement__link:hover {
+	color: var(--kivora-color-background);
+}
+
 .kivora-site-header--sticky {
 	position: sticky;
 	top: 0;

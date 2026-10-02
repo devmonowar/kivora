@@ -15,6 +15,8 @@ get_header();
 <div class="<?php echo esc_attr( kivora_layout_classes( true ) ); ?>">
 	<main id="kivora-content" class="kivora-layout__main">
 		<header class="kivora-archive-header">
+			<?php kivora_breadcrumbs(); ?>
+
 			<h1 class="kivora-archive-header__title">
 				<?php
 				printf(
