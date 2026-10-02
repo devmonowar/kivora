@@ -30,3 +30,25 @@ Description: Right-to-left overrides.
 		transform: translateX(0);
 	}
 }
+
+/*
+ * Classic alignment floats have no logical equivalent: mirror them so
+ * left-aligned images stay on the reading-start side.
+ */
+.alignleft {
+	float: right;
+}
+
+.alignright {
+	float: left;
+}
+
+/*
+ * The slider dots center with left: 50% plus a physical translate — mirror
+ * both halves, or the dots sit off-center in RTL locales.
+ */
+.kivora-hero-slider__dots {
+	left: auto;
+	right: 50%;
+	transform: translateX(50%);
+}

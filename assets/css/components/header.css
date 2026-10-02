@@ -278,6 +278,53 @@ body.kivora-header-layout-stacked {
 	display: block;
 }
 
+/*
+ * Submenu toggle: a visible chevron beside parent links. An unstyled
+ * <button> would be an invisible keyboard stop — and with no cue at all,
+ * child items read as top-level siblings.
+ */
+.kivora-submenu-toggle {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	inline-size: 1.75rem;
+	block-size: 1.75rem;
+	padding: 0;
+	background: none;
+	border: 1px solid transparent;
+	font-size: 0.875rem;
+	line-height: 1;
+	color: var(--kivora-color-foreground);
+	cursor: pointer;
+}
+
+.kivora-submenu-toggle::before {
+	content: "▾";
+}
+
+.kivora-submenu-toggle[aria-expanded="true"]::before {
+	content: "▴";
+}
+
+.kivora-submenu-toggle:hover {
+	color: var(--kivora-color-primary);
+}
+
+/* Nesting cues: nested links step in, every level deeper than the last —
+ * on desktop dropdowns and in the mobile stack alike — so children never
+ * read as top-level siblings. */
+.kivora-primary-nav__list ul a {
+	padding-inline-start: var(--kivora-spacing-sm);
+}
+
+.kivora-primary-nav__list ul ul a {
+	padding-inline-start: var(--kivora-spacing-md);
+}
+
+.kivora-primary-nav__list ul ul ul a {
+	padding-inline-start: calc(var(--kivora-spacing-md) * 2);
+}
+
 .kivora-header-actions {
 	display: flex;
 	align-items: center;

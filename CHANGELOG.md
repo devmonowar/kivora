@@ -6,6 +6,16 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- Submenu items carry visible hierarchy cues: the walker-rendered toggle is
+  now a styled chevron (it was an invisible keyboard stop), and nested links
+  step further in with every level, on desktop dropdowns and in the mobile
+  stack alike.
+- Added the missing `sticky-post` tag (`.sticky` has always been styled);
+  `featured-images` was already tagged.
+- RTL mirrors for the two physical values left: classic `alignleft` /
+  `alignright` floats swap sides, and the hero slider dots recenter.
+- The editor canvas mirrors the front-end table treatment and title
+  wrapping, narrowing the preview gap.
 - Long unbroken titles and trails no longer scroll the page sideways: entry,
   archive, card, widget, and post-navigation titles, breadcrumbs (plus their
   flex items), and widget content all wrap, verified at 0px overflow on the

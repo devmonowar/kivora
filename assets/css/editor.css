@@ -47,3 +47,30 @@
 .editor-styles-wrapper h1 {
 	line-height: 1.2;
 }
+
+/* Mirror the front-end table treatment (content.css §5) so bordered tables
+   in the canvas match the published page. */
+.editor-styles-wrapper table {
+	inline-size: 100%;
+	border-collapse: collapse;
+}
+
+.editor-styles-wrapper th,
+.editor-styles-wrapper td {
+	padding: var(--kivora-spacing-xs);
+	border-block-end: 1px solid var(--kivora-color-border-muted);
+	text-align: start;
+	vertical-align: top;
+}
+
+.editor-styles-wrapper th {
+	font-weight: 700;
+}
+
+/* Long titles wrap on the front end (content.css §5) — same here, so an
+   85-character edge-case title does not scroll the canvas sideways. */
+.editor-styles-wrapper h1,
+.editor-styles-wrapper h2,
+.editor-styles-wrapper h3 {
+	overflow-wrap: break-word;
+}
