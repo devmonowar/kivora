@@ -170,14 +170,25 @@ kivora_assert( 'Post navigation rendered', str_contains( $html, 'post-navigation
 
 /* ------------------------------------------------------------------- Schema */
 
-$has_schema = (bool) preg_match( '#<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>#s', $html, $schema_match );
+// The theme may emit several JSON-LD blocks (BlogPosting, BreadcrumbList),
+// so scan them all for the article block instead of grabbing the first.
+$has_schema = (bool) preg_match_all( '#<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>#s', $html, $schema_matches );
 
 kivora_assert( 'BlogPosting JSON-LD emitted', $has_schema, '', $failures );
 
 if ( $has_schema ) {
-	$schema = json_decode( trim( $schema_match[1] ), true );
+	$schema = null;
 
-	kivora_assert( 'JSON-LD is valid JSON', is_array( $schema ), 'json_decode failed', $failures );
+	foreach ( $schema_matches[1] as $candidate ) {
+		$decoded = json_decode( trim( $candidate ), true );
+
+		if ( is_array( $decoded ) && ( $decoded['@type'] ?? '' ) === 'BlogPosting' ) {
+			$schema = $decoded;
+			break;
+		}
+	}
+
+	kivora_assert( 'JSON-LD is valid JSON', null !== $schema, 'no BlogPosting block decoded', $failures );
 	kivora_assert( 'JSON-LD @type is BlogPosting', ( $schema['@type'] ?? '' ) === 'BlogPosting', 'got: ' . ( $schema['@type'] ?? 'none' ), $failures );
 	kivora_assert( 'JSON-LD carries the headline', ( $schema['headline'] ?? '' ) === 'Kivora single post test', 'got: ' . ( $schema['headline'] ?? 'none' ), $failures );
 }
