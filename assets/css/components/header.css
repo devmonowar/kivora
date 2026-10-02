@@ -316,6 +316,38 @@ body.kivora-header-layout-stacked {
 	display: none;
 }
 
+/* In-overlay close button: hidden everywhere except the open mobile menu.
+ * Without it touch users have no way back — the opening toggle sits under
+ * the overlay and there is no Escape key. */
+.kivora-menu-close {
+	display: none;
+}
+
+@media (max-width: 782px) {
+	.js .kivora-primary-nav.is-open .kivora-menu-close {
+		display: inline-flex;
+		align-items: center;
+		justify-content: center;
+		position: absolute;
+		top: var(--kivora-spacing-md);
+		inset-inline-end: var(--kivora-spacing-md);
+		inline-size: var(--kivora-header-control-size);
+		block-size: var(--kivora-header-control-size);
+		padding: 0;
+		background: none;
+		border: 1px solid transparent;
+		font-size: 1.75rem;
+		line-height: 1;
+		color: var(--kivora-color-foreground);
+		cursor: pointer;
+	}
+
+	.js .kivora-primary-nav.is-open .kivora-menu-close:hover,
+	.js .kivora-primary-nav.is-open .kivora-menu-close:focus-visible {
+		color: var(--kivora-color-primary);
+	}
+}
+
 /* Search modal */
 .kivora-search-modal {
 	position: fixed;

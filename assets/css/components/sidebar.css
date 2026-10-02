@@ -43,6 +43,16 @@
 	font-weight: 700;
 	text-transform: uppercase;
 	letter-spacing: 0.05em;
+	overflow-wrap: break-word;
+}
+
+/*
+ * Widget content — recent-post links, long URLs, tag soup — must wrap like
+ * everything else, or one 85-character post title scrolls the page sideways
+ * from inside the sidebar.
+ */
+.kivora-widget {
+	overflow-wrap: break-word;
 }
 
 .kivora-widget ul,

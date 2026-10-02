@@ -85,6 +85,7 @@
 .kivora-post-card__title {
 	margin: 0;
 	font-size: var(--kivora-font-size-h5);
+	overflow-wrap: break-word;
 }
 
 .kivora-post-card__title a {

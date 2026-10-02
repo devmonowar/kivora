@@ -6,6 +6,14 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- Long unbroken titles and trails no longer scroll the page sideways: entry,
+  archive, card, and widget titles, breadcrumbs (plus their flex items), and
+  widget content all wrap, verified at 0px overflow on the 85-character title
+  edge case at desktop and mobile widths.
+- The mobile overlay gains a visible Close button: the opening toggle sits
+  underneath the overlay and touch screens have no Escape key, so the overlay
+  previously had no tappable way back (keyboard ESC and focus trap already
+  existed and still do).
 - Review hardening: the orphaned `blog_layout` / `blog_pagination_type`
   defaults are gone (no control or consumer ever read them); every select
   sanitizes against its own control choices instead of bare `sanitize_key`;

@@ -32,10 +32,10 @@ export function initMobileMenu() {
 		toggle.setAttribute( 'aria-expanded', 'true' );
 		document.addEventListener( 'keydown', onKeydown );
 
-		const firstLink = nav.querySelector( 'a' );
+		const firstFocus = nav.querySelector( '.kivora-menu-close' ) || nav.querySelector( 'a' );
 
-		if ( firstLink ) {
-			firstLink.focus();
+		if ( firstFocus ) {
+			firstFocus.focus();
 		}
 	}
 
@@ -55,6 +55,12 @@ export function initMobileMenu() {
 			openMenu();
 		}
 	} );
+
+	const close = nav.querySelector( '.kivora-menu-close' );
+
+	if ( close ) {
+		close.addEventListener( 'click', closeMenu );
+	}
 
 	// Click-to-expand submenus via the walker-rendered toggle button
 	// (dropdown behavior is hover-driven on desktop via CSS
