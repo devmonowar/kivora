@@ -6,6 +6,9 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- Embedded players (YouTube and friends ship fixed pixel widths) are capped
+  to their column with the aspect ratio intact, instead of scrolling narrow
+  viewports sideways — verified at 0px overflow on the embeds test post.
 - Sidebar block-widget headings set at the h5 step instead of full h2, and
   the About pattern pairs an h3-size section heading with tablet stacking
   (image above, copy below under 960px) instead of a squeezed 50/50 row.

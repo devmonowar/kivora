@@ -27,6 +27,19 @@ svg {
 }
 
 /*
+ * Embedded players carry fixed pixel dimensions (a YouTube iframe is 580px
+ * wide), which scrolls narrow viewports sideways. Browsers derive the aspect
+ * ratio from the width/height attributes, so capping the width keeps the
+ * ratio while fitting the column.
+ */
+iframe,
+embed,
+object {
+	max-width: 100%;
+	height: auto;
+}
+
+/*
  * 2. Design tokens (kivora- aliases over WordPress-generated custom properties)
  *
  * Slugs mirror the v1 token tables exactly: colors from
