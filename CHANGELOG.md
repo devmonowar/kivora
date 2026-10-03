@@ -65,6 +65,11 @@ All notable changes to Kivora are documented in this file.
   It sat at the constrained left while its card grid spanned wide, so the
   heading looked detached from its own cards on business homepages.
 
+### Changed
+
+- The blog grid is two columns (one under 640px): roomier cards that match
+  the featured post row above them.
+
 ### Added
 
 - **Pro extras, free**: an announcement bar (text + optional link, above the
