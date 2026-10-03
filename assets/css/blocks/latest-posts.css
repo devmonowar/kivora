@@ -1,0 +1,32 @@
+/**
+ * Latest Posts grid: card-grade titles, dates, and image treatment.
+ *
+ * The block ships unstyled titles (plain underlined links), which read as
+ * body text next to the theme's own post cards. Scoped to the grid layout
+ * so sidebar and footer lists keep their quiet list look.
+ */
+
+.wp-block-latest-posts.is-grid .wp-block-latest-posts__post-title {
+	display: inline-block;
+	margin-block-start: var(--kivora-spacing-xs);
+	font-size: var(--kivora-font-size-h5);
+	font-weight: 700;
+	line-height: 1.3;
+	color: var(--kivora-color-foreground);
+	text-decoration: none;
+}
+
+.wp-block-latest-posts.is-grid a.wp-block-latest-posts__post-title:hover,
+.wp-block-latest-posts.is-grid a.wp-block-latest-posts__post-title:focus-visible {
+	color: var(--kivora-color-primary);
+	text-decoration: underline;
+}
+
+.wp-block-latest-posts.is-grid .wp-block-latest-posts__post-date {
+	font-size: var(--kivora-font-size-small);
+	color: var(--kivora-color-border-muted);
+}
+
+.wp-block-latest-posts.is-grid .wp-block-latest-posts__featured-image img {
+	border-radius: var(--kivora-radius-md);
+}

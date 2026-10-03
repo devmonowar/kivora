@@ -84,5 +84,17 @@ class StyleRegistry {
 				'path'   => KIVORA_THEME_DIR . '/assets/css/blocks/cover-hero-slider.css',
 			)
 		);
+
+		// Latest Posts grids get card-grade titles; plain lists (sidebar,
+		// footer) keep core's quiet look.
+		wp_enqueue_block_style(
+			'core/latest-posts',
+			array(
+				'handle' => 'kivora-latest-posts',
+				'src'    => KIVORA_THEME_URI . '/assets/css/blocks/latest-posts.css',
+				'ver'    => KIVORA_VERSION,
+				'path'   => KIVORA_THEME_DIR . '/assets/css/blocks/latest-posts.css',
+			)
+		);
 	}
 }
