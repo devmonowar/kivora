@@ -308,6 +308,17 @@ body.kivora-header-layout-stacked {
 }
 
 /*
+ * Level 3 and deeper drop below their parent item instead of flying further
+ * right: every additional flyout marches toward (and past) the viewport
+ * edge, which is exactly the page-level scrollbar a ten-level menu shows.
+ * Two columns of flyout is all the width there is.
+ */
+.kivora-primary-nav__list ul ul ul {
+	inset-inline-start: 0;
+	top: 100%;
+}
+
+/*
  * Submenu toggle: a visible chevron beside parent links. An unstyled
  * <button> would be an invisible keyboard stop — and with no cue at all,
  * child items read as top-level siblings.
@@ -390,6 +401,14 @@ body.kivora-header-layout-stacked {
 
 .kivora-menu-toggle {
 	display: none;
+}
+
+/*
+ * Core Navigation block overlay (in-post navigation blocks): give its
+ * content breathing room — core ships it flush against the viewport edge.
+ */
+.wp-block-navigation__responsive-container.is-menu-open .wp-block-navigation__responsive-container-content {
+	padding: var(--kivora-spacing-lg) var(--kivora-spacing-md);
 }
 
 /* In-overlay close button: hidden everywhere except the open mobile menu.

@@ -6,6 +6,10 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- Level 3+ dropdowns drop below their parent instead of marching past the
+  viewport edge, so even a ten-level menu causes no page scrollbar.
+- The core Navigation block overlay gets content padding instead of sitting
+  flush against the viewport edge.
 - Submenus collapse for real: hover-reveal is scoped to pointing devices
   (touch tap left a stuck `:hover` behind) and `:focus-within` no longer
   re-shows what the toggle just closed — the toggle owns visibility on
