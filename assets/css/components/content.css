@@ -225,6 +225,11 @@
 	color: var(--kivora-color-border-muted);
 }
 
+/* Password form: core prints the submit button bare against the field. */
+.post-password-form input[type="submit"] {
+	margin-block-start: var(--kivora-spacing-sm);
+}
+
 /* 2. Post navigation (06-single-post-system.md §2) */
 .post-navigation {
 	margin-block: var(--kivora-spacing-xl);
