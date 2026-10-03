@@ -6,6 +6,10 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- Submenus collapse for real: hover-reveal is scoped to pointing devices
+  (touch tap left a stuck `:hover` behind) and `:focus-within` no longer
+  re-shows what the toggle just closed — the toggle owns visibility on
+  touch and keyboard alike, verified open/close/trap-cycle by script.
 - Post grids use `minmax(0, …)` tracks so long card titles wrap inside their
   card instead of shoving the grid past the viewport on mobile.
 - Deep desktop submenus fly out sideways (inward from the last item),

@@ -272,8 +272,21 @@ body.kivora-header-layout-stacked {
 	display: none;
 }
 
-.kivora-primary-nav__list li:hover > ul,
-.kivora-primary-nav__list li:focus-within > ul,
+/*
+ * Visibility belongs to hover (pointing devices only) and to the toggle
+ * button. Two rules are deliberately absent:
+ * - :focus-within: the toggle keeps focus after it is pressed, so such a
+ *   rule re-showed the submenu the toggle had just closed.
+ * - bare :hover: touch screens emulate hover on tap and it sticks, so a
+ *   collapsed submenu would stay visible under the finger. Keyboard users
+ *   operate the toggle itself, the next Tab stop after its parent link.
+ */
+@media (hover: hover) {
+	.kivora-primary-nav__list li:hover > ul {
+		display: block;
+	}
+}
+
 .kivora-primary-nav__list li[data-kivora-submenu-open="true"] > ul {
 	display: block;
 }
