@@ -6,6 +6,12 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- A static front page with an assigned page template (Full Width, Full Width
+  (Stretched), Landing Page) renders through that template instead of the
+  wide container: WordPress checks front-page.php before the page's own
+  template, so full-bleed landing sections used to get boxed at 1168px.
+  Pages with no template keep the wide markup, verified by three new
+  page-template assertions.
 - The tag cloud renders as pills in a narrow rem range instead of shouting
   from 8pt to 22pt by post count.
 - Level 3+ dropdowns drop below their parent instead of marching past the

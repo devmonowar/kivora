@@ -25,6 +25,27 @@ if ( is_home() ) {
 	return;
 }
 
+/*
+ * A static front page with an assigned page template (Full Width, Full Width
+ * (Stretched), Landing Page) renders through that template. WordPress checks
+ * front-page.php before the page's own template, so without this handoff the
+ * assignment is silently ignored and full-bleed landing content gets boxed
+ * inside the wide container below. Through locate_template(), so a child
+ * theme's override is the one that answers -- the same delegation as the
+ * is_home() handoff above. A page with no template assigned, or whose
+ * template file is gone, falls through to the wide markup underneath.
+ */
+$kivora_front_template = get_page_template_slug( get_queried_object_id() );
+
+if ( $kivora_front_template ) {
+	$kivora_located = locate_template( $kivora_front_template );
+
+	if ( '' !== $kivora_located ) {
+		require $kivora_located;
+		return;
+	}
+}
+
 get_header();
 ?>
 

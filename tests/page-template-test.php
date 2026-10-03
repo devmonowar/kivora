@@ -149,6 +149,53 @@ kivora_assert( 'Landing renders', str_contains( $landing, 'Kivora landing' ), ''
 kivora_assert( 'Landing hides the site header', ! str_contains( $landing, 'kivora-site-header' ), 'the site header rendered on a landing page', $failures );
 kivora_assert( 'Landing hides the site footer widgets', ! str_contains( $landing, 'kivora-site-footer__widgets' ), '', $failures );
 
+/* ------------------------------------------- Static front page templates */
+
+/*
+ * WordPress checks front-page.php before the page's own template, so a static
+ * front page with an assigned template used to render the wide markup and box
+ * its full-bleed sections. front-page.php now hands off to the assigned
+ * template. The reading options are pointed at a throwaway page for the
+ * duration and restored afterwards.
+ */
+$front_id = kivora_make_page( 'Kivora front page', array(), 'templates/landing-page.php' );
+$created[] = $front_id;
+
+$orig_show  = get_option( 'show_on_front' );
+$orig_front = get_option( 'page_on_front' );
+$orig_posts = get_option( 'page_for_posts' );
+
+update_option( 'show_on_front', 'page' );
+update_option( 'page_on_front', $front_id );
+update_option( 'page_for_posts', 0 );
+
+$front_command = escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __DIR__ . '/render-front.php' ) . ' ' . $front_id;
+$front         = (string) shell_exec( $front_command . ' 2>&1' );
+
+update_option( 'show_on_front', $orig_show );
+update_option( 'page_on_front', $orig_front );
+update_option( 'page_for_posts', $orig_posts );
+
+kivora_assert( 'Front page honours its landing template', str_contains( $front, 'kivora-layout--stretched' ), 'the assigned template was ignored and the wide container rendered', $failures );
+kivora_assert( 'Front page landing hides the site header', ! str_contains( $front, 'kivora-site-header' ), 'the site header rendered on a landing front page', $failures );
+
+// A front page with no template assigned keeps the wide landing-surface markup.
+$plain_front_id = kivora_make_page( 'Kivora plain front page' );
+$created[]      = $plain_front_id;
+
+update_option( 'show_on_front', 'page' );
+update_option( 'page_on_front', $plain_front_id );
+update_option( 'page_for_posts', 0 );
+
+$plain_front_command = escapeshellarg( PHP_BINARY ) . ' ' . escapeshellarg( __DIR__ . '/render-front.php' ) . ' ' . $plain_front_id;
+$plain_front         = (string) shell_exec( $plain_front_command . ' 2>&1' );
+
+update_option( 'show_on_front', $orig_show );
+update_option( 'page_on_front', $orig_front );
+update_option( 'page_for_posts', $orig_posts );
+
+kivora_assert( 'Front page without a template stays wide', str_contains( $plain_front, 'kivora-layout--wide' ), 'the default front-page markup changed', $failures );
+
 /* ------------------------------------------------------ Per-page overrides */
 
 $hide_title_id = kivora_make_page( 'Kivora hidden title', array( '_kivora_hide_title' => '1' ) );
