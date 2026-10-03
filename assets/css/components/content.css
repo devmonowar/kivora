@@ -397,6 +397,25 @@
 	min-width: 0;
 }
 
+/*
+ * Form fields take the focus ring inside their border: the global outset
+ * outline reads as extra bulk around an already large field. :is() (not
+ * :where()) so this beats the global :focus-visible rule.
+ */
+:is(
+	input[type="text"],
+	input[type="email"],
+	input[type="url"],
+	input[type="search"],
+	input[type="number"],
+	input[type="tel"],
+	input[type="password"],
+	textarea,
+	select
+):focus-visible {
+	outline-offset: -2px;
+}
+
 .kivora-entry--none .search-form,
 .widget .search-form,
 .kivora-search-modal .search-form {
