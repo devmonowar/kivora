@@ -387,6 +387,16 @@
 	border-radius: var(--kivora-radius-sm);
 }
 
+/*
+ * Except inside the search block: it lays field and button side by side
+ * with flex, and a full-width field shoves the button onto its own row.
+ */
+.wp-block-search__inside-wrapper input[type="search"] {
+	width: auto;
+	flex: 1 1 auto;
+	min-width: 0;
+}
+
 .kivora-entry--none .search-form,
 .widget .search-form,
 .kivora-search-modal .search-form {
