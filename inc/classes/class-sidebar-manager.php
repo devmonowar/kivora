@@ -37,6 +37,23 @@ class Manager {
 	 */
 	public function boot(): void {
 		add_action( 'widgets_init', array( $this, 'register_widget_areas' ) );
+		add_filter( 'widget_tag_cloud_args', array( $this, 'tag_cloud_args' ) );
+	}
+
+	/**
+	 * Keep the tag cloud legible: core sizes tags from 8pt to 22pt by count,
+	 * so two posts sharing a tag makes it shout beside whispering siblings.
+	 * A narrow rem range keeps the count signal without the shouting.
+	 *
+	 * @param array<string, mixed> $args Widget tag cloud arguments.
+	 * @return array<string, mixed>
+	 */
+	public function tag_cloud_args( array $args ): array {
+		$args['smallest'] = 0.8;
+		$args['largest']  = 1.05;
+		$args['unit']     = 'rem';
+
+		return $args;
 	}
 
 	/**

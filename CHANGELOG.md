@@ -6,6 +6,8 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- The tag cloud renders as pills in a narrow rem range instead of shouting
+  from 8pt to 22pt by post count.
 - Level 3+ dropdowns drop below their parent instead of marching past the
   viewport edge, so even a ten-level menu causes no page scrollbar.
 - The core Navigation block overlay gets content padding instead of sitting

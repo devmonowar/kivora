@@ -68,6 +68,29 @@
 	overflow-wrap: break-word;
 }
 
+/*
+ * Tag cloud as pills: bordered, softly rounded, wrapping with a comfortable
+ * gap instead of a ragged inline run.
+ */
+.widget_tag_cloud .tagcloud {
+	display: flex;
+	flex-wrap: wrap;
+	gap: var(--kivora-spacing-xs);
+}
+
+.widget_tag_cloud .tagcloud a {
+	padding: 0.125rem var(--kivora-spacing-xs);
+	border: var(--kivora-border-width) solid color-mix(in srgb, var(--kivora-color-border-muted) 50%, transparent);
+	border-radius: var(--kivora-radius-pill);
+	text-decoration: none;
+}
+
+.widget_tag_cloud .tagcloud a:hover,
+.widget_tag_cloud .tagcloud a:focus-visible {
+	border-color: var(--kivora-color-primary);
+	color: var(--kivora-color-primary);
+}
+
 /* The search block's label sits tight against its field without this. */
 .kivora-sidebar .wp-block-search__label,
 .kivora-footer-widgets .wp-block-search__label {
