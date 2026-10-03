@@ -67,9 +67,8 @@ All notable changes to Kivora are documented in this file.
 - **Hero Slider**: slide covers no longer carry `alignfull` (it broke them out
   of the track into 100vw strips with sideways overflow); the track itself
   breaks out instead, and slides are clamped to the track width.
-- **Latest Posts** section heading is centred, like every sibling section.
-  It sat at the constrained left while its card grid spanned wide, so the
-  heading looked detached from its own cards on business homepages.
+- **Latest Posts** section heading aligns with its card grid instead of
+  floating centered above it.
 
 ### Changed
 
