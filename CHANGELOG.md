@@ -6,6 +6,10 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- Related-post grid items can shrink (`min-width: 0`) and their titles wrap,
+  closing the last sideways-scroll hole on category-heavy posts.
+- Breadcrumb trails strip title markup: the h1 keeps its formatting, but the
+  trail shows plain text like core's document title does.
 - Embedded players (YouTube and friends ship fixed pixel widths) are capped
   to their column with the aspect ratio intact, instead of scrolling narrow
   viewports sideways — verified at 0px overflow on the embeds test post.

@@ -129,7 +129,10 @@ if ( ! function_exists( 'kivora_get_breadcrumb_trail' ) ) {
 		}
 
 		if ( is_singular() ) {
-			$trail[] = array( 'name' => get_the_title(), 'url' => '' );
+			// Titles may carry markup ("Title <em>With</em> markup"): the h1
+			// keeps it as formatting, but a trail is navigation, not content
+			// — core strips tags in the same spots (document title, feeds).
+			$trail[] = array( 'name' => wp_strip_all_tags( get_the_title() ), 'url' => '' );
 		}
 
 		return $trail;
