@@ -6,6 +6,13 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- Post grids use `minmax(0, …)` tracks so long card titles wrap inside their
+  card instead of shoving the grid past the viewport on mobile.
+- Deep desktop submenus fly out sideways (inward from the last item),
+  toggle-opened submenus close on outside-click, the mobile overlay scrolls
+  past the viewport height, and search block labels get their gap.
+- The About pattern stacks below 960px (image above, copy below) instead of
+  squeezing a 50/50 row through the tablet range.
 - Related-post grid items can shrink (`min-width: 0`) and their titles wrap,
   closing the last sideways-scroll hole on category-heavy posts.
 - Breadcrumb trails strip title markup: the h1 keeps its formatting, but the
