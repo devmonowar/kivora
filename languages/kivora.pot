@@ -22,12 +22,12 @@ msgstr ""
 #. Theme URI of the theme
 #. Author URI of the theme
 #: style.css
-msgid "https://github.com/kivora-theme"
+msgid "https://github.com/devmonowar/kivora"
 msgstr ""
 
 #. Description of the theme
 #: style.css
-msgid "Kivora (Verixa) is a world-class, lightweight, modern, and professional WordPress theme. It is 100% free and open source."
+msgid "Kivora is a world-class, lightweight, modern, and professional WordPress theme. It is 100% free and open source."
 msgstr ""
 
 #. Author of the theme
