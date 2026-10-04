@@ -104,8 +104,14 @@ if ( ! function_exists( 'kivora_get_breadcrumb_trail' ) ) {
 			}
 		} elseif ( is_page() && ! is_front_page() ) {
 			foreach ( array_reverse( get_post_ancestors( get_queried_object_id() ) ) as $ancestor_id ) {
+				$ancestor_title = get_the_title( $ancestor_id );
+
+				if ( '' === trim( (string) $ancestor_title ) ) {
+					continue;
+				}
+
 				$trail[] = array(
-					'name' => get_the_title( $ancestor_id ),
+					'name' => $ancestor_title,
 					'url'  => get_permalink( $ancestor_id ),
 				);
 			}
@@ -135,7 +141,13 @@ if ( ! function_exists( 'kivora_get_breadcrumb_trail' ) ) {
 			// Titles may carry markup ("Title <em>With</em> markup"): the h1
 			// keeps it as formatting, but a trail is navigation, not content
 			// — core strips tags in the same spots (document title, feeds).
-			$trail[] = array( 'name' => wp_strip_all_tags( get_the_title() ), 'url' => '' );
+			// An untitled post contributes no crumb rather than a dangling
+			// separator: there is nothing truthful to call it.
+			$singular_title = wp_strip_all_tags( get_the_title() );
+
+			if ( '' !== trim( $singular_title ) ) {
+				$trail[] = array( 'name' => $singular_title, 'url' => '' );
+			}
 		}
 
 		return $trail;
