@@ -6,6 +6,9 @@ All notable changes to Kivora are documented in this file.
 
 ### Fixed
 
+- The author archive breadcrumb no longer prints the `<span>` from
+  `get_the_archive_title()` as visible text: archive titles are stripped
+  the same way singular titles already were.
 - A static front page with an assigned page template (Full Width, Full Width
   (Stretched), Landing Page) renders through that template instead of the
   wide container: WordPress checks front-page.php before the page's own

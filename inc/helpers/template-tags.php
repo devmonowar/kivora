@@ -124,7 +124,10 @@ if ( ! function_exists( 'kivora_get_breadcrumb_trail' ) ) {
 			);
 			return $trail;
 		} elseif ( is_archive() ) {
-			$trail[] = array( 'name' => get_the_archive_title(), 'url' => '' );
+			// Archive titles carry markup of their own ("Author: <span
+			// class="vcard">…</span>"): strip it like singular titles below,
+			// or the trail prints the tags as text.
+			$trail[] = array( 'name' => wp_strip_all_tags( get_the_archive_title() ), 'url' => '' );
 			return $trail;
 		}
 
