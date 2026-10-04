@@ -2,6 +2,14 @@
 
 All notable changes to Kivora are documented in this file.
 
+## [1.0.1] - Unreleased
+
+### Fixed
+
+- The demo URL rewrite no longer doubles the address when the importing
+  site's URL starts with the demo's build URL (the trailing slash is part
+  of the match now).
+
 ## [1.0.0] - Unreleased
 
 ### Fixed

@@ -3,7 +3,7 @@ Contributors: kivora-team
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, two-columns, left-sidebar, right-sidebar, wide-blocks, accessibility-ready, block-patterns, block-styles, style-variations, custom-colors, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, theme-options, threaded-comments, rtl-language-support, translation-ready
@@ -106,6 +106,10 @@ Privacy policy: https://docs.github.com/en/site-policy/privacy-policies/github-g
 Importing a demo then downloads that demo's content, widget, settings and image files from the same address, so the images end up in your own Media Library. Nothing is requested unless you open that screen or start an import.
 
 == Changelog ==
+
+= 1.0.1 =
+* Fixed the demo URL rewrite doubling the address when the importing site's URL starts with the demo's build URL.
+* The author archive breadcrumb no longer prints markup as text.
 
 = 1.0.0 =
 * Initial release.

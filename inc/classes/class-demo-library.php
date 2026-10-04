@@ -430,7 +430,15 @@ class Library {
 		remove_action( 'wp_after_insert_post', 'wp_save_post_revision_on_insert', 9 );
 
 		foreach ( $posts as $post ) {
-			$content = str_replace( $source, $target, $post->post_content );
+			/*
+			 * The trailing slash is part of the needle on purpose: without
+			 * it, a site whose address starts with the build address (say,
+			 * localhost/kivora-import-test importing from localhost/kivora)
+			 * gets its own freshly rewritten URLs rewritten a second time.
+			 * Every URL embedded in content continues with a path, so nothing
+			 * legitimate is missed by requiring the slash.
+			 */
+			$content = str_replace( trailingslashit( $source ), trailingslashit( $target ), $post->post_content );
 
 			if ( $content !== $post->post_content ) {
 				// wp_update_post() unslashes what it is given, so content that
