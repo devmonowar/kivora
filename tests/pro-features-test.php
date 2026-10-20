@@ -1,6 +1,6 @@
 <?php
 /**
- * Pro features: announcement bar, breadcrumbs (+ schema), back-to-top,
+ * Pro features: announcement bar, breadcrumbs, back-to-top,
  * and reading progress.
  *
  * Settings are written and restored around the run (like
@@ -155,14 +155,7 @@ kivora_pro_assert(
 	$failures
 );
 
-kivora_pro_assert(
-	'BreadcrumbList schema is printed',
-	str_contains( $single_html, '"@type":"BreadcrumbList"' ) && str_contains( $single_html, '"position":1' ),
-	'the breadcrumb schema is missing',
-	$failures
-);
-
-// Switching breadcrumbs off removes both the trail and its schema.
+// Switching breadcrumbs off removes the trail.
 update_option(
 	'kivora_theme_settings',
 	array_merge(
@@ -179,9 +172,9 @@ update_option(
 $off_html = kivora_pro_render_single( $posts[0] );
 
 kivora_pro_assert(
-	'Disabling breadcrumbs removes trail and schema',
-	! str_contains( $off_html, 'kivora-breadcrumbs' ) && ! str_contains( $off_html, 'BreadcrumbList' ),
-	'the trail or schema survived the toggle',
+	'Disabling breadcrumbs removes the trail',
+	! str_contains( $off_html, 'kivora-breadcrumbs' ),
+	'the trail survived the toggle',
 	$failures
 );
 

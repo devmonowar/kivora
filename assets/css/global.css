@@ -319,16 +319,6 @@ object {
 	top: 0;
 }
 
-/*
- * The skip link moves focus to <main>, which carries tabindex="-1" so the move
- * is announced by screen readers. That element is never reached by Tab itself,
- * so suppressing its ring keeps the whole region from painting an outline
- * around itself; the skip link that was just used is the visible indicator.
- */
-#kivora-content:focus {
-	outline: none;
-}
-
 :focus-visible {
 	outline: 2px solid var(--kivora-color-primary);
 	outline-offset: 2px;

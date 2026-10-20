@@ -11,7 +11,7 @@
  *
  * The optional constant is defined *before* WordPress loads, which is how the
  * compatibility layer is tested — it detects plugins by constant, so defining
- * WPSEO_VERSION simulates an active Yoast without installing it.
+ * ELEMENTOR_VERSION simulates an active Elementor without installing it.
  *
  * @package Kivora
  */

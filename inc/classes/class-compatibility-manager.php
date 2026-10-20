@@ -51,8 +51,6 @@ class Manager {
 	 */
 	public static function integrations(): array {
 		return array(
-			// Yoast SEO, Rank Math, All in One SEO, SEOPress, Slim SEO.
-			'seo'          => array( 'WPSEO_VERSION', 'RANK_MATH_VERSION', 'AIOSEO_VERSION', 'SEOPRESS_VERSION', 'SLIM_SEO_VER' ),
 			// Elementor, Beaver Builder.
 			'page-builder' => array( 'ELEMENTOR_VERSION', 'FL_BUILDER_VERSION' ),
 		);

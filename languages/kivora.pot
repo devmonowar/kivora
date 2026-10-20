@@ -1,4 +1,4 @@
-# Copyright (C) 2026 Kivora Team
+# Copyright (C) 2026 Monowar Hossain
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-20T10:45:45+02:00\n"
+"POT-Creation-Date: 2026-10-20T11:09:39+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: kivora\n"
@@ -31,12 +31,12 @@ msgstr ""
 
 #. Author of the theme
 #: style.css
-msgid "Kivora Team"
+msgid "Monowar Hossain"
 msgstr ""
 
 #. Author URI of the theme
 #: style.css
-msgid "https://github.com/devmonowar"
+msgid "https://profiles.wordpress.org/kstmonowar/"
 msgstr ""
 
 #: 404.php:21
@@ -441,25 +441,24 @@ msgstr ""
 msgid "Reset to theme default"
 msgstr ""
 
-#: inc/classes/class-post-manager.php:166
+#: inc/classes/class-post-manager.php:158
 msgid "Share on Facebook"
 msgstr ""
 
-#: inc/classes/class-post-manager.php:170
+#: inc/classes/class-post-manager.php:162
 msgid "Share on X"
 msgstr ""
 
-#: inc/classes/class-post-manager.php:174
+#: inc/classes/class-post-manager.php:166
 msgid "Share on LinkedIn"
 msgstr ""
 
-#: inc/classes/class-post-manager.php:178
+#: inc/classes/class-post-manager.php:170
 msgid "Share by email"
 msgstr ""
 
-#: inc/classes/class-post-manager.php:222
 #: inc/classes/class-search-manager.php:107
-#: inc/helpers/template-tags.php:444
+#: inc/helpers/template-tags.php:390
 msgid "Untitled"
 msgstr ""
 
@@ -487,32 +486,32 @@ msgstr ""
 msgid "Renders below the content area."
 msgstr ""
 
-#: inc/classes/class-theme-manager.php:73
+#: inc/classes/class-theme-manager.php:72
 msgid "Primary Menu"
 msgstr ""
 
-#: inc/classes/class-theme-manager.php:74
+#: inc/classes/class-theme-manager.php:73
 msgid "Footer Menu"
 msgstr ""
 
 #. translators: %s: search query.
-#: inc/helpers/template-tags.php:131
+#: inc/helpers/template-tags.php:130
 #, php-format
 msgid "Search: %s"
 msgstr ""
 
-#: inc/helpers/template-tags.php:182
+#: inc/helpers/template-tags.php:181
 msgid "Breadcrumb"
 msgstr ""
 
 #. translators: %s: post author name.
-#: inc/helpers/template-tags.php:395
+#: inc/helpers/template-tags.php:341
 #, php-format
 msgid "By %s"
 msgstr ""
 
 #. translators: %s: number of minutes.
-#: inc/helpers/template-tags.php:414
+#: inc/helpers/template-tags.php:360
 #, php-format
 msgid "%s min read"
 msgid_plural "%s min read"

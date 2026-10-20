@@ -50,7 +50,7 @@ The colour palette, spacing and type scale are design tokens, so a change reache
 
 = Does it work with SEO and page builder plugins? =
 
-Yes. When an SEO plugin such as Yoast or Rank Math is active, the theme stops emitting its own structured data so the page is not described twice. When a page is built with Elementor or Beaver Builder, the theme steps back and lets the builder control that page's layout.
+Yes. Kivora adds no structured data or metadata of its own, so an SEO plugin's titles, descriptions and schema are the only ones on the page. When a page is built with Elementor or Beaver Builder, the theme steps back and lets the builder control that page's layout.
 
 = How do I import the demo site? =
 
@@ -112,6 +112,8 @@ Importing a demo then downloads that demo's content, widget, settings and image 
 * A post saved without a title now prints a heading of its own, and its link in listings is no longer empty.
 * Corrected the contributor name and the pattern count in this readme, and made its tag list match style.css.
 * Removed the Search Trigger Style option, which offered an "Inline" search that no code implemented.
+* The theme no longer prints its own structured data for posts or breadcrumbs; that belongs to SEO plugins.
+* Using the skip link no longer suppresses the focus ring on the main content.
 * Refreshed the screenshot, and dropped the custom-colors tag: the theme has no colour setting, only the editor's palette.
 * The theme's own PHPCS ruleset passes again (formatting only; no behaviour change).
 

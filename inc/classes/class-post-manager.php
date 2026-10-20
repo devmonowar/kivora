@@ -1,8 +1,7 @@
 <?php
 /**
- * Single post features: reading time, related posts, privacy-first sharing
- * links, and BlogPosting structured data
- * (04-content-areas/06-single-post-system.md §2, §4, §6, §7).
+ * Single post features: reading time, related posts, and privacy-first
+ * sharing links (04-content-areas/06-single-post-system.md §2, §4, §6).
  *
  * @package Kivora
  */
@@ -37,13 +36,6 @@ class Manager {
 	 * @var int
 	 */
 	public const RELATED_COUNT = 3;
-
-	/**
-	 * Boot: print structured data in the document head.
-	 */
-	public function boot(): void {
-		add_action( 'wp_head', array( $this, 'print_schema' ) );
-	}
 
 	/**
 	 * Estimated reading time in whole minutes, minimum 1 (§2).
@@ -189,108 +181,5 @@ class Manager {
 		 * @param WP_Post $post  The post being shared.
 		 */
 		return (array) apply_filters( 'kivora/post/share_links', $links, $post );
-	}
-
-	/**
-	 * Print BlogPosting JSON-LD for single posts (§7).
-	 *
-	 * Skipped when an SEO plugin is active, because those plugins emit their
-	 * own Article graph and two competing descriptions of the same page is
-	 * exactly the "unnecessary duplicate metadata output" that
-	 * 05-ux-and-quality/08-seo.md §10 lists as an anti-pattern.
-	 */
-	public function print_schema(): void {
-		if ( ! is_singular( 'post' ) || ! self::should_print_schema() ) {
-			return;
-		}
-
-		$post = get_queried_object();
-
-		if ( ! $post instanceof WP_Post ) {
-			return;
-		}
-
-		$headline = wp_strip_all_tags( get_the_title( $post ) );
-
-		$schema = array(
-			'@context'         => 'https://schema.org',
-			'@type'            => 'BlogPosting',
-			'mainEntityOfPage' => array(
-				'@type' => 'WebPage',
-				'@id'   => get_permalink( $post ),
-			),
-			'headline'         => '' !== trim( $headline ) ? $headline : __( 'Untitled', 'kivora' ),
-			'datePublished'    => get_the_date( DATE_W3C, $post ),
-			'dateModified'     => get_the_modified_date( DATE_W3C, $post ),
-			'publisher'        => array(
-				'@type' => 'Organization',
-				'name'  => get_bloginfo( 'name', 'display' ),
-			),
-		);
-
-		/*
-		 * Imported content often carries post_author 0, which resolves to no
-		 * display name and to an author URL ending in a bare slash. A Person
-		 * with an empty name is worse than no author at all, so the property is
-		 * left out -- the same call kivora_posted_by() already makes for the
-		 * visible byline.
-		 */
-		$author_id   = (int) $post->post_author;
-		$author_name = $author_id ? (string) get_the_author_meta( 'display_name', $author_id ) : '';
-
-		if ( '' !== trim( $author_name ) ) {
-			$schema['author'] = array(
-				'@type' => 'Person',
-				'name'  => $author_name,
-				'url'   => get_author_posts_url( $author_id ),
-			);
-		}
-
-		$description = wp_strip_all_tags( get_the_excerpt( $post ) );
-
-		if ( $description ) {
-			$schema['description'] = $description;
-		}
-
-		$thumbnail = get_the_post_thumbnail_url( $post, 'full' );
-
-		if ( $thumbnail ) {
-			$schema['image'] = $thumbnail;
-		}
-
-		/**
-		 * Filters the BlogPosting structured data before output.
-		 *
-		 * @since 1.0.0
-		 *
-		 * @param array   $schema The schema graph.
-		 * @param WP_Post $post   The post being described.
-		 */
-		$schema = (array) apply_filters( 'kivora/post/schema', $schema, $post );
-
-		wp_print_inline_script_tag(
-			wp_json_encode( $schema, JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE ),
-			array( 'type' => 'application/ld+json' )
-		);
-	}
-
-	/**
-	 * Whether the theme should emit its own structured data.
-	 *
-	 * Plugin detection is not repeated here: inc/compatibility/seo.php disables
-	 * this filter when an SEO plugin is active, keeping plugin-specific logic in
-	 * one place (12-plugin-compatibility.md §7).
-	 *
-	 * @return bool
-	 */
-	private static function should_print_schema(): bool {
-		/**
-		 * Filters whether Kivora prints its BlogPosting structured data.
-		 *
-		 * @since 1.0.0
-		 *
-		 * @param bool $print Whether to print the schema.
-		 */
-		return (bool) apply_filters( 'kivora/post/print_schema', true );
 	}
 }

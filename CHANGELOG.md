@@ -27,9 +27,17 @@ All notable changes to Kivora are documented in this file.
 - Theme tags: `custom-colors` was dropped. There is no colour setting for it to
   point at; colours are chosen per block in the editor. The screenshot was
   refreshed at the same time, without the performance claim it used to carry.
+- The main landmark keeps a visible focus ring after the skip link moves focus
+  to it. The rule that suppressed it is gone, so every focusable target on the
+  page is now covered by the same indicator.
 
 ### Removed
 
+- The theme's own JSON-LD: the BlogPosting block on single posts and the
+  BreadcrumbList block under the trail. Structured data is plugin territory, and
+  the theme now emits none, so nothing can compete with the SEO plugin a site
+  already runs. `inc/compatibility/seo.php` existed only to stand that schema
+  down when such a plugin is active, so it went with it.
 - The "Search Trigger Style" Customizer option. It offered Modal and Inline,
   nothing read the setting, and no inline trigger existed, so the second choice
   could not do anything. `header_layout` was checked in the same pass and is

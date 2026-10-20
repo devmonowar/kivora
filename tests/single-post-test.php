@@ -168,45 +168,6 @@ kivora_assert( 'Share links load no third-party script', ! $share_scripts, 'an e
 
 kivora_assert( 'Post navigation rendered', str_contains( $html, 'post-navigation' ) || str_contains( $html, 'kivora-post-nav__label' ), '', $failures );
 
-/* ------------------------------------------------------------------- Schema */
-
-// The theme may emit several JSON-LD blocks (BlogPosting, BreadcrumbList),
-// so scan them all for the article block instead of grabbing the first.
-$has_schema = (bool) preg_match_all( '#<script[^>]+type="application/ld\+json"[^>]*>(.*?)</script>#s', $html, $schema_matches );
-
-kivora_assert( 'BlogPosting JSON-LD emitted', $has_schema, '', $failures );
-
-if ( $has_schema ) {
-	$schema = null;
-
-	foreach ( $schema_matches[1] as $candidate ) {
-		$decoded = json_decode( trim( $candidate ), true );
-
-		if ( is_array( $decoded ) && ( $decoded['@type'] ?? '' ) === 'BlogPosting' ) {
-			$schema = $decoded;
-			break;
-		}
-	}
-
-	kivora_assert( 'JSON-LD is valid JSON', null !== $schema, 'no BlogPosting block decoded', $failures );
-	kivora_assert( 'JSON-LD @type is BlogPosting', ( $schema['@type'] ?? '' ) === 'BlogPosting', 'got: ' . ( $schema['@type'] ?? 'none' ), $failures );
-	kivora_assert( 'JSON-LD carries the headline', ( $schema['headline'] ?? '' ) === 'Kivora single post test', 'got: ' . ( $schema['headline'] ?? 'none' ), $failures );
-}
-
-/* -------------------------------------------- Schema stands down for SEO plugins */
-
-$html_with_seo = kivora_render( 'render-single.php', $post_id, 'WPSEO_VERSION=99.9' );
-$seo_schema    = preg_match( '#type="application/ld\+json"#', $html_with_seo );
-
-kivora_assert(
-	'JSON-LD suppressed when an SEO plugin is active',
-	! $seo_schema,
-	'the theme emitted schema while WPSEO_VERSION was defined, so the page would be described twice',
-	$failures
-);
-
-kivora_assert( 'Page still renders with an SEO plugin active', str_contains( $html_with_seo, 'kivora-entry__title' ), '', $failures );
-
 /* ---------------------------------------------------------------- Teardown */
 
 kivora_teardown( $created );

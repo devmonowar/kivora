@@ -38,8 +38,9 @@ Automated testing:
   below WCAG AA (4.5:1 for body text, 3:1 for large text).
 - Rendered-page checks at 1440x900 and 390x844 asserting zero horizontal
   overflow, and a right-to-left rendering check.
-- Static checks: the official Theme Check plugin and WordPress coding standards
-  (WordPress-Extra) both run with zero errors and zero warnings.
+- Static checks: the official Theme Check plugin reports no required or warning
+  findings, and the theme's own PHPCS ruleset passes with zero errors and zero
+  warnings.
 
 Manual testing:
 
@@ -96,6 +97,3 @@ https://wordpress.org/support/theme/kivora/
 
 Please report accessibility issues through the theme's support forum:
 https://wordpress.org/support/theme/kivora/
-
-Issues can also be filed on GitHub:
-https://github.com/devmonowar/kivora/issues

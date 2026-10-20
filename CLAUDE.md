@@ -54,7 +54,8 @@ All 12 planned steps are done, plus the official Theme Check pass. Verified at
 the last run:
 
 - **Official Theme Check plugin: 0 required, 0 warnings** (`tests/theme-check-plugin.php`)
-- PHPCS (WordPress-Extra): **0 errors, 0 warnings**
+- PHPCS (the theme's ruleset, built on WordPress-Extra with the hook-naming sniff
+  excluded): **0 errors, 0 warnings**
 - WordPress.org review checks: **0 failures** (`tests/theme-check.php`)
 - Accessibility: 7 page types, 0 problems; 14/14 keyboard checks
 - WCAG AA contrast: all 8 palettes, worst pair 4.83:1
@@ -172,8 +173,9 @@ packaging mistakes.
 - **Form controls use `:where()`** so plugin CSS wins with zero specificity — no
   form-plugin shim needed.
 - **Compatibility layer** loads `inc/compatibility/{key}.php` only when a plugin
-  constant is detected (SEO plugins suppress the theme's JSON-LD; page builders
-  drop the sidebar only on posts they actually own).
+  constant is detected (page builders drop the sidebar only on posts they
+  actually own). The theme emits no schema of its own; structured data is plugin
+  territory.
 - **Wide and Full alignment is the theme's job, and only without a sidebar.**
   `add_theme_support( 'align-wide' )` puts the buttons in the editor;
   WordPress styles `.alignwide` only inside a `layout: constrained` group, so

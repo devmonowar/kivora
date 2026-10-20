@@ -69,7 +69,7 @@ the existing checks could not have found them:
   and confirming the pre-fix code ignored it.
 - **Two defects only appear on content this install does not have** — a site
   with exactly one post ("Nothing Found" printed under the featured card), and a
-  post with `post_author` 0 (an empty author in the JSON-LD).
+  post with `post_author` 0 (an empty author link).
 - **A double `h1` on empty search results** — the a11y check passes over pages
   that have results.
 
@@ -193,6 +193,19 @@ either.
 only a select offering "Inline". It was removed in 1.0.3 rather than ship a
 control that cannot work; the Search section now holds `live_search_enabled`,
 which `Search\Manager` reads.
+
+### Theme-generated schema (removed 2026-10-20)
+
+The theme printed its own JSON-LD: a `BlogPosting` block on single posts and a
+`BreadcrumbList` block under the trail, with `inc/compatibility/seo.php`
+standing both down when Yoast, Rank Math, AIOSEO, SEOPress or Slim SEO was
+active. Structured data is plugin territory in the theme directory, and a theme
+that ships it invites the question of what happens when two graphs describe the
+same page. Both blocks, the `kivora/post/schema` and `kivora/post/print_schema`
+filters, and the `seo` integration went in 1.0.3; the theme now emits none and
+the page belongs entirely to whichever SEO plugin the site runs. The visible
+breadcrumb trail is unchanged. The spec's §7 (`06-single-post-system.md`) and
+§10 (`08-seo.md`) still describe the old behaviour and are now out of date.
 
 ### CSS and JavaScript have never been linted
 

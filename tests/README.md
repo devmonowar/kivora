@@ -70,7 +70,7 @@ WordPress loads — which is how plugin compatibility is tested, since the
 compatibility layer detects plugins by constant:
 
 ```
-php tests/render-single.php 15 WPSEO_VERSION=99.9
+php tests/render-single.php 15 ELEMENTOR_VERSION=3.0.0
 ```
 
 `align-check.js` is the odd one: it creates a throwaway page carrying a wide-
@@ -136,7 +136,7 @@ vendor/bin/phpcbf       # auto-fix what is fixable
 - **Screen reader testing.** Automated checks confirm structure, not how a page
   actually sounds. Do a manual NVDA or VoiceOver pass before submission.
 - **Real plugin integrations.** The compatibility layer is verified by
-  simulating plugin constants, not by installing Elementor or Yoast.
+  simulating plugin constants, not by installing Elementor.
 - **A fresh install with Theme Unit Test data.** These run against whatever
   content this site has.
 - **Child themes.** Nothing here runs with one active, and two defects lived

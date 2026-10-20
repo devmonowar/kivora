@@ -81,7 +81,6 @@ $kivora_services = array(
 	'\\Kivora\\Blocks\\PatternRegistry',
 	'\\Kivora\\Blocks\\StyleRegistry',
 	'\\Kivora\\Page\\Settings',
-	'\\Kivora\\Post\\Manager',
 	'\\Kivora\\Compatibility\\Manager',
 	'\\Kivora\\Demo\\Library',
 );

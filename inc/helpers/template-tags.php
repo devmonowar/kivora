@@ -62,9 +62,8 @@ if ( ! function_exists( 'kivora_get_breadcrumb_trail' ) ) {
 	 * Breadcrumb trail for the current view: ordered name/URL pairs.
 	 *
 	 * The last item has no URL — it is the current page, rendered with
-	 * aria-current="page" and carried into the BreadcrumbList schema by
-	 * kivora_print_breadcrumb_schema(). Empty on the front page and on
-	 * 404s, where a trail says nothing useful.
+	 * aria-current="page". Empty on the front page and on 404s, where a trail
+	 * says nothing useful.
 	 *
 	 * @return array<int, array{name: string, url: string}>
 	 */
@@ -199,59 +198,6 @@ if ( ! function_exists( 'kivora_breadcrumbs' ) ) {
 		}
 
 		echo '</ol></nav>';
-	}
-}
-
-if ( ! function_exists( 'kivora_print_breadcrumb_schema' ) ) {
-	/**
-	 * BreadcrumbList structured data for the current trail.
-	 *
-	 * Stands down with the rest of the theme's schema when an SEO plugin is
-	 * active (see inc/compatibility/seo.php): those plugins emit their own
-	 * breadcrumb graph.
-	 */
-	function kivora_print_breadcrumb_schema(): void {
-		if ( ! \Kivora\Theme_Settings::get( 'breadcrumbs_enabled' ) ) {
-			return;
-		}
-
-		if ( ! apply_filters( 'kivora/post/print_schema', true ) ) {
-			return;
-		}
-
-		$trail = kivora_get_breadcrumb_trail();
-
-		if ( count( $trail ) < 2 ) {
-			return;
-		}
-
-		$items = array();
-
-		foreach ( $trail as $index => $crumb ) {
-			$item = array(
-				'@type'    => 'ListItem',
-				'position' => $index + 1,
-				'name'     => $crumb['name'],
-			);
-
-			if ( '' !== $crumb['url'] ) {
-				$item['item'] = $crumb['url'];
-			}
-
-			$items[] = $item;
-		}
-
-		wp_print_inline_script_tag(
-			wp_json_encode(
-				array(
-					'@context'        => 'https://schema.org',
-					'@type'           => 'BreadcrumbList',
-					'itemListElement' => $items,
-				),
-				JSON_UNESCAPED_SLASHES | JSON_UNESCAPED_UNICODE
-			),
-			array( 'type' => 'application/ld+json' )
-		);
 	}
 }
 
