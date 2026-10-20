@@ -59,7 +59,7 @@ $kivora_category   = $kivora_categories ? $kivora_categories[0] : null;
 			</a>
 		<?php endif; ?>
 
-		<h2 class="kivora-post-card__title"><a href="<?php the_permalink(); ?>"><?php the_title(); ?></a></h2>
+		<h2 class="kivora-post-card__title"><a href="<?php the_permalink(); ?>"><?php kivora_entry_title(); ?></a></h2>
 
 		<?php if ( \Kivora\Theme_Settings::get( 'blog_show_meta' ) ) : ?>
 			<div class="kivora-post-card__meta">

@@ -119,7 +119,10 @@ if ( ! function_exists( 'kivora_get_breadcrumb_trail' ) ) {
 			$term = get_queried_object();
 
 			if ( $term instanceof WP_Term ) {
-				$trail[] = array( 'name' => $term->name, 'url' => '' );
+				$trail[] = array(
+					'name' => $term->name,
+					'url'  => '',
+				);
 				return $trail;
 			}
 		} elseif ( is_search() ) {
@@ -133,7 +136,10 @@ if ( ! function_exists( 'kivora_get_breadcrumb_trail' ) ) {
 			// Archive titles carry markup of their own ("Author: <span
 			// class="vcard">…</span>"): strip it like singular titles below,
 			// or the trail prints the tags as text.
-			$trail[] = array( 'name' => wp_strip_all_tags( get_the_archive_title() ), 'url' => '' );
+			$trail[] = array(
+				'name' => wp_strip_all_tags( get_the_archive_title() ),
+				'url'  => '',
+			);
 			return $trail;
 		}
 
@@ -146,7 +152,10 @@ if ( ! function_exists( 'kivora_get_breadcrumb_trail' ) ) {
 			$singular_title = wp_strip_all_tags( get_the_title() );
 
 			if ( '' !== trim( $singular_title ) ) {
-				$trail[] = array( 'name' => $singular_title, 'url' => '' );
+				$trail[] = array(
+					'name' => $singular_title,
+					'url'  => '',
+				);
 			}
 		}
 
@@ -406,6 +415,34 @@ if ( ! function_exists( 'kivora_reading_time' ) ) {
 					number_format_i18n( $minutes )
 				)
 			)
+		);
+	}
+}
+
+if ( ! function_exists( 'kivora_entry_title' ) ) {
+	/**
+	 * Output the current post title, falling back when the title is empty.
+	 *
+	 * WordPress lets a post be saved with no title, and the Theme Unit Test
+	 * data ships one on purpose. Printing nothing would leave the page without
+	 * its only h1 and, inside a card, leave the title link with no accessible
+	 * name (WCAG 2.1 SC 2.4.4).
+	 *
+	 * @param string $before Markup before the title.
+	 * @param string $after  Markup after the title.
+	 */
+	function kivora_entry_title( string $before = '', string $after = '' ): void {
+		if ( '' !== trim( wp_strip_all_tags( (string) get_the_title() ) ) ) {
+			the_title( $before, $after );
+
+			return;
+		}
+
+		printf(
+			'%1$s%2$s%3$s',
+			$before, // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- template markup, as in the_title().
+			esc_html__( 'Untitled', 'kivora' ),
+			$after // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- as above.
 		);
 	}
 }

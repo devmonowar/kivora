@@ -101,8 +101,10 @@ class Manager {
 		$results = array();
 
 		foreach ( $query->posts as $post ) {
+			$title = get_the_title( $post );
+
 			$results[] = array(
-				'title'     => get_the_title( $post ),
+				'title'     => '' !== trim( $title ) ? $title : __( 'Untitled', 'kivora' ),
 				'permalink' => get_permalink( $post ),
 				'excerpt'   => wp_trim_words( wp_strip_all_tags( get_the_excerpt( $post ) ), 12 ),
 			);

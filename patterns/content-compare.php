@@ -65,7 +65,19 @@ $kivora_compare_rows = array(
 	<!-- /wp:paragraph -->
 
 	<!-- wp:table {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|xl"}}}} -->
-	<figure class="wp-block-table alignwide" style="margin-top:var(--wp--preset--spacing--xl)"><table><thead><tr><th><?php echo esc_html_x( 'What you get', 'Sample table header', 'kivora' ); ?></th><?php foreach ( $kivora_compare_columns as $kivora_index => $kivora_column ) : ?><th<?php echo 1 === $kivora_index ? ' class="has-primary-background-color has-background-color has-background"' : ''; ?>><?php echo esc_html( $kivora_column ); ?></th><?php endforeach; ?></tr></thead><tbody><?php foreach ( $kivora_compare_rows as $kivora_row ) : ?><tr><td><?php echo esc_html( $kivora_row['feature'] ); ?></td><?php foreach ( $kivora_row['marks'] as $kivora_mark ) : ?><td><?php echo $kivora_mark ? esc_html_x( 'Included', 'Sample comparison mark', 'kivora' ) : '&mdash;'; ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody></table></figure>
+	<figure class="wp-block-table alignwide" style="margin-top:var(--wp--preset--spacing--xl)"><table><thead><tr><th><?php echo esc_html_x( 'What you get', 'Sample table header', 'kivora' ); ?></th>
+	<?php
+	foreach ( $kivora_compare_columns as $kivora_index => $kivora_column ) :
+		?>
+		<th<?php echo 1 === $kivora_index ? ' class="has-primary-background-color has-background-color has-background"' : ''; ?>><?php echo esc_html( $kivora_column ); ?></th><?php endforeach; ?></tr></thead><tbody>
+		<?php
+		foreach ( $kivora_compare_rows as $kivora_row ) :
+			?>
+		<tr><td><?php echo esc_html( $kivora_row['feature'] ); ?></td>
+			<?php
+			foreach ( $kivora_row['marks'] as $kivora_mark ) :
+				?>
+	<td><?php echo $kivora_mark ? esc_html_x( 'Included', 'Sample comparison mark', 'kivora' ) : '&mdash;'; ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody></table></figure>
 	<!-- /wp:table -->
 
 	<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|lg"}}}} -->

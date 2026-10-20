@@ -17,10 +17,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 </div>
 
 <nav id="kivora-primary-menu" class="kivora-primary-nav" aria-label="<?php esc_attr_e( 'Primary', 'kivora' ); ?>">
-	<?php /*
+	<?php
+	/*
 		Visible only inside the mobile overlay: the hamburger that opened it
 		sits underneath the overlay, and touch screens have no Escape key.
-	*/ ?>
+	*/
+	?>
 	<button type="button" class="kivora-menu-close" aria-label="<?php esc_attr_e( 'Close menu', 'kivora' ); ?>">×</button>
 
 	<?php

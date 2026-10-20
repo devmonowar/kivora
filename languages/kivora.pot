@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kivora 1.0.2\n"
+"Project-Id-Version: Kivora 1.0.3\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/kivora\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-19T21:10:47+02:00\n"
+"POT-Creation-Date: 2026-10-20T10:17:47+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: kivora\n"
@@ -59,7 +59,7 @@ msgstr[1] ""
 msgid "Comments are closed."
 msgstr ""
 
-#: footer.php:24
+#: footer.php:26
 msgid "Back to top"
 msgstr ""
 
@@ -91,19 +91,19 @@ msgstr ""
 msgid "Slide %1$d of %2$d"
 msgstr ""
 
-#: inc/classes/class-assets-manager.php:215
+#: inc/classes/class-assets-manager.php:216
 msgid "Pause"
 msgstr ""
 
-#: inc/classes/class-assets-manager.php:216
+#: inc/classes/class-assets-manager.php:217
 msgid "Pause slideshow"
 msgstr ""
 
-#: inc/classes/class-assets-manager.php:217
+#: inc/classes/class-assets-manager.php:218
 msgid "Play"
 msgstr ""
 
-#: inc/classes/class-assets-manager.php:218
+#: inc/classes/class-assets-manager.php:219
 msgid "Play slideshow"
 msgstr ""
 
@@ -473,6 +473,12 @@ msgstr ""
 msgid "Share by email"
 msgstr ""
 
+#: inc/classes/class-post-manager.php:220
+#: inc/classes/class-search-manager.php:105
+#: inc/helpers/template-tags.php:444
+msgid "Untitled"
+msgstr ""
+
 #: inc/classes/class-sidebar-manager.php:71
 msgid "Main Sidebar"
 msgstr ""
@@ -506,23 +512,23 @@ msgid "Footer Menu"
 msgstr ""
 
 #. translators: %s: search query.
-#: inc/helpers/template-tags.php:128
+#: inc/helpers/template-tags.php:131
 #, php-format
 msgid "Search: %s"
 msgstr ""
 
-#: inc/helpers/template-tags.php:173
+#: inc/helpers/template-tags.php:182
 msgid "Breadcrumb"
 msgstr ""
 
 #. translators: %s: post author name.
-#: inc/helpers/template-tags.php:386
+#: inc/helpers/template-tags.php:395
 #, php-format
 msgid "By %s"
 msgstr ""
 
 #. translators: %s: number of minutes.
-#: inc/helpers/template-tags.php:405
+#: inc/helpers/template-tags.php:414
 #, php-format
 msgid "%s min read"
 msgid_plural "%s min read"
@@ -713,12 +719,12 @@ msgctxt "Sample table header"
 msgid "What you get"
 msgstr ""
 
-#: patterns/content-compare.php:68
+#: patterns/content-compare.php:80
 msgctxt "Sample comparison mark"
 msgid "Included"
 msgstr ""
 
-#: patterns/content-compare.php:74
+#: patterns/content-compare.php:86
 msgctxt "Sample button label"
 msgid "Choose Standard"
 msgstr ""
@@ -1973,11 +1979,11 @@ msgstr ""
 msgid "Primary"
 msgstr ""
 
-#: template-parts/header/header-default.php:24
+#: template-parts/header/header-default.php:26
 msgid "Close menu"
 msgstr ""
 
-#: template-parts/header/header-default.php:48
+#: template-parts/header/header-default.php:50
 msgid "Toggle menu"
 msgstr ""
 

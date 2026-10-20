@@ -1,6 +1,6 @@
 {
 	"name": "kivora",
-	"version": "1.0.2",
+	"version": "1.0.3",
 	"description": "Kivora - a fast, accessible, zero-dependency WordPress theme.",
 	"license": "GPL-2.0-or-later",
 	"private": true,
@@ -22,7 +22,8 @@
 		"check:templates": "php tests/page-template-test.php && php tests/single-post-test.php && php tests/blog-index-test.php",
 		"check:a11y-ready": "php tests/accessibility-ready.php",
 		"check:slider": "php tests/hero-slider-test.php",
-		"check:php": "npm run check:theme && npm run check:contrast && npm run check:patterns && npm run check:i18n && npm run check:templates && npm run check:a11y-ready && npm run check:slider",
+		"check:layouts": "php tests/header-layout-test.php && php tests/blog-layout-test.php && php tests/pro-features-test.php",
+		"check:php": "npm run check:theme && npm run check:contrast && npm run check:patterns && npm run check:i18n && npm run check:templates && npm run check:layouts && npm run check:a11y-ready && npm run check:slider",
 		"check:demo-library": "php tests/demo-library-check.php",
 		"check:visual": "node tests/visual/shots.js && node tests/visual/rtl-check.js",
 		"check:a11y": "node tests/visual/a11y-check.js && node tests/visual/keyboard-check.js",

@@ -112,11 +112,11 @@ class Manager {
 	/**
 	 * Sanitize a select value against its own control choices.
 	 *
-	 * sanitize_key() alone still saves arbitrary keys; an out-of-list value
-	 * would silently fall back somewhere downstream instead of being
+	 * Calling sanitize_key() alone still saves arbitrary keys; an out-of-list
+	 * value would silently fall back somewhere downstream instead of being
 	 * rejected at the boundary where it was entered.
 	 *
-	 * @param string     $input   Raw submitted value.
+	 * @param string                $input   Raw submitted value.
 	 * @param \WP_Customize_Setting $setting Setting being sanitized.
 	 * @return string
 	 */

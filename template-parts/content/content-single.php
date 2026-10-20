@@ -22,7 +22,7 @@ $kivora_show_meta = (bool) \Kivora\Theme_Settings::get( 'blog_show_meta' );
 	<?php kivora_breadcrumbs(); ?>
 
 	<header class="kivora-entry__header">
-		<?php the_title( '<h1 class="kivora-entry__title">', '</h1>' ); ?>
+		<?php kivora_entry_title( '<h1 class="kivora-entry__title">', '</h1>' ); ?>
 
 		<?php if ( $kivora_show_meta ) : ?>
 			<div class="kivora-entry__meta">

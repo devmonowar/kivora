@@ -210,6 +210,8 @@ class Manager {
 			return;
 		}
 
+		$headline = wp_strip_all_tags( get_the_title( $post ) );
+
 		$schema = array(
 			'@context'         => 'https://schema.org',
 			'@type'            => 'BlogPosting',
@@ -217,7 +219,7 @@ class Manager {
 				'@type' => 'WebPage',
 				'@id'   => get_permalink( $post ),
 			),
-			'headline'         => wp_strip_all_tags( get_the_title( $post ) ),
+			'headline'         => '' !== trim( $headline ) ? $headline : __( 'Untitled', 'kivora' ),
 			'datePublished'    => get_the_date( DATE_W3C, $post ),
 			'dateModified'     => get_the_modified_date( DATE_W3C, $post ),
 			'publisher'        => array(

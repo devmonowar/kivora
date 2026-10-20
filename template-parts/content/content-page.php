@@ -20,7 +20,7 @@ $kivora_hide_title = (bool) \Kivora\Page\Settings::get( \Kivora\Page\Settings::M
 		<?php kivora_breadcrumbs(); ?>
 
 		<header class="kivora-entry__header">
-			<?php the_title( '<h1 class="kivora-entry__title">', '</h1>' ); ?>
+			<?php kivora_entry_title( '<h1 class="kivora-entry__title">', '</h1>' ); ?>
 		</header>
 	<?php endif; ?>
 

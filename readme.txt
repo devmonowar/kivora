@@ -1,12 +1,12 @@
 === Kivora ===
-Contributors: kivora-team
-Requires at least: 6.5
-Tested up to: 7.0
+Contributors: kstmonowar
+Requires at least: 6.6
+Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.2
+Stable tag: 1.0.3
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Tags: blog, one-column, two-columns, left-sidebar, right-sidebar, wide-blocks, accessibility-ready, block-patterns, block-styles, style-variations, custom-colors, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, theme-options, threaded-comments, rtl-language-support, translation-ready
+Tags: blog, one-column, two-columns, left-sidebar, right-sidebar, wide-blocks, accessibility-ready, block-patterns, block-styles, style-variations, custom-colors, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, theme-options, threaded-comments, rtl-language-support, translation-ready
 
 Kivora is a fast, accessible, zero-dependency WordPress theme with nothing locked behind a Pro version.
 
@@ -18,7 +18,7 @@ Every colour, spacing step, and type size is a design token defined in theme.jso
 
 Features:
 
-* 28 block patterns across headers, heroes, content sections, calls to action, footers, and three complete starter homepages.
+* 29 block patterns across headers, heroes, content sections, calls to action, footers, and three complete starter homepages.
 * 7 style variations — Warm Sand, Forest, Monochrome, Editorial, Vivid Plum, Slate Minimal, and High Contrast. Every one meets WCAG AA contrast on all rendered colour pairs.
 * Sidebar layouts (left, right, or none) with per-page overrides, a sticky option, and four auto-collapsing footer widget columns.
 * Page templates for Full Width, Full Width (Stretched), and a Landing Page that hides the site header and footer.
@@ -106,6 +106,12 @@ Privacy policy: https://docs.github.com/en/site-policy/privacy-policies/github-g
 Importing a demo then downloads that demo's content, widget, settings and image files from the same address, so the images end up in your own Media Library. Nothing is requested unless you open that screen or start an import.
 
 == Changelog ==
+
+= 1.0.3 =
+* Raised the minimum WordPress version to 6.6, the release that understands theme.json schema version 3. On 6.5 the palette, type scale and spacing presets were silently ignored.
+* A post saved without a title now prints a heading of its own, and its link in listings is no longer empty.
+* Corrected the contributor name and the pattern count in this readme, and made its tag list match style.css.
+* The theme's own PHPCS ruleset passes again (formatting only; no behaviour change).
 
 = 1.0.2 =
 * Added accessibility.txt, the accessibility statement the guidelines require.

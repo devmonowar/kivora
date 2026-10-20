@@ -2,7 +2,29 @@
 
 All notable changes to Kivora are documented in this file.
 
-## [1.0.2] - Unreleased
+## [1.0.3] - 2026-10-20
+
+### Fixed
+
+- A post saved without a title renders "Untitled" as its heading and as the
+  text of its listing link. Before, such a post lost its only `h1` and its card
+  link had no accessible name (WCAG 2.1 SC 2.4.4). The Theme Unit Test data
+  includes exactly this case.
+- `Requires at least` is now 6.6. The theme's `theme.json` and every bundled
+  style variation declare schema version 3, which WordPress only understands
+  from 6.6: on 6.5 the palette, type scale and spacing presets were ignored and
+  the theme fell back to core defaults.
+- The readme's contributor name is the WordPress.org account that exists, its
+  pattern count matches the 29 patterns that ship, and its tag list matches
+  `style.css`.
+
+### Changed
+
+- Formatting only: the PHP files now pass the theme's own PHPCS ruleset
+  (`composer lint:php`), which had been failing on array alignment and inline
+  PHP tag placement.
+
+## [1.0.2] - 2026-10-20
 
 ### Added
 

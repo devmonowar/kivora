@@ -83,24 +83,24 @@ class Theme_Settings {
 	 */
 	public static function defaults(): array {
 		return array(
-		// Header (04-content-areas/01-header-system.md §8).
-		'header_layout'             => 'standard',
-		'header_sticky'             => false,
-		'header_transparent'        => false,
-		'announcement_enabled'      => false,
-		'announcement_text'         => '',
-		'announcement_link'         => '',
-		// Navigation (04-content-areas/03-navigation.md §5).
-		'breadcrumbs_enabled'       => true,
-		// Single post extras (04-content-areas/06-single-post-system.md §7).
-		'reading_progress_enabled'  => true,
+			// Header (04-content-areas/01-header-system.md §8).
+			'header_layout'             => 'standard',
+			'header_sticky'             => false,
+			'header_transparent'        => false,
+			'announcement_enabled'      => false,
+			'announcement_text'         => '',
+			'announcement_link'         => '',
+			// Navigation (04-content-areas/03-navigation.md §5).
+			'breadcrumbs_enabled'       => true,
+			// Single post extras (04-content-areas/06-single-post-system.md §7).
+			'reading_progress_enabled'  => true,
 			// Search (04-content-areas/08-search-system.md §7).
 			'search_trigger_style'      => 'modal',
 			'live_search_enabled'       => false,
-		// Blog (04-content-areas/04-blog-system.md §8).
-		'blog_layout'               => 'grid',
-		'blog_pagination_type'      => 'numbered',
-		'blog_show_excerpt'         => true,
+			// Blog (04-content-areas/04-blog-system.md §8).
+			'blog_layout'               => 'grid',
+			'blog_pagination_type'      => 'numbered',
+			'blog_show_excerpt'         => true,
 			'blog_excerpt_length'       => 30,
 			'blog_show_meta'            => true,
 			// Single post (04-content-areas/06-single-post-system.md §2, §4-6).

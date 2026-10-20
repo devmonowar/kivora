@@ -199,13 +199,14 @@ class Manager {
 		wp_print_inline_script_tag(
 			wp_json_encode(
 				array(
-					'region' => __( 'Featured', 'kivora' ),
-					'prev'   => __( 'Previous slide', 'kivora' ),
-					'next'   => __( 'Next slide', 'kivora' ),
+					'region'     => __( 'Featured', 'kivora' ),
+					'prev'       => __( 'Previous slide', 'kivora' ),
+					'next'       => __( 'Next slide', 'kivora' ),
 					/* translators: %d: slide number. */
-					'goTo'   => __( 'Go to slide %d', 'kivora' ),
+					'goTo'       => __( 'Go to slide %d', 'kivora' ),
 					/* translators: 1: current slide number, 2: total slides. */
-					'slideOf' => __( 'Slide %1$d of %2$d', 'kivora' ),
+					'slideOf'    => __( 'Slide %1$d of %2$d', 'kivora' ),
+
 					/*
 					 * The pause control pairs short visible text with a longer
 					 * accessible name: WCAG requires the accessible name to
