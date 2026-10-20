@@ -6,7 +6,7 @@ Requires PHP: 8.0
 Stable tag: 1.0.3
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Tags: blog, one-column, two-columns, left-sidebar, right-sidebar, wide-blocks, accessibility-ready, block-patterns, block-styles, style-variations, custom-colors, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, theme-options, threaded-comments, rtl-language-support, translation-ready
+Tags: blog, one-column, two-columns, left-sidebar, right-sidebar, wide-blocks, accessibility-ready, block-patterns, block-styles, style-variations, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, theme-options, threaded-comments, rtl-language-support, translation-ready
 
 Kivora is a fast, accessible, zero-dependency WordPress theme with nothing locked behind a Pro version.
 
@@ -112,6 +112,7 @@ Importing a demo then downloads that demo's content, widget, settings and image 
 * A post saved without a title now prints a heading of its own, and its link in listings is no longer empty.
 * Corrected the contributor name and the pattern count in this readme, and made its tag list match style.css.
 * Removed the Search Trigger Style option, which offered an "Inline" search that no code implemented.
+* Refreshed the screenshot, and dropped the custom-colors tag: the theme has no colour setting, only the editor's palette.
 * The theme's own PHPCS ruleset passes again (formatting only; no behaviour change).
 
 = 1.0.2 =

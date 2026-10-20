@@ -24,6 +24,10 @@ All notable changes to Kivora are documented in this file.
   (`composer lint:php`), which had been failing on array alignment and inline
   PHP tag placement.
 
+- Theme tags: `custom-colors` was dropped. There is no colour setting for it to
+  point at; colours are chosen per block in the editor. The screenshot was
+  refreshed at the same time, without the performance claim it used to carry.
+
 ### Removed
 
 - The "Search Trigger Style" Customizer option. It offered Modal and Inline,
