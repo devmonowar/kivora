@@ -95,8 +95,7 @@ class Theme_Settings {
 			// Single post extras (04-content-areas/06-single-post-system.md §7).
 			'reading_progress_enabled'  => true,
 			// Search (04-content-areas/08-search-system.md §7).
-			'search_trigger_style'      => 'modal',
-			'live_search_enabled'       => false,
+				'live_search_enabled'   => false,
 			// Blog (04-content-areas/04-blog-system.md §8).
 			'blog_layout'               => 'grid',
 			'blog_pagination_type'      => 'numbered',

@@ -24,6 +24,13 @@ All notable changes to Kivora are documented in this file.
   (`composer lint:php`), which had been failing on array alignment and inline
   PHP tag placement.
 
+### Removed
+
+- The "Search Trigger Style" Customizer option. It offered Modal and Inline,
+  nothing read the setting, and no inline trigger existed, so the second choice
+  could not do anything. `header_layout` was checked in the same pass and is
+  implemented, with CSS and `tests/header-layout-test.php` covering it.
+
 ## [1.0.2] - 2026-10-20
 
 ### Added

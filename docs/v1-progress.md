@@ -177,21 +177,22 @@ patterns, which carry their own widths.
 None of these blocks anything. They are judgement calls that were noticed and
 deliberately left alone, written down so they are not re-discovered as if new.
 
-### Two Customizer controls that do nothing
+### The Customizer controls that did nothing (resolved 2026-10-20)
 
-`header_layout` offers Standard, Centered and Stacked; `search_trigger_style`
-offers Modal and Inline. Only the first option of each is implemented, and both
-controls say so in their own description ("Only 'Standard' is implemented in v1;
-other layouts are reserved for a future release"). Nothing reads either setting.
+The earlier note claimed two. Re-checking each one against the code found that
+`header_layout` is implemented after all: `header.php` adds
+`kivora-site-header--layout-{standard|centered|stacked}`, `header.css` styles
+both two-row variants, and rendering a page with each value measures differently
+(centered centers the branding at x=690 and moves the menu to a second row;
+stacked gives the menu its own full-width row). Its test is
+`tests/header-layout-test.php`. `blog_layout` and `blog_pagination_type` are
+read by `Blog\Manager` and controlled in the Customizer, so they are not dead
+either.
 
-That is honest but arguable: a reviewer may take the view that a theme should
-not offer an option that does nothing, however plainly it is labelled. The
-choices are: leave them, drop the unimplemented choices so each control has one
-option (pointless), or remove the controls until v2 implements them.
-
-`blog_layout` and `blog_pagination_type` are worse in one sense and better in
-another: they sit in `Theme_Settings::defaults()` with no control and no reader
-at all, so nobody can see them. Dead, but invisible.
+`search_trigger_style` was the one that did nothing: no reader, no CSS, no JS,
+only a select offering "Inline". It was removed in 1.0.3 rather than ship a
+control that cannot work; the Search section now holds `live_search_enabled`,
+which `Search\Manager` reads.
 
 ### CSS and JavaScript have never been linted
 

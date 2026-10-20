@@ -111,6 +111,7 @@ Importing a demo then downloads that demo's content, widget, settings and image 
 * Raised the minimum WordPress version to 6.6, the release that understands theme.json schema version 3. On 6.5 the palette, type scale and spacing presets were silently ignored.
 * A post saved without a title now prints a heading of its own, and its link in listings is no longer empty.
 * Corrected the contributor name and the pattern count in this readme, and made its tag list match style.css.
+* Removed the Search Trigger Style option, which offered an "Inline" search that no code implemented.
 * The theme's own PHPCS ruleset passes again (formatting only; no behaviour change).
 
 = 1.0.2 =

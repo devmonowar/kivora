@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-20T10:17:47+02:00\n"
+"POT-Creation-Date: 2026-10-20T10:45:45+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: kivora\n"
@@ -307,97 +307,81 @@ msgstr ""
 msgid "A Home-link trail above titles on posts, pages, and archives, with matching structured data."
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:369
+#: inc/classes/class-customizer-manager.php:368
 msgid "Search"
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:379
-msgid "Search Trigger Style"
-msgstr ""
-
-#: inc/classes/class-customizer-manager.php:380
-msgid "Only \"Modal\" is implemented in v1."
-msgstr ""
-
-#: inc/classes/class-customizer-manager.php:383
-msgid "Modal"
-msgstr ""
-
-#: inc/classes/class-customizer-manager.php:384
-msgid "Inline"
-msgstr ""
-
-#: inc/classes/class-customizer-manager.php:395
+#: inc/classes/class-customizer-manager.php:378
 msgid "Enable Live Search (Ajax)"
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:396
+#: inc/classes/class-customizer-manager.php:379
 msgid "Shows matching posts in the search modal as you type, via a REST endpoint."
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:414
+#: inc/classes/class-customizer-manager.php:397
 msgid "Sidebar & Widgets"
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:424
+#: inc/classes/class-customizer-manager.php:407
 msgid "Sidebar Layout"
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:425
+#: inc/classes/class-customizer-manager.php:408
 msgid "Where the Main Sidebar appears on posts, archives, and search results."
 msgstr ""
 
+#: inc/classes/class-customizer-manager.php:411
 #: inc/classes/class-customizer-manager.php:428
-#: inc/classes/class-customizer-manager.php:445
 #: inc/classes/class-page-settings.php:126
 msgid "Right"
 msgstr ""
 
+#: inc/classes/class-customizer-manager.php:412
 #: inc/classes/class-customizer-manager.php:429
-#: inc/classes/class-customizer-manager.php:446
 #: inc/classes/class-page-settings.php:127
 msgid "Left"
 msgstr ""
 
+#: inc/classes/class-customizer-manager.php:413
 #: inc/classes/class-customizer-manager.php:430
-#: inc/classes/class-customizer-manager.php:447
 msgid "No Sidebar"
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:441
+#: inc/classes/class-customizer-manager.php:424
 msgid "Sidebar Layout on Single Posts & Pages"
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:444
+#: inc/classes/class-customizer-manager.php:427
 msgid "Same as above"
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:458
+#: inc/classes/class-customizer-manager.php:441
 msgid "Sticky Sidebar"
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:459
+#: inc/classes/class-customizer-manager.php:442
 msgid "Keeps the sidebar in view while the content scrolls, on screens wide enough to show both columns."
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:470
+#: inc/classes/class-customizer-manager.php:453
 msgid "Show Widget Titles"
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:471
+#: inc/classes/class-customizer-manager.php:454
 msgid "When off, widget titles are hidden visually but stay available to screen readers."
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:491
+#: inc/classes/class-customizer-manager.php:474
 #: template-parts/footer/footer-default.php:29
 msgid "Footer"
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:501
+#: inc/classes/class-customizer-manager.php:484
 msgid "Copyright Text"
 msgstr ""
 
-#: inc/classes/class-customizer-manager.php:502
+#: inc/classes/class-customizer-manager.php:485
 msgid "Leave empty for the default. {year} is replaced with the current year and {site_name} with your site title."
 msgstr ""
 
@@ -473,8 +457,8 @@ msgstr ""
 msgid "Share by email"
 msgstr ""
 
-#: inc/classes/class-post-manager.php:220
-#: inc/classes/class-search-manager.php:105
+#: inc/classes/class-post-manager.php:222
+#: inc/classes/class-search-manager.php:107
 #: inc/helpers/template-tags.php:444
 msgid "Untitled"
 msgstr ""

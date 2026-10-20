@@ -357,8 +357,7 @@ class Manager {
 	}
 
 	/**
-	 * Search section: trigger style and live search
-	 * (04-content-areas/08-search-system.md §7).
+	 * Search section: live search (04-content-areas/08-search-system.md §7).
 	 *
 	 * @param WP_Customize_Manager $wp_customize Customizer manager instance.
 	 */
@@ -368,22 +367,6 @@ class Manager {
 			array(
 				'title' => __( 'Search', 'kivora' ),
 				'panel' => 'kivora_options',
-			)
-		);
-
-		$this->add_setting(
-			$wp_customize,
-			'search_trigger_style',
-			array(
-				'section'           => 'kivora_search',
-				'label'             => __( 'Search Trigger Style', 'kivora' ),
-				'description'       => __( 'Only "Modal" is implemented in v1.', 'kivora' ),
-				'type'              => 'select',
-				'choices'           => array(
-					'modal'  => __( 'Modal', 'kivora' ),
-					'inline' => __( 'Inline', 'kivora' ),
-				),
-				'sanitize_callback' => array( __CLASS__, 'sanitize_select' ),
 			)
 		);
 
