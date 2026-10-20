@@ -117,6 +117,35 @@
 	border-color: var(--wp--preset--color--secondary);
 }
 
+/*
+ * The autoplay stop control. It sits bottom-right, clear of the centred dots
+ * and both arrows, and wears the same shell as the arrows so the three read as
+ * one set. The visible word is short; the longer announcement is on the
+ * aria-label the script rewrites when the state flips.
+ */
+.kivora-hero-slider__pause {
+	position: absolute;
+	right: var(--wp--preset--spacing--md);
+	bottom: var(--wp--preset--spacing--md);
+	padding: 0.5em 0.875em;
+	border: 2px solid var(--wp--preset--color--background);
+	border-radius: 999px;
+	background: rgb(26 26 26 / 0.45);
+	color: var(--wp--preset--color--background);
+	font: inherit;
+	font-size: 0.8125rem;
+	line-height: 1.4;
+	cursor: pointer;
+	z-index: 2;
+}
+
+.kivora-hero-slider__pause:hover,
+.kivora-hero-slider__pause:focus-visible {
+	background: var(--wp--preset--color--secondary);
+	border-color: var(--wp--preset--color--secondary);
+	color: var(--wp--preset--color--foreground);
+}
+
 @media (max-width: 48rem) {
 	.kivora-hero-slider__prev,
 	.kivora-hero-slider__next {

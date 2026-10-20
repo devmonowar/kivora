@@ -13,7 +13,7 @@ get_header();
 ?>
 
 <div class="<?php echo esc_attr( kivora_layout_classes() ); ?>">
-	<main id="kivora-content" class="kivora-layout__main">
+	<main id="kivora-content" class="kivora-layout__main" tabindex="-1">
 		<?php if ( \Kivora\Theme_Settings::get( 'reading_progress_enabled' ) ) : ?>
 			<?php /* Purely decorative; screen readers get the article structure itself. */ ?>
 			<div class="kivora-reading-progress" aria-hidden="true"><span class="kivora-reading-progress__bar"></span></div>

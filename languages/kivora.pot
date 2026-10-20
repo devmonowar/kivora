@@ -2,14 +2,14 @@
 # This file is distributed under the GPL v2 or later.
 msgid ""
 msgstr ""
-"Project-Id-Version: Kivora 1.0.0\n"
+"Project-Id-Version: Kivora 1.0.2\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/theme/kivora\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-03T05:18:50+02:00\n"
+"POT-Creation-Date: 2026-10-19T21:10:47+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: kivora\n"
@@ -20,7 +20,6 @@ msgid "Kivora"
 msgstr ""
 
 #. Theme URI of the theme
-#. Author URI of the theme
 #: style.css
 msgid "https://github.com/devmonowar/kivora"
 msgstr ""
@@ -33,6 +32,11 @@ msgstr ""
 #. Author of the theme
 #: style.css
 msgid "Kivora Team"
+msgstr ""
+
+#. Author URI of the theme
+#: style.css
+msgid "https://github.com/devmonowar"
 msgstr ""
 
 #: 404.php:21
@@ -85,6 +89,22 @@ msgstr ""
 #: inc/classes/class-assets-manager.php:208
 #, php-format
 msgid "Slide %1$d of %2$d"
+msgstr ""
+
+#: inc/classes/class-assets-manager.php:215
+msgid "Pause"
+msgstr ""
+
+#: inc/classes/class-assets-manager.php:216
+msgid "Pause slideshow"
+msgstr ""
+
+#: inc/classes/class-assets-manager.php:217
+msgid "Play"
+msgstr ""
+
+#: inc/classes/class-assets-manager.php:218
+msgid "Play slideshow"
 msgstr ""
 
 #: inc/classes/class-blocks-pattern-registry.php:44
@@ -453,27 +473,27 @@ msgstr ""
 msgid "Share by email"
 msgstr ""
 
-#: inc/classes/class-sidebar-manager.php:54
+#: inc/classes/class-sidebar-manager.php:71
 msgid "Main Sidebar"
 msgstr ""
 
-#: inc/classes/class-sidebar-manager.php:56
+#: inc/classes/class-sidebar-manager.php:73
 msgid "Appears beside the content on posts, archives, and search results."
 msgstr ""
 
-#: inc/classes/class-sidebar-manager.php:62
+#: inc/classes/class-sidebar-manager.php:79
 msgid "Before Content"
 msgstr ""
 
-#: inc/classes/class-sidebar-manager.php:64
+#: inc/classes/class-sidebar-manager.php:81
 msgid "Renders above the content area — useful for notices or announcements."
 msgstr ""
 
-#: inc/classes/class-sidebar-manager.php:70
+#: inc/classes/class-sidebar-manager.php:87
 msgid "After Content"
 msgstr ""
 
-#: inc/classes/class-sidebar-manager.php:72
+#: inc/classes/class-sidebar-manager.php:89
 msgid "Renders below the content area."
 msgstr ""
 
@@ -486,23 +506,23 @@ msgid "Footer Menu"
 msgstr ""
 
 #. translators: %s: search query.
-#: inc/helpers/template-tags.php:122
+#: inc/helpers/template-tags.php:128
 #, php-format
 msgid "Search: %s"
 msgstr ""
 
-#: inc/helpers/template-tags.php:158
+#: inc/helpers/template-tags.php:173
 msgid "Breadcrumb"
 msgstr ""
 
 #. translators: %s: post author name.
-#: inc/helpers/template-tags.php:371
+#: inc/helpers/template-tags.php:386
 #, php-format
 msgid "By %s"
 msgstr ""
 
 #. translators: %s: number of minutes.
-#: inc/helpers/template-tags.php:390
+#: inc/helpers/template-tags.php:405
 #, php-format
 msgid "%s min read"
 msgid_plural "%s min read"
@@ -1915,6 +1935,10 @@ msgstr ""
 
 #: template-parts/components/share-links.php:25
 msgid "Share"
+msgstr ""
+
+#: template-parts/components/share-links.php:48
+msgid "(opens in a new tab)"
 msgstr ""
 
 #. translators: %s: number of posts by this author.

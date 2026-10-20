@@ -3,7 +3,7 @@ Contributors: kivora-team
 Requires at least: 6.5
 Tested up to: 7.0
 Requires PHP: 8.0
-Stable tag: 1.0.1
+Stable tag: 1.0.2
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, two-columns, left-sidebar, right-sidebar, wide-blocks, accessibility-ready, block-patterns, block-styles, style-variations, custom-colors, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, theme-options, threaded-comments, rtl-language-support, translation-ready
@@ -107,9 +107,18 @@ Importing a demo then downloads that demo's content, widget, settings and image 
 
 == Changelog ==
 
+= 1.0.2 =
+* Added accessibility.txt, the accessibility statement the guidelines require.
+* The hero slider's arrows, dots and autoplay now work; a configuration check looked for the pattern slug, which never appears in post content.
+* The skip link now moves keyboard focus into the main content.
+* Share links announce that they open in a new tab.
+* Escape closes an open submenu and returns focus to the button that opened it.
+* The hero slider gains a pause control for its autoplay.
+
 = 1.0.1 =
 * Fixed the demo URL rewrite doubling the address when the importing site's URL starts with the demo's build URL.
 * The author archive breadcrumb no longer prints markup as text.
+* Breadcrumb trails no longer show an empty crumb for an untitled post or page.
 
 = 1.0.0 =
 * Initial release.

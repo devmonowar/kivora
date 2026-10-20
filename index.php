@@ -15,7 +15,7 @@ $kivora_featured_id = ( is_home() && ! is_paged() ) ? \Kivora\Blog\Manager::get_
 ?>
 
 <div class="<?php echo esc_attr( kivora_layout_classes( true ) ); ?>">
-	<main id="kivora-content" class="kivora-layout__main">
+	<main id="kivora-content" class="kivora-layout__main" tabindex="-1">
 		<?php
 		/*
 		 * Every page needs exactly one h1. The blog index has no archive title

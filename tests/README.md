@@ -25,7 +25,28 @@ php tests/i18n-test.php           # compiles a throwaway translation and proves 
 php tests/single-post-test.php    # every Single Post System feature end to end
 php tests/page-template-test.php  # page templates and per-page overrides
 php tests/blog-index-test.php     # the posts index on a posts-on-front site
+php tests/accessibility-ready.php # the accessibility-ready tag's static evidence
+php tests/hero-slider-test.php    # the slider pattern and the script that drives it
 ```
+
+`accessibility-ready.php` is the machine-checkable half of the WordPress.org
+accessibility-ready review: `accessibility.txt` exists and every field in it is
+filled in, the screen-reader class it names is really styled (with `clip-path`,
+not only the retired `clip`), the skip link is the first focusable element and
+every template's `<main>` carries `tabindex="-1"` so focus moves into it, no
+file uses a positive `tabindex`, no `target="_blank"` link opens a new tab
+without announcing it, and the slider's autoplay has a pause control that
+honours reduced-motion. It asserts that the new-tab check found a link at all,
+so a broken selector cannot make it pass over nothing. The behavioural half --
+focus order, zoom reflow, announcement quality -- is in the browser checks and
+in the manual screen-reader pass, and cannot be proved here.
+
+`hero-slider-test.php` covers the join between the pattern and the script,
+which is where the slider actually broke: the configuration block was gated on
+the pattern slug, which never appears in post content, so nothing was printed
+and the module returned at its first line. It renders a real page carrying the
+pattern, then asserts the JSON is there, is valid, and carries every label —
+including the pause control — and that the stylesheet still loads.
 
 `contrast-check.php` needs no WordPress; the rest bootstrap it via
 `bootstrap.php`, which finds `wp-load.php` by walking up from this directory.

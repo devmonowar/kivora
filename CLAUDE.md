@@ -61,17 +61,31 @@ the last run:
 - RTL, visual (desktop + mobile): pass
 - Counts: 23 patterns · 7 style variations · 3 page templates · 14 services
 
-### Remaining before submission
+### Review status (2026-10-20)
+
+Submitted 2026-10-04 as **1.0.1**, ticket
+`https://themes.trac.wordpress.org/ticket/293741`; the upload scan passed. The
+reviewer asked one question: the `accessibility-ready` tag is declared in
+style.css, so the theme must either pass that review or drop the tag. The
+maintainer chose to fix and keep it. **1.0.2** carries that work —
+`accessibility.txt`, a pause control for the slider autoplay, a focusable skip
+link target, the new-tab warning on share links, Escape for submenus, and
+`clip-path` in the screen-reader utility — and is what goes back to the ticket.
+
+Still outstanding:
 
 1. **Manual screen-reader pass** (NVDA/VoiceOver) — needs a human. Automated
    checks cannot judge announcement quality, and the accessibility-ready review
-   is done by a person.
-2. Upload to WordPress.org.
+   is done by a person. `accessibility.txt` states this honestly rather than
+   claiming a pass that has not happened.
+2. Playwright is not installed on this machine, so the browser checks
+   (`check:visual`, `check:a11y`, `check:align`) cannot run here; the static
+   evidence is covered by `check:a11y-ready`.
 
-Neither is blocked by anything. `docs/v1-progress.md` also lists three
-judgement calls left for a person — two Customizer controls that deliberately do
-nothing in v1, that CSS and JS have never been linted (`node_modules/` is
-empty), and old local credentials still in the git history.
+`docs/v1-progress.md` also lists three judgement calls left for a person — two
+Customizer controls that deliberately do nothing in v1, that CSS and JS have
+never been linted (`node_modules/` and `vendor/` are both empty), and old local
+credentials still in the git history.
 
 **Three demos are built** (2026-08-20): **Creative Studio** (business),
 **Fieldnotes** (personal blog) and **Brackenmoor Roastery** (services with a
@@ -246,14 +260,16 @@ checks and were caught only by looking at rendered pages.
   checklist actually ran and two real defects were fixed.
 - **`bin/` and `tests/` are dev tooling** — excluded from the release ZIP and
   from PHPCS.
-- **The version stays `1.0.0` until the first submission is accepted.** Nothing
-  has been published yet, so there is no released 1.0.0 for a bump to
-  distinguish from — the number keeps meaning "the first release", whatever the
-  code underneath it grows into.
+- **Every upload to the ticket gets its own version number.** The first
+  submission was 1.0.1; the accessibility-ready fixes are 1.0.2. The reviewer
+  has to be able to tell one set of files from the next, and `readme.txt`,
+  `style.css` and `KIVORA_VERSION` must agree or the update is rejected.
 - **The release ZIP is built last, once, from the finished code.** `kivora-build/`
   is kept empty in between: a stale ZIP beside a current one is how the wrong
   file gets uploaded (an old `kivora-theme-1.0.0.zip` sat there for four days).
   Build it with `php bin/package.php` when the work is done, not as you go.
+  `tests/theme-check-plugin.php` refuses to run until the ZIP for the current
+  version exists.
 
 ---
 

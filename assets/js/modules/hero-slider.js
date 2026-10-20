@@ -150,6 +150,8 @@ export function initHeroSlider() {
 		}
 
 		let timer = null;
+		let playing = true;
+
 		const stop = () => {
 			if ( timer ) {
 				window.clearInterval( timer );
@@ -157,13 +159,39 @@ export function initHeroSlider() {
 			}
 		};
 		const start = () => {
-			if ( timer || document.hidden ) {
+			if ( ! playing || timer || document.hidden ) {
 				return;
 			}
 			timer = window.setInterval( () => {
 				goTo( track, slides, currentIndex( track, slides ) + 1, true );
 			}, AUTOPLAY_MS );
 		};
+
+		/*
+		 * Anything that moves on its own for more than five seconds has to be
+		 * stoppable, so the slider has a control that stops it for good rather
+		 * than only while the pointer or focus happens to be inside.
+		 */
+		const pause = document.createElement( 'button' );
+		pause.type = 'button';
+		pause.className = 'kivora-hero-slider__pause';
+		pause.setAttribute( 'aria-label', config.pauseLabel );
+		pause.textContent = config.pause;
+
+		pause.addEventListener( 'click', () => {
+			playing = ! playing;
+
+			if ( playing ) {
+				start();
+			} else {
+				stop();
+			}
+
+			pause.textContent = playing ? config.pause : config.play;
+			pause.setAttribute( 'aria-label', playing ? config.pauseLabel : config.playLabel );
+		} );
+
+		slider.appendChild( pause );
 
 		slider.addEventListener( 'pointerenter', stop );
 		slider.addEventListener( 'pointerleave', start );

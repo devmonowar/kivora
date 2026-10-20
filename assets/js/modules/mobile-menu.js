@@ -16,10 +16,38 @@ export function initMobileMenu() {
 
 	let lastFocused = null;
 
+	/**
+	 * Closes every submenu the toggle button opened.
+	 *
+	 * @return {HTMLElement|null} The first toggle that was closed, so the
+	 *                           caller can put focus back on it.
+	 */
+	function closeSubmenus() {
+		const open = nav.querySelectorAll( '.menu-item-has-children[data-kivora-submenu-open="true"]' );
+		let firstToggle = null;
+
+		open.forEach( ( item ) => {
+			item.setAttribute( 'data-kivora-submenu-open', 'false' );
+
+			const submenuToggle = item.querySelector( '.kivora-submenu-toggle' );
+
+			if ( submenuToggle ) {
+				submenuToggle.setAttribute( 'aria-expanded', 'false' );
+
+				if ( ! firstToggle ) {
+					firstToggle = submenuToggle;
+				}
+			}
+		} );
+
+		return firstToggle;
+	}
+
 	function closeMenu() {
 		nav.classList.remove( 'is-open' );
 		toggle.setAttribute( 'aria-expanded', 'false' );
 		document.removeEventListener( 'keydown', onKeydown );
+		closeSubmenus();
 
 		if ( lastFocused ) {
 			lastFocused.focus();
@@ -47,6 +75,26 @@ export function initMobileMenu() {
 
 		trapFocus( nav, event );
 	}
+
+	// Esc closes an open submenu and hands focus back to the button that
+	// opened it. On the wide layout that button is the only way in, and a
+	// submenu left open with no Escape route traps the pointer-and-keyboard
+	// user together. Registered on the nav rather than on the document so it
+	// works whether or not the mobile panel is open, and its
+	// stopPropagation() keeps a first Esc from also closing the panel: the
+	// panel is the second Esc.
+	nav.addEventListener( 'keydown', ( event ) => {
+		if ( event.key !== 'Escape' ) {
+			return;
+		}
+
+		const submenuToggle = closeSubmenus();
+
+		if ( submenuToggle ) {
+			submenuToggle.focus();
+			event.stopPropagation();
+		}
+	} );
 
 	toggle.addEventListener( 'click', () => {
 		if ( nav.classList.contains( 'is-open' ) ) {
@@ -88,13 +136,6 @@ export function initMobileMenu() {
 			return;
 		}
 
-		nav.querySelectorAll( '.menu-item-has-children[data-kivora-submenu-open="true"]' ).forEach( ( item ) => {
-			item.setAttribute( 'data-kivora-submenu-open', 'false' );
-			const submenuToggle = item.querySelector( '.kivora-submenu-toggle' );
-
-			if ( submenuToggle ) {
-				submenuToggle.setAttribute( 'aria-expanded', 'false' );
-			}
-		} );
+		closeSubmenus();
 	} );
 }

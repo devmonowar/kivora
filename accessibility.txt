@@ -1,0 +1,101 @@
+=== Accessibility Statement ===
+
+Kivora was built with accessibility as a design constraint rather than a later
+pass. Every template, pattern, and control that ships with the theme was written
+to be operable by keyboard alone, named for assistive technology, and readable
+at any zoom level, and the theme's checks treat accessibility regressions as
+build failures. The theme aims at the WordPress accessibility-ready guidelines
+and at WCAG 2.2 level AA.
+
+== Quick Information ==
+
+Accessibility audit completed: Yes
+Most recent audit date: 2026-10-20
+Tested to standard and conformance level: WCAG 2.2 AA (partially supports)
+Audited by: kstmonowar (self-assessment)
+
+== Testing Tools and Methodology ==
+
+Accessibility is tested continuously as the theme is developed, not only before
+release. Both automated checks and manual keyboard testing are part of the
+development workflow, and the results below are re-run on every change.
+
+Automated testing:
+
+- A scripted accessibility audit (Playwright) across seven page types - home,
+  blog index, single post, page, archive, search results and 404 - checking for
+  exactly one main landmark, a banner and a contentinfo region, a single h1 with
+  no skipped heading levels, accessible names on every link, button and control,
+  labels for every form field, an alt attribute on every image, no positive
+  tabindex, a visible skip link as the first focusable element, and no console
+  errors.
+- A keyboard-only suite covering the skip link, the search modal (focus moves
+  in, focus stays trapped while tabbing, Escape closes it, focus returns to the
+  trigger) and the mobile navigation (toggle announces its state, Escape closes
+  it, focus returns).
+- A colour-contrast script that computes the contrast ratio of every rendered
+  text/background pair for each bundled palette and style variation and fails
+  below WCAG AA (4.5:1 for body text, 3:1 for large text).
+- Rendered-page checks at 1440x900 and 390x844 asserting zero horizontal
+  overflow, and a right-to-left rendering check.
+- Static checks: the official Theme Check plugin and WordPress coding standards
+  (WordPress-Extra) both run with zero errors and zero warnings.
+
+Manual testing:
+
+- Keyboard-only navigation of every template, including menu, submenu and
+  modal focus handling.
+- Browser zoom to 200% and 400%, and text-only zoom, checking that content
+  reflows without horizontal scrolling and without loss of function.
+- Operating-system "reduce motion" enabled, confirming the slider stops
+  auto-advancing and transitions are reduced.
+- Inspection of the accessibility tree and the rendered markup.
+
+Known limitation: the theme has not yet been tested with screen readers by
+people who use them daily. That pass is planned, and reported issues are
+treated as defects.
+
+== Screen Reader Text Class ==
+
+`.kivora-sr-only`
+
+WordPress core emits `.screen-reader-text` in markup the theme does not own
+(comment navigation, core widgets, the password form). Both classes are styled
+with the same rules, so either can be used.
+
+== Accessibility Features ==
+
+- A skip link that is the first focusable element and becomes visible on focus,
+  moving focus into the main content region.
+- One main landmark per page, with a labelled navbar, breadcrumb, share and
+  footer navigation so several navigation regions stay distinguishable.
+- Visible focus indicators on every interactive element, drawn with
+  `:focus-visible` so they appear for keyboard users without cluttering mouse
+  interaction.
+- A search dialog with a correct role, name, focus trap, Escape-to-close and
+  focus restored to the trigger button.
+- A navigation menu that works with mouse, touch and keyboard: submenus open on
+  hover, on focus and through an explicit toggle button that reports its
+  expanded state, and close on Escape.
+- Content revealed on hover also appears on keyboard focus, and stays open while
+  it is being read.
+- Auto-advancing hero sliders honour `prefers-reduced-motion`, pause on hover
+  and on focus, and offer a pause control.
+- Links inside content are underlined, so they are identifiable without colour.
+- Every image the theme outputs carries an alt attribute; decorative images use
+  an empty alt and are hidden from assistive technology.
+- Translation ready and RTL ready, with logical CSS properties throughout.
+- No third-party scripts, tracking or external requests: nothing on the page is
+  loaded from a domain the site owner did not choose.
+
+== Accessibility Help Contact ==
+
+https://wordpress.org/support/theme/kivora/
+
+== Where to Report Issues ==
+
+Please report accessibility issues through the theme's support forum:
+https://wordpress.org/support/theme/kivora/
+
+Issues can also be filed on GitHub:
+https://github.com/devmonowar/kivora/issues

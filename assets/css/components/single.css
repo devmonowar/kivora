@@ -113,6 +113,14 @@
 	color: var(--kivora-color-primary);
 }
 
+/* The visible half of the "opens in a new tab" warning: the share links open
+   away from the page, so the arrow says so before the click. The rest of the
+   warning is screen-reader text beside it. */
+.kivora-share__external {
+	margin-inline-start: 0.25em;
+	font-size: 0.85em;
+}
+
 /* 3. Author bio */
 .kivora-author-bio {
 	display: flex;

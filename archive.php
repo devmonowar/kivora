@@ -13,7 +13,7 @@ get_header();
 ?>
 
 <div class="<?php echo esc_attr( kivora_layout_classes( true ) ); ?>">
-	<main id="kivora-content" class="kivora-layout__main">
+	<main id="kivora-content" class="kivora-layout__main" tabindex="-1">
 		<?php get_template_part( 'template-parts/content/archive-header' ); ?>
 
 		<?php kivora_widget_area( 'before-content' ); ?>

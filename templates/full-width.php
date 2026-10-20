@@ -17,7 +17,7 @@ get_header();
 ?>
 
 <div class="kivora-layout kivora-layout--wide">
-	<main id="kivora-content" class="kivora-layout__main">
+	<main id="kivora-content" class="kivora-layout__main" tabindex="-1">
 		<?php kivora_widget_area( 'before-content' ); ?>
 
 		<?php

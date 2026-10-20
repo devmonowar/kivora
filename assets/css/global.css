@@ -284,9 +284,11 @@ object {
 	padding: 0;
 	margin: -1px;
 	overflow: hidden;
-	clip: rect(0, 0, 0, 0);
+	clip: rect(1px, 1px, 1px, 1px);
+	clip-path: inset(50%);
 	white-space: nowrap;
 	border: 0;
+	word-wrap: normal !important;
 }
 
 /* Core's own skip links and "skip to comment" links use this class and must
@@ -315,6 +317,16 @@ object {
 
 .kivora-skip-link:focus {
 	top: 0;
+}
+
+/*
+ * The skip link moves focus to <main>, which carries tabindex="-1" so the move
+ * is announced by screen readers. That element is never reached by Tab itself,
+ * so suppressing its ring keeps the whole region from painting an outline
+ * around itself; the skip link that was just used is the visible indicator.
+ */
+#kivora-content:focus {
+	outline: none;
 }
 
 :focus-visible {

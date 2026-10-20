@@ -17,7 +17,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 get_header();
 ?>
 
-<main id="kivora-content" class="kivora-layout--stretched">
+<main id="kivora-content" class="kivora-layout--stretched" tabindex="-1">
 	<?php
 	while ( have_posts() ) :
 		the_post();

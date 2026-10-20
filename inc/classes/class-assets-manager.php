@@ -206,6 +206,16 @@ class Manager {
 					'goTo'   => __( 'Go to slide %d', 'kivora' ),
 					/* translators: 1: current slide number, 2: total slides. */
 					'slideOf' => __( 'Slide %1$d of %2$d', 'kivora' ),
+					/*
+					 * The pause control pairs short visible text with a longer
+					 * accessible name: WCAG requires the accessible name to
+					 * contain the visible label, and a lone "Pause" in a button
+					 * list says nothing about what is being paused.
+					 */
+					'pause'      => __( 'Pause', 'kivora' ),
+					'pauseLabel' => __( 'Pause slideshow', 'kivora' ),
+					'play'       => __( 'Play', 'kivora' ),
+					'playLabel'  => __( 'Play slideshow', 'kivora' ),
 				)
 			),
 			array(
@@ -216,17 +226,24 @@ class Manager {
 	}
 
 	/**
-	 * Whether the current view contains the hero slider pattern.
+	 * Whether the current view contains the hero slider.
 	 *
 	 * Singular views and the static front/posts pages carry it in their own
 	 * post content; anywhere else the config stays unprinted.
+	 *
+	 * The marker is the wrapper class, not the pattern slug. The pattern is
+	 * built from core groups, so what it leaves in post_content is
+	 * `kivora-hero-slider`; `kivora/hero-slider` only ever exists in the
+	 * pattern registry. Matching the slug here meant the configuration block
+	 * was never printed, so the script bailed out and the slider shipped with
+	 * no arrows, no dots, no autoplay and nothing to pause.
 	 *
 	 * @return bool
 	 */
 	private function has_slider(): bool {
 		if ( is_singular() ) {
 			$post = get_post();
-			return $post instanceof \WP_Post && str_contains( $post->post_content, 'kivora/hero-slider' );
+			return $post instanceof \WP_Post && str_contains( $post->post_content, 'kivora-hero-slider' );
 		}
 
 		if ( is_front_page() || ( is_home() && ! is_front_page() ) ) {
@@ -234,7 +251,7 @@ class Manager {
 
 			if ( $id > 0 ) {
 				$content = get_post_field( 'post_content', $id );
-				return is_string( $content ) && str_contains( $content, 'kivora/hero-slider' );
+				return is_string( $content ) && str_contains( $content, 'kivora-hero-slider' );
 			}
 		}
 

@@ -2,6 +2,41 @@
 
 All notable changes to Kivora are documented in this file.
 
+## [1.0.2] - Unreleased
+
+### Added
+
+- `accessibility.txt`, the accessibility statement the guidelines now require,
+  covering what was tested, how, to what standard, and where to report a
+  problem.
+- A pause control on the hero slider. Autoplay stops while the pointer or
+  keyboard focus is inside it and never starts when reduced-motion is
+  requested; the new control lets a reader stop it for good, with a visible
+  label and a longer accessible name.
+
+### Fixed
+
+- The hero slider now gets its controls. The configuration block the script
+  reads was gated on the pattern slug appearing in post content, which never
+  happens — a pattern built from core groups only leaves its class name — so
+  the script returned early and the pattern shipped as a bare scrolling track
+  with no arrows, no dots and no autoplay.
+- `accessibility.txt` names the audit that was actually run and says plainly
+  that the screen-reader pass has not happened yet, instead of implying a
+  conformance level nothing has verified.
+- The skip link now moves keyboard focus into the main content region: `<main>`
+  carries `tabindex="-1"` on every template, so activating the link is
+  announced instead of only scrolling.
+- Share links announce that they open in a new tab. Each one keeps its
+  visible arrow and gains screen-reader text, and the arrow itself now has a
+  style rule rather than decorative markup nobody could see.
+- Escape closes an open submenu and returns focus to the button that opened
+  it. Previously Escape only worked inside the mobile panel, so on the wide
+  layout a keyboard-opened submenu had no way out.
+- `.screen-reader-text` and `.kivora-sr-only` add `clip-path` and
+  `word-wrap: normal` alongside the legacy `clip` property, so the hidden text
+  stays hidden in browsers that have dropped `clip`.
+
 ## [1.0.1] - Unreleased
 
 ### Fixed
@@ -9,6 +44,10 @@ All notable changes to Kivora are documented in this file.
 - The demo URL rewrite no longer doubles the address when the importing
   site's URL starts with the demo's build URL (the trailing slash is part
   of the match now).
+- Breadcrumb trails skip an empty crumb instead of printing the current
+  page's title twice: an untitled post or page no longer adds a blank
+  segment, and the ancestor chain is left out where it would repeat the
+  current title.
 
 ## [1.0.0] - Unreleased
 

@@ -34,6 +34,18 @@ if ( ! $kivora_share_links ) {
 					target="_blank"
 				>
 					<?php echo esc_html( $kivora_link['label'] ); ?>
+					<?php
+					/*
+					 * These links leave the site in a new tab. The guidelines
+					 * require the change of behaviour to be announced to both
+					 * sighted and assistive-technology users: the arrow is the
+					 * visible warning, and the screen-reader text spells it out
+					 * so the accessible name reads
+					 * "Twitter (opens in a new tab)".
+					 */
+					?>
+					<span class="kivora-share__external" aria-hidden="true">&#8599;</span>
+					<span class="kivora-sr-only"><?php esc_html_e( '(opens in a new tab)', 'kivora' ); ?></span>
 				</a>
 			</li>
 		<?php endforeach; ?>
