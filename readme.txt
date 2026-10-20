@@ -62,7 +62,7 @@ Appearance > Widgets. The theme registers a Main Sidebar, four footer columns, a
 
 == Copyright ==
 
-Kivora WordPress Theme, Copyright 2026 Kivora Team.
+Kivora WordPress Theme, Copyright 2026 Monowar Hossain.
 Kivora is distributed under the terms of the GNU GPL v2 (or later).
 
 This program is free software; you can redistribute it and/or modify
@@ -79,7 +79,7 @@ Kivora bundles the following resources:
 
 placeholder.svg
 Source: bundled with the theme, assets/images/placeholder.svg
-Created for this theme by the Kivora Team.
+Created for this theme by Monowar Hossain.
 License: GPLv2 or later
 
 hero-slide-office.jpg ("Home Office" by Matt Bango, https://stocksnap.io/photo/home-office-YODJNTOBN9),
