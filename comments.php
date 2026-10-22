@@ -41,7 +41,16 @@ if ( post_password_required() ) {
 	<?php endif; ?>
 
 	<?php if ( comments_open() ) : ?>
-		<?php comment_form(); ?>
+		<?php
+		// Core opens the form with an h3, which follows the page's h1
+		// directly on pages and on posts that have no comments yet.
+		comment_form(
+			array(
+				'title_reply_before' => '<h2 id="reply-title" class="comment-reply-title">',
+				'title_reply_after'  => '</h2>',
+			)
+		);
+		?>
 	<?php elseif ( get_comments_number() ) : ?>
 		<p class="kivora-comments__closed"><?php esc_html_e( 'Comments are closed.', 'kivora' ); ?></p>
 	<?php endif; ?>

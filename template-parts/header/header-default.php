@@ -16,6 +16,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<?php kivora_site_logo_or_name(); ?>
 </div>
 
+<?php
+/*
+	Without a Primary menu assigned there is nothing to navigate: rendering
+	the nav anyway left an empty landmark and a "Toggle menu" button that
+	opened a panel holding only its own close button.
+*/
+$kivora_has_primary = has_nav_menu( 'primary' );
+?>
+<?php if ( $kivora_has_primary ) : ?>
 <nav id="kivora-primary-menu" class="kivora-primary-nav" aria-label="<?php esc_attr_e( 'Primary', 'kivora' ); ?>">
 	<?php
 	/*
@@ -37,10 +46,12 @@ if ( ! defined( 'ABSPATH' ) ) {
 	);
 	?>
 </nav>
+<?php endif; ?>
 
 <div class="kivora-header-actions">
 	<?php get_template_part( 'template-parts/header/search-trigger' ); ?>
 
+	<?php if ( $kivora_has_primary ) : ?>
 	<button
 		type="button"
 		class="kivora-menu-toggle"
@@ -54,6 +65,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 			<line x1="2" y1="15" x2="18" y2="15" stroke="currentColor" stroke-width="2" stroke-linecap="round"/>
 		</svg>
 	</button>
+	<?php endif; ?>
 </div>
 
 <?php get_template_part( 'template-parts/header/search-modal' ); ?>

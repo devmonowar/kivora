@@ -33,7 +33,7 @@ export function initLiveSearch() {
 		return;
 	}
 
-	const { endpoint, noResults, oneResult, results: resultsLabel } = config;
+	const { endpoint, noResults, counts = {} } = config;
 	let debounceTimer = null;
 	let activeController = null;
 
@@ -43,6 +43,9 @@ export function initLiveSearch() {
 		clearTimeout( debounceTimer );
 
 		if ( query.length < MIN_QUERY_LENGTH ) {
+			// Cancel a request still in flight too, or its results and
+			// count would land under a field that has been cleared.
+			activeController?.abort();
 			renderResults( [], '' );
 			return;
 		}
@@ -79,10 +82,8 @@ export function initLiveSearch() {
 			statusEl.textContent = '';
 		} else if ( ! results.length ) {
 			statusEl.textContent = noResults;
-		} else if ( 1 === results.length ) {
-			statusEl.textContent = oneResult;
 		} else {
-			statusEl.textContent = resultsLabel.replace( '%d', results.length );
+			statusEl.textContent = counts[ results.length ] || String( results.length );
 		}
 
 		if ( ! results.length ) {

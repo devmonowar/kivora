@@ -64,7 +64,9 @@
 	height: 3rem;
 	border: 2px solid var(--wp--preset--color--background);
 	border-radius: 50%;
-	background: rgb(26 26 26 / 0.45);
+	/* 70%, not 45%: over the lightest part of a photo white text on the
+	   lighter shell measured 2.8:1 to 3.8:1; this clears 4.5:1 on white. */
+	background: rgb(26 26 26 / 0.7);
 	color: var(--wp--preset--color--background);
 	font-size: 1.5rem;
 	line-height: 1;
@@ -82,11 +84,11 @@
 }
 
 .kivora-hero-slider__prev {
-	left: var(--wp--preset--spacing--md);
+	inset-inline-start: var(--wp--preset--spacing--md);
 }
 
 .kivora-hero-slider__next {
-	right: var(--wp--preset--spacing--md);
+	inset-inline-end: var(--wp--preset--spacing--md);
 }
 
 .kivora-hero-slider__dots {
@@ -154,12 +156,14 @@
  */
 .kivora-hero-slider__pause {
 	position: absolute;
-	right: var(--wp--preset--spacing--md);
+	inset-inline-end: var(--wp--preset--spacing--md);
 	bottom: var(--wp--preset--spacing--md);
 	padding: 0.5em 0.875em;
 	border: 2px solid var(--wp--preset--color--background);
 	border-radius: 999px;
-	background: rgb(26 26 26 / 0.45);
+	/* 70%, not 45%: over the lightest part of a photo white text on the
+	   lighter shell measured 2.8:1 to 3.8:1; this clears 4.5:1 on white. */
+	background: rgb(26 26 26 / 0.7);
 	color: var(--wp--preset--color--background);
 	font: inherit;
 	font-size: 0.8125rem;
@@ -184,10 +188,10 @@
 	}
 
 	.kivora-hero-slider__prev {
-		left: var(--wp--preset--spacing--xs);
+		inset-inline-start: var(--wp--preset--spacing--xs);
 	}
 
 	.kivora-hero-slider__next {
-		right: var(--wp--preset--spacing--xs);
+		inset-inline-end: var(--wp--preset--spacing--xs);
 	}
 }

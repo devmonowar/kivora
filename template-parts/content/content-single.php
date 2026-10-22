@@ -22,7 +22,15 @@ $kivora_show_meta = (bool) \Kivora\Theme_Settings::get( 'blog_show_meta' );
 	<?php kivora_breadcrumbs(); ?>
 
 	<header class="kivora-entry__header">
-		<?php kivora_entry_title( '<h1 class="kivora-entry__title">', '</h1>' ); ?>
+		<?php
+		// A hero pattern inserted into a post brings its own h1; the title
+		// then keeps the h1's look without its level, as on pages.
+		if ( kivora_content_has_h1( (string) get_post_field( 'post_content', get_the_ID() ) ) ) {
+			kivora_entry_title( '<p class="kivora-entry__title kivora-entry__title--plain">', '</p>' );
+		} else {
+			kivora_entry_title( '<h1 class="kivora-entry__title">', '</h1>' );
+		}
+		?>
 
 		<?php if ( $kivora_show_meta ) : ?>
 			<div class="kivora-entry__meta">
@@ -55,7 +63,7 @@ $kivora_show_meta = (bool) \Kivora\Theme_Settings::get( 'blog_show_meta' );
 
 		wp_link_pages(
 			array(
-				'before' => '<nav class="kivora-entry__pagination" aria-label="' . esc_attr__( 'Page', 'kivora' ) . '"><span>' . esc_html__( 'Pages:', 'kivora' ) . '</span>',
+				'before' => '<nav class="kivora-entry__pagination" aria-label="' . esc_attr__( 'Post pages', 'kivora' ) . '"><span>' . esc_html__( 'Pages:', 'kivora' ) . '</span>',
 				'after'  => '</nav>',
 			)
 		);

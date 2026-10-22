@@ -63,11 +63,18 @@ export function initMobileMenu() {
 	// left where it is rather than sent to a control that no longer shows.
 	const mobileQuery = window.matchMedia( '(max-width: 782px)' );
 
-	mobileQuery.addEventListener( 'change', ( event ) => {
+	const onBreakpoint = ( event ) => {
 		if ( ! event.matches && nav.classList.contains( 'is-open' ) ) {
 			closeMenu( false );
 		}
-	} );
+	};
+
+	// Safari before 14 only has the older addListener() on MediaQueryList.
+	if ( mobileQuery.addEventListener ) {
+		mobileQuery.addEventListener( 'change', onBreakpoint );
+	} else {
+		mobileQuery.addListener( onBreakpoint );
+	}
 
 	function openMenu() {
 		lastFocused = document.activeElement;
@@ -178,6 +185,27 @@ export function initMobileMenu() {
 
 		submenuToggle.setAttribute( 'aria-expanded', isOpen ? 'false' : 'true' );
 		parentItem.setAttribute( 'data-kivora-submenu-open', isOpen ? 'false' : 'true' );
+	} );
+
+	// Tabbing out of the navigation closes any submenu a toggle opened:
+	// left open, a dropdown covered whatever took focus next, and Escape
+	// no longer reached it once focus had left the nav. Inside the mobile
+	// panel focus cannot leave, so this only acts on the wide layout.
+	//
+	// Only a move to another element counts. A tap or click on a blank part
+	// of an open dropdown sends focus to nothing (relatedTarget is null),
+	// and closing then shut the submenu under a touch user's finger; a click
+	// that really lands outside the nav is handled by the listener below.
+	nav.addEventListener( 'focusout', ( event ) => {
+		if (
+			nav.classList.contains( 'is-open' ) ||
+			! event.relatedTarget ||
+			nav.contains( event.relatedTarget )
+		) {
+			return;
+		}
+
+		closeSubmenus();
 	} );
 
 	// A toggle-opened submenu stays open until its toggle is pressed again —

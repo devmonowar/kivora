@@ -105,9 +105,22 @@ html:has(.kivora-site-header--sticky) {
  * invisible, so it keeps the normal foreground colors and the content below
  * reserves its height instead (global.css §3).
  */
-.kivora-header-over-hero .kivora-site-header--transparent .kivora-site-title a,
-.kivora-header-over-hero .kivora-site-header--transparent .kivora-primary-nav__list a {
+.kivora-header-over-hero .kivora-site-header--transparent .kivora-site-title a {
 	color: var(--kivora-color-background);
+}
+
+/*
+ * Only the top-level items sit on the hero, and only on the wide layout.
+ * Dropdowns and the mobile panel paint their own background-coloured
+ * surface, so flipping every link there left background text on background
+ * (1:1). The submenu chevron flips with its link: left dark, it measured
+ * 1.25:1 to 2.27:1 against the hero.
+ */
+@media (min-width: 783px) {
+	.kivora-header-over-hero .kivora-site-header--transparent .kivora-primary-nav__list > li > a,
+	.kivora-header-over-hero .kivora-site-header--transparent .kivora-primary-nav__list > li > .kivora-submenu-toggle {
+		color: var(--kivora-color-background);
+	}
 }
 
 .kivora-header-over-hero .kivora-site-header--transparent .kivora-search-trigger__icon,
@@ -122,7 +135,8 @@ html:has(.kivora-site-header--sticky) {
 }
 
 .kivora-site-header--transparent.kivora-site-header--sticky.is-sticky .kivora-site-title a,
-.kivora-site-header--transparent.kivora-site-header--sticky.is-sticky .kivora-primary-nav__list a {
+.kivora-site-header--transparent.kivora-site-header--sticky.is-sticky .kivora-primary-nav__list a,
+.kivora-site-header--transparent.kivora-site-header--sticky.is-sticky .kivora-primary-nav__list .kivora-submenu-toggle {
 	color: var(--kivora-color-foreground);
 }
 
@@ -177,6 +191,7 @@ html:has(.kivora-site-header--sticky) {
 /* Primary nav: horizontal list on desktop */
 .kivora-primary-nav__list {
 	display: flex;
+	flex-wrap: wrap;
 	align-items: center;
 	gap: var(--kivora-spacing-sm);
 	list-style: none;
@@ -192,6 +207,18 @@ html:has(.kivora-site-header--sticky) {
 .kivora-primary-nav__list a:hover,
 .kivora-primary-nav__list .current-menu-item > a {
 	color: var(--kivora-color-primary);
+}
+
+/*
+ * Colour alone marked the current page: primary against the foreground of
+ * the other items is 1.25:1 to 2.27:1, and over a hero or in forced-colors
+ * mode the colour difference is gone entirely. The underline survives both.
+ */
+.kivora-primary-nav__list .current-menu-item > a,
+.kivora-primary-nav__list a[aria-current="page"] {
+	text-decoration: underline;
+	text-decoration-thickness: 2px;
+	text-underline-offset: 0.3em;
 }
 
 /*
@@ -303,6 +330,15 @@ body.kivora-header-layout-stacked {
 	.kivora-primary-nav__list li:hover:not([data-kivora-hover-dismissed="true"]) > ul {
 		display: block;
 	}
+}
+
+/*
+ * Without script the toggle buttons do nothing, so the keyboard reaches a
+ * submenu by focus instead. Scoped to .no-js because with script the toggle
+ * owns the state (see the note above on why :focus-within is not used then).
+ */
+.no-js .kivora-primary-nav__list li:focus-within > ul {
+	display: block;
 }
 
 .kivora-primary-nav__list li[data-kivora-submenu-open="true"] > ul {
@@ -471,6 +507,15 @@ body.kivora-header-layout-stacked {
 	justify-content: center;
 	padding-top: var(--kivora-spacing-xl);
 	background: rgb(0 0 0 / 60%);
+
+	/*
+	 * The page behind is scroll-locked while the dialog is open, so the
+	 * dialog scrolls itself: at 400% zoom or on a landscape phone the
+	 * results ran past the bottom of the viewport with no way to reach them.
+	 */
+	overflow-y: auto;
+	overscroll-behavior: contain;
+	padding-bottom: var(--kivora-spacing-md);
 }
 
 .kivora-search-modal[hidden] {
@@ -488,6 +533,10 @@ body.kivora-header-layout-stacked {
 	width: min(32rem, 90vw);
 	padding: var(--kivora-spacing-md);
 	background: var(--kivora-color-background);
+
+	/* Transparent until forced-colors mode draws it: then the panel keeps an
+	   edge against the backdrop. */
+	border: 1px solid transparent;
 }
 
 /*
@@ -518,6 +567,9 @@ body.kivora-header-layout-stacked {
 	padding: 0;
 	max-height: 60vh;
 	overflow-y: auto;
+
+	/* Room for the focus ring, which the scroll container would clip. */
+	padding-inline: 0.25rem;
 }
 
 .kivora-search-modal__result {
@@ -564,7 +616,10 @@ body.kivora-header-layout-stacked {
 		padding-block: 0;
 	}
 
-	.kivora-menu-toggle {
+	/* Only with the theme's script does the toggle do anything; without it
+	   (or when main.js failed and the page fell back to no-js) the menu
+	   shows as a plain list and a dead button would only mislead. */
+	.js .kivora-menu-toggle {
 		display: inline-flex;
 	}
 

@@ -109,10 +109,14 @@ class Manager {
 	 */
 	public static function render_pagination(): void {
 		if ( 'simple' === self::get_pagination_type() ) {
+			// Core's prev_text is the link to the next page of the archive,
+			// which holds the older posts; next_text leads back to the newer.
+			// The labels were the other way round, so each link named the
+			// page the other one went to.
 			the_posts_navigation(
 				array(
-					'prev_text' => __( 'Newer posts', 'kivora' ),
-					'next_text' => __( 'Older posts', 'kivora' ),
+					'prev_text' => __( 'Older posts', 'kivora' ),
+					'next_text' => __( 'Newer posts', 'kivora' ),
 				)
 			);
 

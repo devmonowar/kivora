@@ -77,7 +77,7 @@ $kivora_compare_rows = array(
 			<?php
 			foreach ( $kivora_row['marks'] as $kivora_mark ) :
 				?>
-	<td><?php echo $kivora_mark ? esc_html_x( 'Included', 'Sample comparison mark', 'kivora' ) : '&mdash;'; ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody></table></figure>
+	<td><?php echo $kivora_mark ? esc_html_x( 'Included', 'Sample comparison mark', 'kivora' ) : esc_html_x( 'Not included', 'Sample comparison mark', 'kivora' ); ?></td><?php endforeach; ?></tr><?php endforeach; ?></tbody></table></figure>
 	<!-- /wp:table -->
 
 	<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|lg"}}}} -->

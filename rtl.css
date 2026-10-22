@@ -52,3 +52,24 @@ Description: Right-to-left overrides.
 	right: 50%;
 	transform: translateX(50%);
 }
+
+/*
+ * The slider arrows sit on logical edges, so in RTL "previous" is on the
+ * right, where the slides come from. Their chevrons are text glyphs and do
+ * not turn round on their own.
+ */
+.kivora-hero-slider__prev,
+.kivora-hero-slider__next {
+	transform: translateY(-50%) scaleX(-1);
+}
+
+/*
+ * theme.json can only give the quote a physical left border and padding;
+ * move both to the reading-start side.
+ */
+.wp-block-quote {
+	border-left: 0;
+	border-right: 4px solid var(--wp--preset--color--secondary);
+	padding-left: 0;
+	padding-right: var(--wp--preset--spacing--md);
+}

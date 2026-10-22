@@ -36,10 +36,21 @@ class Manager {
 	 * review flags literal <script> tags in template files for exactly that
 	 * reason. It must stay inline and un-deferred — the class has to be correct
 	 * before the first paint, so an external file would flash the no-js state.
+	 *
+	 * Having JavaScript is not the same as having the theme's script: if
+	 * main.js or one of its modules fails to load or parse, the module graph
+	 * never runs, and the .js styles would keep the mobile menu hidden behind
+	 * a toggle that does nothing. Module scripts run before the load event,
+	 * so if main.js has not marked the page by then, the page falls back to
+	 * the no-js styles, where the menu is a plain, reachable list.
 	 */
 	public function print_js_detection(): void {
 		wp_print_inline_script_tag(
 			"document.documentElement.classList.replace( 'no-js', 'js' );"
+			. "window.addEventListener( 'load', function () {"
+			. ' var root = document.documentElement;'
+			. " if ( ! root.classList.contains( 'kivora-js-ready' ) ) { root.classList.replace( 'js', 'no-js' ); }"
+			. ' } );'
 		);
 	}
 
@@ -200,6 +211,10 @@ class Manager {
 			wp_json_encode(
 				array(
 					'region'     => __( 'Featured', 'kivora' ),
+					// aria-roledescription values are read aloud, so they are
+					// translated like any other label.
+					'carousel'   => _x( 'carousel', 'aria-roledescription of the hero slider', 'kivora' ),
+					'slide'      => _x( 'slide', 'aria-roledescription of one hero slide', 'kivora' ),
 					'prev'       => __( 'Previous slide', 'kivora' ),
 					'next'       => __( 'Next slide', 'kivora' ),
 					/* translators: %d: slide number. */

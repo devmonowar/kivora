@@ -26,7 +26,7 @@ $kivora_awards = array(
 		'note'  => _x( 'Finalist, professional services 2025', 'Sample award note', 'kivora' ),
 	),
 	array(
-		'mark'  => _x( '5★', 'Sample award badge mark', 'kivora' ),
+		'mark'  => _x( '5/5', 'Sample award badge mark', 'kivora' ),
 		'title' => _x( 'Rated five stars', 'Sample award title', 'kivora' ),
 		'note'  => _x( 'Across forty verified client reviews', 'Sample award note', 'kivora' ),
 	),

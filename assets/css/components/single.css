@@ -82,6 +82,34 @@
 	margin-block-start: var(--kivora-spacing-md);
 }
 
+/*
+ * wp_link_pages() prints bare page numbers: about 10px wide, 8px apart, so
+ * their 24px target circles overlapped (WCAG 2.5.8). Sized like the archive
+ * pagination instead. The current page is a plain span and keeps the frame
+ * so the row stays even.
+ */
+.kivora-entry__pagination > a,
+.kivora-entry__pagination > .post-page-numbers {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	min-inline-size: 2.5rem;
+	min-block-size: 2.5rem;
+	padding-inline: var(--kivora-spacing-xs);
+	border: var(--kivora-border-width) solid color-mix(in srgb, var(--kivora-color-border-muted) 40%, transparent);
+	border-radius: var(--kivora-radius-sm);
+}
+
+.kivora-entry__pagination > .current {
+	background: var(--kivora-color-primary);
+	border-color: var(--kivora-color-primary);
+	color: var(--kivora-color-background);
+}
+
+.kivora-entry__pagination > span:first-child {
+	align-self: center;
+}
+
 /* 2. Share links */
 .kivora-share {
 	display: flex;

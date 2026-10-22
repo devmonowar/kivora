@@ -125,14 +125,26 @@ class Manager {
 			return;
 		}
 
+		// One ready-made status string per possible count: the route never
+		// returns more than MAX_RESULTS, and _n() here gets every language
+		// its own plural form, which a single "%d results" string in script
+		// could not.
+		$counts = array();
+
+		for ( $count = 1; $count <= self::MAX_RESULTS; $count++ ) {
+			$counts[ $count ] = sprintf(
+				/* translators: %s: number of search results. */
+				_n( '%s result found', '%s results found', $count, 'kivora' ),
+				number_format_i18n( $count )
+			);
+		}
+
 		wp_print_inline_script_tag(
 			wp_json_encode(
 				array(
 					'endpoint'  => esc_url_raw( rest_url( 'kivora/v1/search' ) ),
 					'noResults' => __( 'No results found', 'kivora' ),
-					'oneResult' => __( '1 result found', 'kivora' ),
-					/* translators: %d: number of search results. */
-					'results'   => __( '%d results found', 'kivora' ),
+					'counts'    => $counts,
 				)
 			),
 			array(

@@ -36,12 +36,18 @@
 	margin-inline-end: var(--kivora-spacing-xs);
 }
 
+/*
+ * Crumb links keep their underline: against the current item and the muted
+ * separators their colour difference is 1.24:1 to 2.38:1, too little to mark
+ * them as links on its own (WCAG 1.4.1). Hover removes it, as in content.
+ */
 .kivora-breadcrumbs a {
-	text-decoration: none;
+	text-decoration: underline;
+	text-underline-offset: 0.15em;
 }
 
 .kivora-breadcrumbs a:hover {
-	text-decoration: underline;
+	text-decoration: none;
 }
 
 .kivora-breadcrumbs [aria-current="page"] {
@@ -55,6 +61,14 @@
 
 .kivora-entry__title {
 	margin-block: 0 var(--kivora-spacing-xs);
+}
+
+/* A title printed as a paragraph because the content owns the page's h1
+   (content-page.php, content-single.php): same look, no heading level. */
+.kivora-entry__title--plain {
+	font-size: var(--kivora-font-size-h1);
+	font-weight: 700;
+	line-height: 1.2;
 }
 
 .kivora-entry__meta {
@@ -427,7 +441,9 @@
 	font-weight: 600;
 	color: var(--kivora-color-background);
 	background: var(--kivora-color-primary);
-	border: 0;
+
+	/* Transparent, not none: forced-colors mode draws it as the button edge. */
+	border: 1px solid transparent;
 	border-radius: var(--kivora-radius-sm);
 	cursor: pointer;
 	transition: background var(--kivora-transition-base);
@@ -440,4 +456,33 @@
 /* 6. Not-found / empty states */
 .kivora-entry--none {
 	padding-block: var(--kivora-spacing-xl);
+}
+
+/*
+ * Placeholder text: browsers default to a faded foreground (Firefox at 54%
+ * opacity), which fell under 4.5:1 in seven of the eight palettes. The
+ * muted colour is the token built to clear 4.5:1 on every background.
+ */
+::placeholder {
+	color: var(--kivora-color-border-muted);
+	opacity: 1;
+}
+
+/*
+ * Windows High Contrast replaces author colours, which flattened the current
+ * page number and the tag chips into their neighbours: give them system
+ * colours and an edge that survive the override.
+ */
+@media (forced-colors: active) {
+	.pagination .page-numbers.current,
+	.kivora-entry__pagination > .current {
+		background: Highlight;
+		border-color: Highlight;
+		color: HighlightText;
+		forced-color-adjust: none;
+	}
+
+	.kivora-entry__tags a {
+		border: 1px solid LinkText;
+	}
 }

@@ -108,6 +108,15 @@
 	color: var(--kivora-color-foreground);
 }
 
+/*
+ * The resting drop shadow above has the same specificity as the global
+ * :focus-visible ring and loads later, so it replaced the ring's dark outer
+ * band. Put the band back, keeping the shadow underneath it.
+ */
+.kivora-back-to-top:focus-visible {
+	box-shadow: 0 0 0 4px var(--kivora-color-foreground), 0 2px 8px rgb(0 0 0 / 20%);
+}
+
 .kivora-back-to-top[hidden] {
 	display: none;
 }

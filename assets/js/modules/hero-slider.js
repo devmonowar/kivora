@@ -59,7 +59,8 @@ export function initHeroSlider() {
 		return;
 	}
 
-	const reducedMotion = window.matchMedia( '(prefers-reduced-motion: reduce)' ).matches;
+	const motionQuery = window.matchMedia( '(prefers-reduced-motion: reduce)' );
+	const reducedMotion = motionQuery.matches;
 
 	document.querySelectorAll( '.kivora-hero-slider' ).forEach( ( slider ) => {
 		const track = slider.querySelector( ':scope > .kivora-hero-slider__track' );
@@ -70,12 +71,12 @@ export function initHeroSlider() {
 		}
 
 		slider.setAttribute( 'role', 'region' );
-		slider.setAttribute( 'aria-roledescription', 'carousel' );
+		slider.setAttribute( 'aria-roledescription', config.carousel || 'carousel' );
 		slider.setAttribute( 'aria-label', config.region );
 
 		slides.forEach( ( slide, index ) => {
 			slide.setAttribute( 'role', 'group' );
-			slide.setAttribute( 'aria-roledescription', 'slide' );
+			slide.setAttribute( 'aria-roledescription', config.slide || 'slide' );
 			slide.setAttribute( 'aria-label', format( config.slideOf, index + 1, slides.length ) );
 		} );
 
@@ -152,14 +153,28 @@ export function initHeroSlider() {
 		let timer = null;
 		let playing = true;
 
+		/*
+		 * Hover and focus pause the slider independently: resuming when the
+		 * pointer left, while keyboard focus was still on a slide, scrolled
+		 * the focused slide out of view (and the reverse on focusout).
+		 */
+		let hovered = false;
+		let focused = false;
+
 		const stop = () => {
 			if ( timer ) {
 				window.clearInterval( timer );
 				timer = null;
 			}
 		};
-		const start = () => {
-			if ( ! playing || timer || document.hidden ) {
+		// `force` is the Play button: an explicit request to move, even with
+		// focus on that very button inside the slider.
+		const start = ( force = false ) => {
+			if ( ! playing || timer || document.hidden || motionQuery.matches ) {
+				return;
+			}
+
+			if ( ! force && ( hovered || focused ) ) {
 				return;
 			}
 			timer = window.setInterval( () => {
@@ -182,7 +197,7 @@ export function initHeroSlider() {
 			playing = ! playing;
 
 			if ( playing ) {
-				start();
+				start( true );
 			} else {
 				stop();
 			}
@@ -198,10 +213,40 @@ export function initHeroSlider() {
 		 */
 		slider.prepend( pause );
 
-		slider.addEventListener( 'pointerenter', stop );
-		slider.addEventListener( 'pointerleave', start );
-		slider.addEventListener( 'focusin', stop );
-		slider.addEventListener( 'focusout', start );
+		slider.addEventListener( 'pointerenter', () => {
+			hovered = true;
+			stop();
+		} );
+		slider.addEventListener( 'pointerleave', () => {
+			hovered = false;
+			start();
+		} );
+		slider.addEventListener( 'focusin', () => {
+			focused = true;
+			stop();
+		} );
+		slider.addEventListener( 'focusout', ( event ) => {
+			if ( slider.contains( event.relatedTarget ) ) {
+				return;
+			}
+
+			focused = false;
+			start();
+		} );
+
+		// Turning on "reduce motion" mid-visit stops the slider for good,
+		// as it would have been stopped had the setting been on at load.
+		const onMotionChange = ( event ) => {
+			if ( event.matches ) {
+				stop();
+			}
+		};
+
+		if ( motionQuery.addEventListener ) {
+			motionQuery.addEventListener( 'change', onMotionChange );
+		} else {
+			motionQuery.addListener( onMotionChange );
+		}
 		document.addEventListener( 'visibilitychange', () => {
 			if ( document.hidden ) {
 				stop();

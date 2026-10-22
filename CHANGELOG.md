@@ -42,7 +42,62 @@ All notable changes to Kivora are documented in this file.
   now, and the author bio carries a label.
 - Pattern buttons had no `href`, so they could not be reached by keyboard.
 - A page that hides its title and has no h1 in its content gets a
-  screen-reader-only h1.
+  screen-reader-only h1. The check follows synced patterns (`core/block`) and
+  registered patterns (`core/pattern`), so a heading kept in one of those no
+  longer earns the page a second h1.
+- The overlay scroll lock also holds `<body>`, and the mobile panel and the
+  search dialog contain their own overscroll, so a touch drag on older iOS
+  Safari does not scroll the page behind them.
+
+- A second audit pass, theme files only:
+  - Over a hero, only the top-level menu links and their submenu chevrons turn
+    background-coloured, and only on the wide layout. Dropdowns and the mobile
+    panel had background text on a background surface (1:1).
+  - Links in Text and paragraph widgets keep their underline; only list links
+    in widgets drop it (WCAG 1.4.1). Breadcrumb links are underlined too.
+  - The current menu item is underlined, not marked by colour alone.
+  - Gold (secondary) eyebrow text on a white surface in the Contact and
+    Guarantee patterns is primary now: secondary on background measured
+    1.23:1 to 2.16:1.
+  - The simple Older/Newer pagination labels pointed the wrong way.
+  - Back to top keeps the dark band of the focus ring (its drop shadow
+    replaced it), and is never hidden while it has focus.
+  - Multi-page post links are 40px targets with an edge, named "Post pages".
+  - A page or post whose content already has an h1 (a hero pattern) prints
+    its visible title as a paragraph styled like the h1, so there is one h1.
+  - Comparison cells say "Not included" instead of a bare em dash; the awards
+    pattern says "5/5" instead of a star glyph.
+  - The comment form heading is an h2, not core's h3.
+  - The email share link no longer claims to open a new tab.
+  - The search dialog scrolls itself when its results outgrow the viewport
+    (400% zoom, landscape phones), and live search clears a pending request
+    when the field is emptied. Result counts use proper plural forms.
+  - Each script feature starts in its own try/catch, so one failure does not
+    leave the mobile menu dead; without script, submenus open on focus.
+  - A submenu opened with its toggle closes when focus leaves the navigation.
+  - The hero slider resumes only when neither the pointer nor focus is inside
+    it, stops if "reduce motion" is turned on mid-visit, translates its
+    carousel/slide role descriptions, darkens its control shells to 70%, and
+    mirrors its arrows in right-to-left languages.
+  - The sticky sidebar sticks below a sticky header instead of under it.
+  - Placeholder text uses the muted colour (4.5:1 in every palette); the
+    current page number, tag chips, submit buttons and search panel keep an
+    edge in Windows High Contrast mode.
+  - The quote border moves to the reading-start side in right-to-left
+    languages.
+  - The announcement bar is a labelled region, Back to top sits inside the
+    footer landmark, Navigation Menu widgets print a labelled `<nav>`, and the
+    menu toggle is not rendered when no Primary menu is assigned.
+  - An untitled post gets its own breadcrumb ("Untitled") instead of marking
+    its category as the current page.
+  - If main.js or one of its modules fails to load, the page falls back to
+    the no-js styles at the load event, so the mobile menu shows as a plain
+    list instead of hiding behind a toggle that does nothing; the toggle is
+    only shown when the script runs.
+  - Back to top hides again as soon as it loses focus near the top of the
+    page, instead of waiting for the next scroll.
+  - Tapping a blank part of an open submenu on a touch screen no longer
+    closes it; only moving focus to another element outside the menu does.
 
 ### Added
 

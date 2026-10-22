@@ -23,6 +23,18 @@
 		top: var(--kivora-spacing-md);
 		max-height: calc(100vh - var(--kivora-spacing-xl));
 		overflow-y: auto;
+
+		/* Room for the focus ring, which the scroll container would clip. */
+		padding-inline: 0.25rem;
+	}
+
+	/*
+	 * Under a sticky header the sidebar has to stick below it: at the plain
+	 * offset its top ~2rem sat behind the header, focused widgets included.
+	 */
+	body:has(.kivora-site-header--sticky) .kivora-sidebar--sticky {
+		top: calc(var(--kivora-header-height) + var(--kivora-spacing-md));
+		max-height: calc(100vh - var(--kivora-header-height) - var(--kivora-spacing-xl));
 	}
 }
 
@@ -114,13 +126,20 @@
 	padding-inline-start: var(--kivora-spacing-sm);
 }
 
-.kivora-widget a {
+/*
+ * Only list links (recent posts, categories, menus, archives) drop the
+ * underline: each one is a whole list item, so it reads as a link by its
+ * position. A link inside a Text or paragraph widget keeps the theme.json
+ * underline — styled like the prose around it, it was identifiable by
+ * nothing at all (WCAG 1.4.1).
+ */
+.kivora-widget li > a {
 	color: var(--kivora-color-foreground);
 	text-decoration: none;
 }
 
-.kivora-widget a:hover,
-.kivora-widget a:focus-visible {
+.kivora-widget li > a:hover,
+.kivora-widget li > a:focus-visible {
 	color: var(--kivora-color-primary);
 	text-decoration: underline;
 }

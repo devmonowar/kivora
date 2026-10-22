@@ -16,7 +16,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 $kivora_announcement_text = (string) \Kivora\Theme_Settings::get( 'announcement_text' );
 $kivora_announcement_link = (string) \Kivora\Theme_Settings::get( 'announcement_link' );
 ?>
-<div class="kivora-announcement">
+<?php // A named section is a region landmark, so the notice is not stray content outside every landmark. ?>
+<section class="kivora-announcement" aria-label="<?php esc_attr_e( 'Announcement', 'kivora' ); ?>">
 	<p class="kivora-announcement__text">
 		<?php if ( '' !== trim( $kivora_announcement_link ) ) : ?>
 			<a class="kivora-announcement__link" href="<?php echo esc_url( $kivora_announcement_link ); ?>"><?php echo esc_html( $kivora_announcement_text ); ?></a>
@@ -24,4 +25,4 @@ $kivora_announcement_link = (string) \Kivora\Theme_Settings::get( 'announcement_
 			<?php echo esc_html( $kivora_announcement_text ); ?>
 		<?php endif; ?>
 	</p>
-</div>
+</section>

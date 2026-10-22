@@ -146,16 +146,20 @@ if ( ! function_exists( 'kivora_get_breadcrumb_trail' ) ) {
 			// Titles may carry markup ("Title <em>With</em> markup"): the h1
 			// keeps it as formatting, but a trail is navigation, not content
 			// — core strips tags in the same spots (document title, feeds).
-			// An untitled post contributes no crumb rather than a dangling
-			// separator: there is nothing truthful to call it.
+			// An untitled post still gets its crumb, named the way its heading
+			// is (kivora_entry_title()). Without one, the parent or category
+			// before it became the last crumb and was marked as the current
+			// page, with its link removed.
 			$singular_title = wp_strip_all_tags( get_the_title() );
 
-			if ( '' !== trim( $singular_title ) ) {
-				$trail[] = array(
-					'name' => $singular_title,
-					'url'  => '',
-				);
+			if ( '' === trim( $singular_title ) ) {
+				$singular_title = __( 'Untitled', 'kivora' );
 			}
+
+			$trail[] = array(
+				'name' => $singular_title,
+				'url'  => '',
+			);
 		}
 
 		return $trail;
@@ -416,5 +420,55 @@ if ( ! function_exists( 'kivora_entry_categories' ) ) {
 		}
 
 		echo '</span>';
+	}
+}
+
+if ( ! function_exists( 'kivora_content_has_h1' ) ) {
+	/**
+	 * Whether block content carries an h1 of its own.
+	 *
+	 * Used when a page hides its title: the theme adds a screen-reader-only
+	 * h1 only if the content has none. A heading inside a synced pattern
+	 * (core/block) or a registered pattern (core/pattern) is not in the
+	 * page's own post_content, so those references are followed — reading
+	 * only the raw content gave such pages a second h1.
+	 *
+	 * @param string $content Block markup.
+	 * @param int    $depth   Reference depth, capped so a pattern that
+	 *                        includes itself cannot recurse forever.
+	 * @return bool
+	 */
+	function kivora_content_has_h1( string $content, int $depth = 0 ): bool {
+		if ( preg_match( '/<!--\s+wp:heading\s+\{[^}]*"level"\s*:\s*1\b/', $content )
+			|| preg_match( '/<h1[\s>]/i', $content ) ) {
+			return true;
+		}
+
+		if ( $depth >= 3 ) {
+			return false;
+		}
+
+		if ( preg_match_all( '/<!--\s+wp:block\s+\{[^}]*"ref"\s*:\s*(\d+)/', $content, $refs ) ) {
+			foreach ( $refs[1] as $ref ) {
+				if ( 'wp_block' === get_post_type( (int) $ref )
+					&& kivora_content_has_h1( (string) get_post_field( 'post_content', (int) $ref ), $depth + 1 ) ) {
+					return true;
+				}
+			}
+		}
+
+		if ( preg_match_all( '/<!--\s+wp:pattern\s+\{[^}]*"slug"\s*:\s*"([^"]+)"/', $content, $slugs ) ) {
+			$registry = WP_Block_Patterns_Registry::get_instance();
+
+			foreach ( $slugs[1] as $slug ) {
+				$pattern = $registry->get_registered( $slug );
+
+				if ( $pattern && kivora_content_has_h1( (string) $pattern['content'], $depth + 1 ) ) {
+					return true;
+				}
+			}
+		}
+
+		return false;
 	}
 }

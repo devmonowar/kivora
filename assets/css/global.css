@@ -337,8 +337,19 @@ object {
  * Set by assets/js/modules/background-inert.js while the mobile menu or the
  * search dialog is open: the page behind an overlay must not scroll under it.
  */
-.kivora-overlay-open {
+.kivora-overlay-open,
+.kivora-overlay-open body {
 	overflow: hidden;
+}
+
+/*
+ * Older iOS Safari ignores overflow on the root for touch scrolling, and a
+ * drag that reaches the end of the panel chains on to the page. Containing
+ * overscroll on the panels themselves stops that chain on every engine.
+ */
+.kivora-search-modal,
+.kivora-primary-nav {
+	overscroll-behavior: contain;
 }
 
 /*

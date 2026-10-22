@@ -22,7 +22,9 @@ export function initScrollChrome() {
 	const paint = () => {
 		const y = window.scrollY;
 
-		if ( toTop ) {
+		// Never hide the button out from under keyboard focus: scrolling up
+		// with the arrow keys would otherwise drop focus onto <body>.
+		if ( toTop && document.activeElement !== toTop ) {
 			toTop.hidden = y < REVEAL_AFTER_PX;
 		}
 
@@ -60,6 +62,11 @@ export function initScrollChrome() {
 				main.focus( { preventScroll: true } );
 			}
 		} );
+
+		// paint() keeps the button while it has focus; once focus moves on,
+		// apply the scroll position it skipped instead of waiting for the
+		// next scroll event.
+		toTop.addEventListener( 'blur', paint );
 	}
 
 	paint();
