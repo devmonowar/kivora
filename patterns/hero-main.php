@@ -17,8 +17,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <!-- wp:group {"align":"full","style":{"spacing":{"padding":{"top":"var:preset|spacing|huge","bottom":"var:preset|spacing|huge","left":"var:preset|spacing|sm","right":"var:preset|spacing|sm"}}},"layout":{"type":"constrained"}} -->
 <div class="wp-block-group alignfull" style="padding-top:var(--wp--preset--spacing--huge);padding-right:var(--wp--preset--spacing--sm);padding-bottom:var(--wp--preset--spacing--huge);padding-left:var(--wp--preset--spacing--sm)">
-	<!-- wp:heading {"textAlign":"center","level":1} -->
-	<h1 class="wp-block-heading has-text-align-center"><?php echo esc_html_x( 'Build a site that feels effortless', 'Sample hero heading', 'kivora' ); ?></h1>
+	<!-- wp:heading {"textAlign":"center","fontSize":"h1"} -->
+	<h2 class="wp-block-heading has-text-align-center has-h-1-font-size"><?php echo esc_html_x( 'Build a site that feels effortless', 'Sample hero heading', 'kivora' ); ?></h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"align":"center","style":{"spacing":{"margin":{"top":"var:preset|spacing|md"}}}} -->

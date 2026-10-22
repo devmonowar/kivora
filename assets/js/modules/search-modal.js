@@ -24,9 +24,10 @@ export function initSearchModal() {
 		document.removeEventListener( 'keydown', onKeydown );
 		restoreBackground( modal );
 
-		if ( lastFocused ) {
-			lastFocused.focus();
-		}
+		// Back to whatever opened the dialog; failing that, the trigger. Safari
+		// does not focus a tapped button, so lastFocused can be <body>, which
+		// would leave focus inside the dialog that has just been hidden.
+		( lastFocused && lastFocused !== document.body && ! modal.contains( lastFocused ) ? lastFocused : trigger ).focus();
 	}
 
 	function openModal() {

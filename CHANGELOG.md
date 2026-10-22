@@ -98,6 +98,55 @@ All notable changes to Kivora are documented in this file.
     page, instead of waiting for the next scroll.
   - Tapping a blank part of an open submenu on a touch screen no longer
     closes it; only moving focus to another element outside the menu does.
+- Checked against each item of the accessibility-ready guidelines
+  (wpaccessibility.org), as a reviewer would:
+  - Hero patterns (centered, minimal, split, slider) use an h2 at the h1 size.
+    Inserting every pattern into one page, as the review's Block Patterns page
+    does, gave that page five h1s; the page title now owns the only h1.
+  - The hero slider's overlay is 90% (white text cleared only 4.37:1 over a
+    light photo in the Forest palette at 80%), its eyebrow text is white, and
+    slides scrolled out of view are inert, so Tab and screen readers stay on
+    the visible slide.
+  - The extra space above section headings in content skips those hero h2s,
+    so the heroes keep the spacing they had as h1s.
+  - The footer opens with a screen-reader-only "Footer" heading: a section the
+    theme defines that is not a named landmark needs one.
+  - The breadcrumb separator and the submenu chevrons are generated content
+    with empty alternative text, so screen readers no longer read the glyphs.
+  - Four patterns no longer show "This block contains unexpected or invalid
+    content" in the editor, checked with the editor's own block parser (all 29
+    patterns now validate): the About media-text block lost a padding style the
+    block cannot store, the comparison table declares its auto layout and drops
+    the colour classes table cells cannot carry (its intro no longer mentions
+    ticks and dashes), and the outline buttons in Contact and the hero slider
+    lose a stray `has-background` class, which also makes them the transparent
+    outline they were meant to be.
+- A combined sweep on a site set up the way a reviewer sets one up (a
+  three-level menu, announcement bar, sticky header and sidebar, live search,
+  a transparent header over a hero, a markup post with page breaks and
+  comments, and every pattern on one page): axe-core on fifteen templates at
+  desktop and phone widths, the eight palettes, real keyboard runs through the
+  desktop and mobile menus, right-to-left, text spacing, and the editor's own
+  block validation. It found and fixed:
+  - Tables and code blocks that scroll sideways (a four-column table on a
+    phone) could not be reached by keyboard. While they overflow they are now
+    a focusable group named after their caption, or "Scrollable content"
+    (`scrollable-regions.js`, WCAG 2.1.1).
+  - The simple header pattern's navigation block had no links of its own, so
+    core filled it with a page list rendered as a list inside a list. It now
+    carries its sample links.
+  - Closing the mobile menu or the search dialog sends focus back to the
+    button that opened it even when the browser never focused that button
+    (Safari on tap), instead of leaving it inside the hidden panel.
+  - `accessibility.txt` follows the standard format: "Audited by" lists the
+    WordPress.org user only, and the methodology describes this audit.
+
+### Changed
+
+- The readme no longer tells site owners to install One Click Demo Import. The
+  accessibility-ready guidelines ask reviewers to test every plugin a theme
+  recommends; the theme needs none, and the External Services section still
+  discloses the requests made if that plugin is already active.
 
 ### Added
 

@@ -21,8 +21,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<p class="has-border-muted-color has-text-color has-small-font-size" style="letter-spacing:0.08em;text-transform:uppercase"><?php echo esc_html_x( 'Writing &amp; notes', 'Sample eyebrow label', 'kivora' ); ?></p>
 	<!-- /wp:paragraph -->
 
-	<!-- wp:heading {"level":1} -->
-	<h1 class="wp-block-heading"><?php echo esc_html_x( 'Notes on craft, tools, and the work in between', 'Sample hero heading', 'kivora' ); ?></h1>
+	<!-- wp:heading {"fontSize":"h1"} -->
+	<h2 class="wp-block-heading has-h-1-font-size"><?php echo esc_html_x( 'Notes on craft, tools, and the work in between', 'Sample hero heading', 'kivora' ); ?></h2>
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"style":{"spacing":{"margin":{"top":"var:preset|spacing|md"}}}} -->

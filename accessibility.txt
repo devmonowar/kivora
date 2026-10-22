@@ -12,13 +12,15 @@ and at WCAG 2.2 level AA.
 Accessibility audit completed: Yes
 Most recent audit date: 2026-10-22
 Tested to standard and conformance level: WCAG 2.2 AA (partially supports)
-Audited by: kstmonowar (self-assessment)
+Audited by: kstmonowar
 
 == Testing Tools and Methodology ==
 
-Accessibility is tested continuously as the theme is developed, not only before
-release. Both automated checks and manual keyboard testing are part of the
-development workflow, and the results below are re-run on every change.
+Accessibility is tested as the theme is developed, not only before release.
+Both automated checks and manual testing are part of the development workflow.
+The audit listed above is a self-assessment by the theme author: every template
+was checked against each item of the WordPress accessibility-ready guidelines,
+one requirement at a time, in a browser and in the code.
 
 Automated testing:
 
@@ -84,8 +86,18 @@ with the same rules, so either can be used.
   pointer and assistive technology while they are open, and a closed mobile
   menu is not in the tab order at all.
 - Auto-advancing hero sliders honour `prefers-reduced-motion`, pause on hover
-  and on focus, and offer a pause control.
+  and on focus, and offer a pause control that comes first in the slider. Slides
+  that are scrolled out of view are hidden from focus and assistive technology.
+- Every page has exactly one h1: the page title, kept as screen-reader text when
+  a page hides its title. If the content already has an h1 of its own, the
+  title is not repeated as a heading. Patterns use h2 and below, so inserting
+  them never adds a second h1.
+- Focus indicators are drawn in two tones, a light inner ring and a dark outer
+  ring, so they stay visible on light, dark and primary-coloured surfaces.
 - Links inside content are underlined, so they are identifiable without colour.
+- Tables and code blocks that are wider than the screen and scroll sideways
+  become keyboard-focusable, named groups while they overflow, so they can be
+  scrolled with the arrow keys.
 - Every image the theme outputs carries an alt attribute; decorative images use
   an empty alt and are hidden from assistive technology.
 - Translation ready and RTL ready, with logical CSS properties throughout.

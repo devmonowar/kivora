@@ -23,8 +23,8 @@ $kivora_placeholder = get_theme_file_uri( 'assets/images/placeholder.svg' );
 	<div class="wp-block-columns alignwide are-vertically-aligned-center">
 		<!-- wp:column {"verticalAlignment":"center"} -->
 		<div class="wp-block-column is-vertically-aligned-center">
-			<!-- wp:heading {"level":1} -->
-			<h1 class="wp-block-heading"><?php echo esc_html_x( 'Design work that earns its keep', 'Sample hero heading', 'kivora' ); ?></h1>
+			<!-- wp:heading {"fontSize":"h1"} -->
+			<h2 class="wp-block-heading has-h-1-font-size"><?php echo esc_html_x( 'Design work that earns its keep', 'Sample hero heading', 'kivora' ); ?></h2>
 			<!-- /wp:heading -->
 
 			<!-- wp:paragraph -->

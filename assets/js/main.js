@@ -7,6 +7,7 @@ import { initHeroSlider } from './modules/hero-slider.js';
 import { initLiveSearch } from './modules/live-search.js';
 import { initMobileMenu } from './modules/mobile-menu.js';
 import { initScrollChrome } from './modules/scroll-chrome.js';
+import { initScrollableRegions } from './modules/scrollable-regions.js';
 import { initSearchModal } from './modules/search-modal.js';
 import { initStickyHeader } from './modules/sticky-header.js';
 
@@ -30,6 +31,7 @@ document.documentElement.classList.add( 'kivora-js-ready' );
 	initSearchModal,
 	initStickyHeader,
 	initLiveSearch,
+	initScrollableRegions,
 ].forEach( ( init ) => {
 	try {
 		init();

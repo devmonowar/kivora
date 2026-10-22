@@ -61,15 +61,17 @@ $kivora_compare_rows = array(
 	<!-- /wp:heading -->
 
 	<!-- wp:paragraph {"align":"center","style":{"spacing":{"margin":{"top":"var:preset|spacing|sm"}}}} -->
-	<p class="has-text-align-center" style="margin-top:var(--wp--preset--spacing--sm)"><?php echo esc_html_x( 'One glance is enough: a tick means it is in, a dash means it is not.', 'Sample section text', 'kivora' ); ?></p>
+	<p class="has-text-align-center" style="margin-top:var(--wp--preset--spacing--sm)"><?php echo esc_html_x( 'One glance is enough: every row says whether a plan includes it.', 'Sample section text', 'kivora' ); ?></p>
 	<!-- /wp:paragraph -->
 
-	<!-- wp:table {"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|xl"}}}} -->
+	<!-- wp:table {"hasFixedLayout":false,"align":"wide","style":{"spacing":{"margin":{"top":"var:preset|spacing|xl"}}}} -->
 	<figure class="wp-block-table alignwide" style="margin-top:var(--wp--preset--spacing--xl)"><table><thead><tr><th><?php echo esc_html_x( 'What you get', 'Sample table header', 'kivora' ); ?></th>
 	<?php
-	foreach ( $kivora_compare_columns as $kivora_index => $kivora_column ) :
+	// Table cells take no colour classes in the block format: a highlighted
+	// column header made the whole table block invalid in the editor.
+	foreach ( $kivora_compare_columns as $kivora_column ) :
 		?>
-		<th<?php echo 1 === $kivora_index ? ' class="has-primary-background-color has-background-color has-background"' : ''; ?>><?php echo esc_html( $kivora_column ); ?></th><?php endforeach; ?></tr></thead><tbody>
+		<th><?php echo esc_html( $kivora_column ); ?></th><?php endforeach; ?></tr></thead><tbody>
 		<?php
 		foreach ( $kivora_compare_rows as $kivora_row ) :
 			?>

@@ -51,8 +51,11 @@ export function initMobileMenu() {
 		closeSubmenus();
 		restoreBackground( nav );
 
-		if ( restoreFocus && lastFocused ) {
-			lastFocused.focus();
+		// Back to whatever opened the panel; failing that, the toggle. Safari
+		// does not focus a tapped button, so lastFocused can be <body>, which
+		// would leave focus inside the panel that has just been hidden.
+		if ( restoreFocus ) {
+			( lastFocused && lastFocused !== document.body && ! nav.contains( lastFocused ) ? lastFocused : toggle ).focus();
 		}
 	}
 

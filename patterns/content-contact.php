@@ -87,7 +87,7 @@ $kivora_contact_rows = array(
 					<!-- /wp:button -->
 
 					<!-- wp:button {"className":"is-style-outline","textColor":"background"} -->
-					<div class="wp-block-button is-style-outline"><a href="#" class="wp-block-button__link has-background-color has-text-color has-background wp-element-button"><?php echo esc_html_x( 'Email us instead', 'Sample button label', 'kivora' ); ?></a></div>
+					<div class="wp-block-button is-style-outline"><a href="#" class="wp-block-button__link has-background-color has-text-color wp-element-button"><?php echo esc_html_x( 'Email us instead', 'Sample button label', 'kivora' ); ?></a></div>
 					<!-- /wp:button -->
 				</div>
 				<!-- /wp:buttons -->

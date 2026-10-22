@@ -32,7 +32,12 @@
 }
 
 .kivora-breadcrumbs li + li::before {
+	/* The separator is decoration: the list already says these are separate
+	   steps. The empty alternative text after the slash keeps screen readers
+	   from announcing "single right-pointing angle quotation mark" between
+	   crumbs; browsers without the syntax fall back to the line above. */
 	content: "›";
+	content: "›" / "";
 	margin-inline-end: var(--kivora-spacing-xs);
 }
 
@@ -172,9 +177,13 @@
 	inline-size: 100%;
 }
 
-.kivora-entry__content h2,
-.kivora-entry__content h3,
-.kivora-entry__content h4 {
+/*
+ * Section headings get extra room above them. A hero headline is an h2 set at
+ * the h1 size (the page title owns the h1), and it keeps the spacing of its
+ * pattern's layout instead, as it had when it was an h1. The exclusion sits in
+ * :where() so the selector's specificity stays exactly what it was.
+ */
+.kivora-entry__content :is(h2, h3, h4):where(:not(.has-h-1-font-size)) {
 	margin-block-start: var(--kivora-spacing-lg);
 }
 

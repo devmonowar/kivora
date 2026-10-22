@@ -26,6 +26,7 @@ class Manager {
 		add_action( 'wp_enqueue_scripts', array( $this, 'enqueue_global_assets' ) );
 		add_action( 'wp_head', array( $this, 'print_js_detection' ), 0 );
 		add_action( 'wp_footer', array( $this, 'print_slider_config' ) );
+		add_action( 'wp_footer', array( $this, 'print_ui_config' ) );
 	}
 
 	/**
@@ -193,6 +194,26 @@ class Manager {
 		wp_add_inline_style(
 			'kivora-global',
 			sprintf( 'body.kivora-has-page-background{background-color:%s;}', $color )
+		);
+	}
+
+	/**
+	 * Print translated labels shared by the front-end modules, as a JSON data
+	 * block (main.js is a native ES module, so wp_localize_script() does not
+	 * apply). Currently the name a sideways-scrolling table or code block
+	 * gets when assets/js/modules/scrollable-regions.js makes it focusable.
+	 */
+	public function print_ui_config(): void {
+		wp_print_inline_script_tag(
+			wp_json_encode(
+				array(
+					'scrollRegion' => __( 'Scrollable content', 'kivora' ),
+				)
+			),
+			array(
+				'type' => 'application/json',
+				'id'   => 'kivora-ui-config',
+			)
 		);
 	}
 

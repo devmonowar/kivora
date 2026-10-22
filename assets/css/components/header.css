@@ -394,10 +394,12 @@ body.kivora-header-layout-stacked {
 
 .kivora-submenu-toggle::before {
 	content: "▾";
+	content: "▾" / "";
 }
 
 .kivora-submenu-toggle[aria-expanded="true"]::before {
 	content: "▴";
+	content: "▴" / "";
 }
 
 .kivora-submenu-toggle:hover {

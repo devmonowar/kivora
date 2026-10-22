@@ -21,7 +21,27 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<div class="wp-block-group alignwide">
 		<!-- wp:site-title {"level":0} /-->
 
-		<!-- wp:navigation {"overlayMenu":"mobile","layout":{"type":"flex","justifyContent":"right","flexWrap":"wrap"}} /-->
+		<?php
+		/*
+			The links are written into the pattern. Left empty, the block falls back
+			to listing every page, and core renders that fallback as a list nested
+			directly in a list (ul > ul), which is invalid list markup.
+		*/
+		?>
+		<!-- wp:navigation {"overlayMenu":"mobile","layout":{"type":"flex","justifyContent":"right","flexWrap":"wrap"}} -->
+		<?php
+		foreach ( array( _x( 'Home', 'Sample menu item', 'kivora' ), _x( 'About', 'Sample menu item', 'kivora' ), _x( 'Services', 'Sample menu item', 'kivora' ), _x( 'Contact', 'Sample menu item', 'kivora' ) ) as $kivora_nav_label ) :
+			$kivora_nav_attributes = array(
+				'label'          => $kivora_nav_label,
+				'url'            => '#',
+				'kind'           => 'custom',
+				'isTopLevelLink' => true,
+			);
+			// Printed whole, so the block comment stays self-closing in the file.
+			echo '<!-- wp:navigation-link ' . wp_json_encode( $kivora_nav_attributes ) . ' /-->' . PHP_EOL; // phpcs:ignore WordPress.Security.EscapeOutput.OutputNotEscaped -- JSON block attributes; the label is escaped again when the block renders.
+		endforeach;
+		?>
+		<!-- /wp:navigation -->
 	</div>
 	<!-- /wp:group -->
 </div>

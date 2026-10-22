@@ -11,6 +11,15 @@ if ( ! defined( 'ABSPATH' ) ) {
 ?>
 <?php if ( kivora_show_site_chrome() ) : ?>
 	<footer class="kivora-site-footer">
+		<?php
+		/*
+			The footer is a section the theme defines, and an unnamed landmark,
+			so it opens with a heading as the accessibility-ready guidelines ask;
+			hidden visually because the footer's own design makes it obvious.
+		*/
+		?>
+		<h2 class="kivora-sr-only"><?php esc_html_e( 'Footer', 'kivora' ); ?></h2>
+
 		<div class="kivora-container">
 			<?php get_template_part( 'template-parts/footer/footer', 'default' ); ?>
 		</div>

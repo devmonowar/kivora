@@ -52,10 +52,6 @@ The colour palette, spacing and type scale are design tokens, so a change reache
 
 Yes. Kivora adds no structured data or metadata of its own, so an SEO plugin's titles, descriptions and schema are the only ones on the page. When a page is built with Elementor or Beaver Builder, the theme steps back and lets the builder control that page's layout.
 
-= How do I import the demo site? =
-
-Install the free One Click Demo Import plugin and open Appearance > Import Demo Data. Kivora's starter demos appear there, and importing one brings in its pages, posts, images, menus, widgets and theme settings, and — if the demo names one — switches the site to one of the theme's own style variations. The theme bundles no demo content and adds no admin screen of its own: without that plugin, nothing about the theme changes.
-
 = Where are the sidebar and footer widgets? =
 
 Appearance > Widgets. The theme registers a Main Sidebar, four footer columns, and optional Before Content and After Content areas. Empty footer columns are skipped, so the footer grid adapts to how many you use.
@@ -93,7 +89,7 @@ their CC0 dedication allows redistribution.
 
 == External Services ==
 
-Kivora offers starter demos through the One Click Demo Import plugin. If, and only if, that plugin is installed and activated, the theme reads a list of available demos from the Kivora demo library:
+The theme neither requires nor recommends any plugin. If the One Click Demo Import plugin happens to be installed and activated, the theme lists its starter demos on that plugin's import screen, and for that it reads a list of available demos from the Kivora demo library:
 
 Service: Kivora demo library, hosted on GitHub Pages
 Requested: https://devmonowar.github.io/wp-theme-demo-library/kivora/demo-library.json and the demo files it links to
@@ -108,6 +104,7 @@ Importing a demo then downloads that demo's content, widget, settings and image 
 == Changelog ==
 
 = 1.0.4 =
+* The readme no longer recommends a demo import plugin; it only discloses what the theme requests if that plugin is already active.
 * The closed mobile menu is no longer in the tab order or the accessibility tree: Tab used to walk through its hidden links.
 * The mobile menu and the search dialog make the rest of the page inert and stop it scrolling while they are open, and the mobile menu closes itself when the window widens past the mobile layout.
 * Keyboard focus is kept inside the mobile menu even when its last item has a collapsed submenu, and Back to top moves focus to the main content instead of dropping it.

@@ -123,6 +123,17 @@ export function initHeroSlider() {
 					dot.removeAttribute( 'aria-current' );
 				}
 			} );
+
+			/*
+			 * Slides scrolled out of view are hidden content: Tab must not
+			 * land on their buttons and a screen reader must not read them
+			 * as if they were on screen. The controls move between slides;
+			 * inert takes the others out of focus and the accessibility tree
+			 * while still letting a touch swipe scroll the track.
+			 */
+			slides.forEach( ( slide, i ) => {
+				slide.inert = i !== index;
+			} );
 		};
 
 		let ticking = false;

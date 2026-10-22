@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-10-22T04:54:39+02:00\n"
+"POT-Creation-Date: 2026-10-22T05:31:44+02:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: kivora\n"
@@ -59,7 +59,13 @@ msgstr[1] ""
 msgid "Comments are closed."
 msgstr ""
 
-#: footer.php:26
+#: footer.php:21
+#: inc/classes/class-customizer-manager.php:474
+#: template-parts/footer/footer-default.php:29
+msgid "Footer"
+msgstr ""
+
+#: footer.php:35
 msgid "Back to top"
 msgstr ""
 
@@ -67,53 +73,57 @@ msgstr ""
 msgid "Skip to content"
 msgstr ""
 
-#: inc/classes/class-assets-manager.php:213
+#: inc/classes/class-assets-manager.php:210
+msgid "Scrollable content"
+msgstr ""
+
+#: inc/classes/class-assets-manager.php:234
 msgid "Featured"
 msgstr ""
 
-#: inc/classes/class-assets-manager.php:216
+#: inc/classes/class-assets-manager.php:237
 msgctxt "aria-roledescription of the hero slider"
 msgid "carousel"
 msgstr ""
 
-#: inc/classes/class-assets-manager.php:217
+#: inc/classes/class-assets-manager.php:238
 msgctxt "aria-roledescription of one hero slide"
 msgid "slide"
 msgstr ""
 
-#: inc/classes/class-assets-manager.php:218
+#: inc/classes/class-assets-manager.php:239
 msgid "Previous slide"
 msgstr ""
 
-#: inc/classes/class-assets-manager.php:219
+#: inc/classes/class-assets-manager.php:240
 msgid "Next slide"
 msgstr ""
 
 #. translators: %d: slide number.
-#: inc/classes/class-assets-manager.php:221
+#: inc/classes/class-assets-manager.php:242
 #, php-format
 msgid "Go to slide %d"
 msgstr ""
 
 #. translators: 1: current slide number, 2: total slides.
-#: inc/classes/class-assets-manager.php:223
+#: inc/classes/class-assets-manager.php:244
 #, php-format
 msgid "Slide %1$d of %2$d"
 msgstr ""
 
-#: inc/classes/class-assets-manager.php:231
+#: inc/classes/class-assets-manager.php:252
 msgid "Pause"
 msgstr ""
 
-#: inc/classes/class-assets-manager.php:232
+#: inc/classes/class-assets-manager.php:253
 msgid "Pause slideshow"
 msgstr ""
 
-#: inc/classes/class-assets-manager.php:233
+#: inc/classes/class-assets-manager.php:254
 msgid "Play"
 msgstr ""
 
-#: inc/classes/class-assets-manager.php:234
+#: inc/classes/class-assets-manager.php:255
 msgid "Play slideshow"
 msgstr ""
 
@@ -380,11 +390,6 @@ msgstr ""
 
 #: inc/classes/class-customizer-manager.php:454
 msgid "When off, widget titles are hidden visually but stay available to screen readers."
-msgstr ""
-
-#: inc/classes/class-customizer-manager.php:474
-#: template-parts/footer/footer-default.php:29
-msgid "Footer"
 msgstr ""
 
 #: inc/classes/class-customizer-manager.php:484
@@ -723,7 +728,7 @@ msgstr ""
 
 #: patterns/content-compare.php:64
 msgctxt "Sample section text"
-msgid "One glance is enough: a tick means it is in, a dash means it is not."
+msgid "One glance is enough: every row says whether a plan includes it."
 msgstr ""
 
 #: patterns/content-compare.php:68
@@ -731,17 +736,17 @@ msgctxt "Sample table header"
 msgid "What you get"
 msgstr ""
 
-#: patterns/content-compare.php:80
+#: patterns/content-compare.php:82
 msgctxt "Sample comparison mark"
 msgid "Included"
 msgstr ""
 
-#: patterns/content-compare.php:80
+#: patterns/content-compare.php:82
 msgctxt "Sample comparison mark"
 msgid "Not included"
 msgstr ""
 
-#: patterns/content-compare.php:86
+#: patterns/content-compare.php:88
 msgctxt "Sample button label"
 msgid "Choose Standard"
 msgstr ""
@@ -1737,6 +1742,26 @@ msgctxt "Pattern description"
 msgid "Site title on the left, navigation on the right."
 msgstr ""
 
+#: patterns/header-simple.php:33
+msgctxt "Sample menu item"
+msgid "Home"
+msgstr ""
+
+#: patterns/header-simple.php:33
+msgctxt "Sample menu item"
+msgid "About"
+msgstr ""
+
+#: patterns/header-simple.php:33
+msgctxt "Sample menu item"
+msgid "Services"
+msgstr ""
+
+#: patterns/header-simple.php:33
+msgctxt "Sample menu item"
+msgid "Contact"
+msgstr ""
+
 #: patterns/hero-main.php
 msgctxt "Pattern title"
 msgid "Hero: Centered Headline"
@@ -1802,78 +1827,78 @@ msgctxt "Pattern description"
 msgid "A fullwidth three-slide hero over photographs, with a navy overlay and gold calls to action."
 msgstr ""
 
-#: patterns/hero-slider.php:23
+#: patterns/hero-slider.php:25
 msgctxt "Sample hero eyebrow"
 msgid "Design and build"
 msgstr ""
 
-#: patterns/hero-slider.php:24
+#: patterns/hero-slider.php:26
 msgctxt "Sample hero heading"
 msgid "Websites that win the work"
 msgstr ""
 
-#: patterns/hero-slider.php:25
+#: patterns/hero-slider.php:27
 msgctxt "Sample hero text"
 msgid "Clear, fast sites for small teams — designed, built, and handed over with notes your editors will actually read."
 msgstr ""
 
-#: patterns/hero-slider.php:26
+#: patterns/hero-slider.php:28
 #: patterns/hero-split.php:37
 msgctxt "Sample button label"
 msgid "Start a project"
 msgstr ""
 
-#: patterns/hero-slider.php:27
+#: patterns/hero-slider.php:29
 msgctxt "Sample button label"
 msgid "See our work"
 msgstr ""
 
-#: patterns/hero-slider.php:31
+#: patterns/hero-slider.php:33
 msgctxt "Sample hero eyebrow"
 msgid "How we work"
 msgstr ""
 
-#: patterns/hero-slider.php:32
+#: patterns/hero-slider.php:34
 msgctxt "Sample hero heading"
 msgid "Fixed price, fixed scope"
 msgstr ""
 
-#: patterns/hero-slider.php:33
+#: patterns/hero-slider.php:35
 msgctxt "Sample hero text"
 msgid "We quote after the discovery week, when we both know what is being built. The number does not move afterwards."
 msgstr ""
 
-#: patterns/hero-slider.php:34
+#: patterns/hero-slider.php:36
 msgctxt "Sample button label"
 msgid "How we price"
 msgstr ""
 
-#: patterns/hero-slider.php:35
+#: patterns/hero-slider.php:37
 msgctxt "Sample button label"
 msgid "Read the FAQ"
 msgstr ""
 
-#: patterns/hero-slider.php:39
+#: patterns/hero-slider.php:41
 msgctxt "Sample hero eyebrow"
 msgid "After launch"
 msgstr ""
 
-#: patterns/hero-slider.php:40
+#: patterns/hero-slider.php:42
 msgctxt "Sample hero heading"
 msgid "Kept fast, month after month"
 msgstr ""
 
-#: patterns/hero-slider.php:41
+#: patterns/hero-slider.php:43
 msgctxt "Sample hero text"
 msgid "Updates, backups, and a person who answers — the site stays as quick as the day it launched."
 msgstr ""
 
-#: patterns/hero-slider.php:42
+#: patterns/hero-slider.php:44
 msgctxt "Sample button label"
 msgid "Ask about care"
 msgstr ""
 
-#: patterns/hero-slider.php:43
+#: patterns/hero-slider.php:45
 msgctxt "Sample button label"
 msgid "Read client results"
 msgstr ""
