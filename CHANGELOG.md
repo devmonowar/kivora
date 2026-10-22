@@ -2,6 +2,52 @@
 
 All notable changes to Kivora are documented in this file.
 
+## [1.0.4] - 2026-10-22
+
+### Fixed
+
+- The closed mobile panel was only moved off-screen with a transform, so Tab
+  walked through all of its links before reaching the search and menu buttons,
+  and screen readers offered a menu nobody could see. It is now
+  `visibility: hidden` while closed (WCAG 2.4.3, 2.4.7).
+- The focus trap counted collapsed submenu links as its last element, so Tab
+  escaped the mobile panel whenever the last menu item had children. Only
+  reachable elements are counted now.
+- Back to top hid itself under the focused button, dropping focus onto
+  `<body>`. Focus now moves to the main region.
+- The mobile menu and the search dialog make everything outside them `inert`
+  and lock page scrolling while open (`background-inert.js`). The mobile menu
+  also closes when the window widens past the mobile breakpoint, instead of
+  staying flagged open with the page still inert.
+- The focus ring was the primary colour, which measured 1:1 on primary
+  surfaces (announcement bar, CTA cards, dark heroes). It is now a two-tone
+  ring: a background-coloured outline with a foreground-coloured ring outside.
+- Form field borders were the muted colour at 50%, about 2:1 against every
+  palette background. They now use the muted colour whole (WCAG 1.4.11).
+- The sticky header covered focused elements and in-page link targets; the
+  root now reserves its height with `scroll-padding-top` (WCAG 2.4.11).
+- Live search inserted the whole result list into a live region and said
+  nothing when there were no results. A status line announces the count, or
+  that nothing was found (WCAG 4.1.3). A malformed config block no longer
+  throws.
+- Submenu toggles were all named "Expand submenu" and claimed
+  `aria-haspopup`. Each is now named after its item, without the popup claim.
+  A submenu opened by hovering can be dismissed with Escape (WCAG 1.4.13).
+- Hero slider dots are 24px targets (WCAG 2.5.8), the pause control is first
+  in the slider, and the active dot and the reading progress bar survive
+  Windows High Contrast mode.
+- The search dialog's close button is at least 32px square.
+- Widgets were each wrapped in an unnamed `<aside>`, adding a dozen
+  complementary landmarks inside the sidebar. They are `<section>` elements
+  now, and the author bio carries a label.
+- Pattern buttons had no `href`, so they could not be reached by keyboard.
+- A page that hides its title and has no h1 in its content gets a
+  screen-reader-only h1.
+
+### Added
+
+- `prefers-reduced-motion` support for every CSS transition and animation.
+
 ## [1.0.3] - 2026-10-20
 
 ### Fixed

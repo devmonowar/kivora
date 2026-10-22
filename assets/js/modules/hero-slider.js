@@ -191,7 +191,12 @@ export function initHeroSlider() {
 			pause.setAttribute( 'aria-label', playing ? config.pauseLabel : config.playLabel );
 		} );
 
-		slider.appendChild( pause );
+		/*
+		 * First in the DOM as well as first in reading order: the control that
+		 * stops the movement should be reachable before the slides it moves
+		 * (appended last, a keyboard user met it only after every slide link).
+		 */
+		slider.prepend( pause );
 
 		slider.addEventListener( 'pointerenter', stop );
 		slider.addEventListener( 'pointerleave', start );

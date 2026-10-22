@@ -3,7 +3,7 @@ Contributors: kstmonowar
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.3
+Stable tag: 1.0.4
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, two-columns, left-sidebar, right-sidebar, wide-blocks, accessibility-ready, block-patterns, block-styles, style-variations, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, theme-options, threaded-comments, rtl-language-support, translation-ready
@@ -106,6 +106,21 @@ Privacy policy: https://docs.github.com/en/site-policy/privacy-policies/github-g
 Importing a demo then downloads that demo's content, widget, settings and image files from the same address, so the images end up in your own Media Library. Nothing is requested unless you open that screen or start an import.
 
 == Changelog ==
+
+= 1.0.4 =
+* The closed mobile menu is no longer in the tab order or the accessibility tree: Tab used to walk through its hidden links.
+* The mobile menu and the search dialog make the rest of the page inert and stop it scrolling while they are open, and the mobile menu closes itself when the window widens past the mobile layout.
+* Keyboard focus is kept inside the mobile menu even when its last item has a collapsed submenu, and Back to top moves focus to the main content instead of dropping it.
+* Focus rings are drawn in two tones, so they stay visible on primary-coloured and dark surfaces.
+* Form fields have a border that meets the 3:1 contrast WCAG asks of controls, in every style variation.
+* A sticky header no longer covers focused elements or in-page link targets.
+* Live search announces how many results it found, or that it found none.
+* Submenu toggles are named after their menu item, and a submenu opened by hovering closes on Escape.
+* Hero slider dots are 24px targets, the pause control comes first, and the active dot stays visible in Windows High Contrast mode.
+* The theme honours the "reduce motion" setting for every transition.
+* Widgets are no longer separate unnamed landmarks inside the sidebar, and the author bio is labelled.
+* Pattern buttons carry a link, so they can be reached with the keyboard.
+* A page that hides its title and has no h1 of its own keeps a screen-reader-only h1.
 
 = 1.0.3 =
 * Raised the minimum WordPress version to 6.6, the release that understands theme.json schema version 3. On 6.5 the palette, type scale and spacing presets were silently ignored.

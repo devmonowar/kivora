@@ -372,6 +372,12 @@
  * friends) overrides them without needing a compatibility shim or !important
  * (12-plugin-compatibility.md §5, §10 "broad, unscoped compatibility hacks").
  */
+/*
+ * The border is the whole visual boundary of a field: at 50% of the muted
+ * colour it measured 1.98:1 to 2.49:1 against the eight palette backgrounds,
+ * under WCAG 1.4.11's 3:1 for controls. border-muted itself is the token
+ * built for 4.5:1 on the same backgrounds, so use it whole.
+ */
 :where(
 	input[type="text"],
 	input[type="email"],
@@ -388,7 +394,7 @@
 	font: inherit;
 	color: var(--kivora-color-foreground);
 	background: var(--kivora-color-background);
-	border: var(--kivora-border-width) solid color-mix(in srgb, var(--kivora-color-border-muted) 50%, transparent);
+	border: var(--kivora-border-width) solid var(--kivora-color-border-muted);
 	border-radius: var(--kivora-radius-sm);
 }
 
@@ -403,23 +409,9 @@
 }
 
 /*
- * Form fields take the focus ring inside their border: the global outset
- * outline reads as extra bulk around an already large field. :is() (not
- * :where()) so this beats the global :focus-visible rule.
+ * Fields use the global two-tone focus ring like everything else: the light
+ * inner ring reads against the field, the dark outer ring against the page.
  */
-:is(
-	input[type="text"],
-	input[type="email"],
-	input[type="url"],
-	input[type="search"],
-	input[type="number"],
-	input[type="tel"],
-	input[type="password"],
-	textarea,
-	select
-):focus-visible {
-	outline-offset: -2px;
-}
 
 .kivora-entry--none .search-form,
 .widget .search-form,

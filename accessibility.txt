@@ -76,10 +76,13 @@ with the same rules, so either can be used.
 - A search dialog with a correct role, name, focus trap, Escape-to-close and
   focus restored to the trigger button.
 - A navigation menu that works with mouse, touch and keyboard: submenus open on
-  hover, on focus and through an explicit toggle button that reports its
-  expanded state, and close on Escape.
-- Content revealed on hover also appears on keyboard focus, and stays open while
-  it is being read.
+  hover and through an explicit toggle button that is named after its item and
+  reports its expanded state, and they close on Escape.
+- Where content is revealed on hover (submenus), a keyboard-operated toggle
+  exposes the same content.
+- The mobile menu and the search dialog hide the rest of the page from focus,
+  pointer and assistive technology while they are open, and a closed mobile
+  menu is not in the tab order at all.
 - Auto-advancing hero sliders honour `prefers-reduced-motion`, pause on hover
   and on focus, and offer a pause control.
 - Links inside content are underlined, so they are identifiable without colour.

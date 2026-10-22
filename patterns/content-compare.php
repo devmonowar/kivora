@@ -83,7 +83,7 @@ $kivora_compare_rows = array(
 	<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|lg"}}}} -->
 	<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--lg)">
 		<!-- wp:button {"backgroundColor":"primary","textColor":"background"} -->
-		<div class="wp-block-button"><a class="wp-block-button__link has-background-color has-primary-background-color has-text-color has-background wp-element-button"><?php echo esc_html_x( 'Choose Standard', 'Sample button label', 'kivora' ); ?></a></div>
+		<div class="wp-block-button"><a href="#" class="wp-block-button__link has-background-color has-primary-background-color has-text-color has-background wp-element-button"><?php echo esc_html_x( 'Choose Standard', 'Sample button label', 'kivora' ); ?></a></div>
 		<!-- /wp:button -->
 	</div>
 	<!-- /wp:buttons -->

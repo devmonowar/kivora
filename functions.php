@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KIVORA_VERSION', '1.0.3' );
+define( 'KIVORA_VERSION', '1.0.4' );
 define( 'KIVORA_THEME_DIR', get_template_directory() );
 define( 'KIVORA_THEME_URI', get_template_directory_uri() );
 

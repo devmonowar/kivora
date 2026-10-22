@@ -128,7 +128,11 @@ class Manager {
 		wp_print_inline_script_tag(
 			wp_json_encode(
 				array(
-					'endpoint' => esc_url_raw( rest_url( 'kivora/v1/search' ) ),
+					'endpoint'  => esc_url_raw( rest_url( 'kivora/v1/search' ) ),
+					'noResults' => __( 'No results found', 'kivora' ),
+					'oneResult' => __( '1 result found', 'kivora' ),
+					/* translators: %d: number of search results. */
+					'results'   => __( '%d results found', 'kivora' ),
 				)
 			),
 			array(

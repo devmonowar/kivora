@@ -83,11 +83,11 @@ $kivora_contact_rows = array(
 				<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|md"}}}} -->
 				<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--md)">
 					<!-- wp:button {"backgroundColor":"secondary","textColor":"foreground"} -->
-					<div class="wp-block-button"><a class="wp-block-button__link has-foreground-color has-secondary-background-color has-text-color has-background wp-element-button"><?php echo esc_html_x( 'Book a visit', 'Sample button label', 'kivora' ); ?></a></div>
+					<div class="wp-block-button"><a href="#" class="wp-block-button__link has-foreground-color has-secondary-background-color has-text-color has-background wp-element-button"><?php echo esc_html_x( 'Book a visit', 'Sample button label', 'kivora' ); ?></a></div>
 					<!-- /wp:button -->
 
 					<!-- wp:button {"className":"is-style-outline","textColor":"background"} -->
-					<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-background-color has-text-color has-background wp-element-button"><?php echo esc_html_x( 'Email us instead', 'Sample button label', 'kivora' ); ?></a></div>
+					<div class="wp-block-button is-style-outline"><a href="#" class="wp-block-button__link has-background-color has-text-color has-background wp-element-button"><?php echo esc_html_x( 'Email us instead', 'Sample button label', 'kivora' ); ?></a></div>
 					<!-- /wp:button -->
 				</div>
 				<!-- /wp:buttons -->

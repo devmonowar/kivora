@@ -4,6 +4,7 @@
  * 03-navigation-system.md §4 and §7).
  */
 
+import { inertBackground, restoreBackground } from './background-inert.js';
 import { trapFocus } from './focus-trap.js';
 
 export function initMobileMenu() {
@@ -43,21 +44,36 @@ export function initMobileMenu() {
 		return firstToggle;
 	}
 
-	function closeMenu() {
+	function closeMenu( restoreFocus = true ) {
 		nav.classList.remove( 'is-open' );
 		toggle.setAttribute( 'aria-expanded', 'false' );
 		document.removeEventListener( 'keydown', onKeydown );
 		closeSubmenus();
+		restoreBackground( nav );
 
-		if ( lastFocused ) {
+		if ( restoreFocus && lastFocused ) {
 			lastFocused.focus();
 		}
 	}
+
+	// Widening past the mobile breakpoint (a rotated tablet, a resized
+	// window) turns the panel back into the inline nav, but left it flagged
+	// open: the page stayed inert and Escape still belonged to the panel.
+	// The hamburger that held focus is hidden at that width, so focus is
+	// left where it is rather than sent to a control that no longer shows.
+	const mobileQuery = window.matchMedia( '(max-width: 782px)' );
+
+	mobileQuery.addEventListener( 'change', ( event ) => {
+		if ( ! event.matches && nav.classList.contains( 'is-open' ) ) {
+			closeMenu( false );
+		}
+	} );
 
 	function openMenu() {
 		lastFocused = document.activeElement;
 		nav.classList.add( 'is-open' );
 		toggle.setAttribute( 'aria-expanded', 'true' );
+		inertBackground( nav );
 		document.addEventListener( 'keydown', onKeydown );
 
 		const firstFocus = nav.querySelector( '.kivora-menu-close' ) || nav.querySelector( 'a' );
@@ -88,6 +104,8 @@ export function initMobileMenu() {
 			return;
 		}
 
+		dismissHoveredSubmenu();
+
 		const submenuToggle = closeSubmenus();
 
 		if ( submenuToggle ) {
@@ -95,6 +113,40 @@ export function initMobileMenu() {
 			event.stopPropagation();
 		}
 	} );
+
+	/*
+	 * A submenu opened by hovering is CSS-only (li:hover), so Escape has no
+	 * state to toggle. Remember the dismissal on the item itself until the
+	 * pointer leaves it: hovering again without moving away keeps it closed,
+	 * which is the only way to express "closed" against a :hover rule.
+	 */
+	function dismissHoveredSubmenu() {
+		const item = Array.from( nav.querySelectorAll( '.menu-item-has-children' ) ).find(
+			( candidate ) => candidate.matches( ':hover' ) && candidate.querySelector( ':scope > ul' )
+		);
+
+		if ( item ) {
+			item.setAttribute( 'data-kivora-hover-dismissed', 'true' );
+		}
+	}
+
+	document.addEventListener( 'keydown', ( event ) => {
+		if ( event.key === 'Escape' ) {
+			dismissHoveredSubmenu();
+		}
+	} );
+
+	document.addEventListener(
+		'pointermove',
+		( event ) => {
+			nav.querySelectorAll( '[data-kivora-hover-dismissed="true"]' ).forEach( ( item ) => {
+				if ( ! item.contains( event.target ) ) {
+					item.removeAttribute( 'data-kivora-hover-dismissed' );
+				}
+			} );
+		},
+		{ passive: true }
+	);
 
 	toggle.addEventListener( 'click', () => {
 		if ( nav.classList.contains( 'is-open' ) ) {

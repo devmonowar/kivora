@@ -94,12 +94,13 @@ class Manager {
 	/**
 	 * Shared widget wrapper markup for every registered area.
 	 *
-	 * Widgets are wrapped in <aside class="widget kivora-widget"> per
+	 * Widgets are wrapped in <section class="widget kivora-widget"> per
 	 * 10-sidebar-system.md §4; the core `widget` class is kept so classic
 	 * and third-party widget styles keep working (11-widget-system.md §2).
-	 * When widget titles are hidden globally the heading is still emitted,
-	 * only visually hidden, so screen-reader users keep the landmark label
-	 * (11-widget-system.md §6).
+	 * A section without a name is not a landmark, so the sidebar stays one
+	 * complementary region instead of gaining one per widget. When widget
+	 * titles are hidden globally the heading is still emitted, only visually
+	 * hidden (11-widget-system.md §6).
 	 *
 	 * @return array<string, string>
 	 */
@@ -109,8 +110,8 @@ class Manager {
 			: 'kivora-widget__title kivora-sr-only';
 
 		return array(
-			'before_widget' => '<aside id="%1$s" class="widget kivora-widget %2$s">',
-			'after_widget'  => '</aside>',
+			'before_widget' => '<section id="%1$s" class="widget kivora-widget %2$s">',
+			'after_widget'  => '</section>',
 			'before_title'  => '<h2 class="' . esc_attr( $title_class ) . '">',
 			'after_title'   => '</h2>',
 		);

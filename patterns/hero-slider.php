@@ -73,11 +73,11 @@ $kivora_slides = array(
 			<!-- wp:buttons {"style":{"spacing":{"margin":{"top":"var:preset|spacing|md"}}}} -->
 			<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--md)">
 				<!-- wp:button {"backgroundColor":"secondary","textColor":"foreground"} -->
-				<div class="wp-block-button"><a class="wp-block-button__link has-foreground-color has-secondary-background-color has-text-color has-background wp-element-button"><?php echo esc_html( $kivora_slide['primary'] ); ?></a></div>
+				<div class="wp-block-button"><a href="#" class="wp-block-button__link has-foreground-color has-secondary-background-color has-text-color has-background wp-element-button"><?php echo esc_html( $kivora_slide['primary'] ); ?></a></div>
 				<!-- /wp:button -->
 
 				<!-- wp:button {"className":"is-style-outline","textColor":"background"} -->
-				<div class="wp-block-button is-style-outline"><a class="wp-block-button__link has-background-color has-text-color has-background wp-element-button"><?php echo esc_html( $kivora_slide['second'] ); ?></a></div>
+				<div class="wp-block-button is-style-outline"><a href="#" class="wp-block-button__link has-background-color has-text-color has-background wp-element-button"><?php echo esc_html( $kivora_slide['second'] ); ?></a></div>
 				<!-- /wp:button -->
 			</div>
 			<!-- /wp:buttons -->

@@ -39,9 +39,22 @@ class Walker extends Walker_Nav_Menu {
 		parent::start_el( $item_output, $item, $depth, $args, $id );
 
 		if ( in_array( 'menu-item-has-children', $item->classes, true ) ) {
+			/*
+			 * Named after its own item: a menu of several submenus otherwise
+			 * announced every one of them as "Expand submenu". aria-haspopup is
+			 * deliberately absent — this is a disclosure, not a menu widget, and
+			 * aria-expanded already reports the state.
+			 */
 			$toggle = sprintf(
-				'<button type="button" class="kivora-submenu-toggle" aria-expanded="false" aria-haspopup="true"><span class="kivora-sr-only">%s</span></button>',
-				esc_html__( 'Expand submenu', 'kivora' )
+				'<button type="button" class="kivora-submenu-toggle" aria-expanded="false" aria-label="%s"><span class="kivora-sr-only">%s</span></button>',
+				esc_attr(
+					sprintf(
+						/* translators: %s: parent menu item label. */
+						__( 'Toggle submenu for %s', 'kivora' ),
+						wp_strip_all_tags( $item->title )
+					)
+				),
+				esc_html__( 'Toggle submenu', 'kivora' )
 			);
 
 			$item_output .= $toggle;

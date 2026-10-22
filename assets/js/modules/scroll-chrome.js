@@ -48,6 +48,17 @@ export function initScrollChrome() {
 	if ( toTop ) {
 		toTop.addEventListener( 'click', () => {
 			window.scrollTo( { top: 0, behavior: reducedMotion ? 'auto' : 'smooth' } );
+
+			/*
+			 * The button hides itself above 600px, so the click would drop a
+			 * keyboard user's focus onto <body>. Hand focus to the main
+			 * region instead, which is where the scroll is taking them.
+			 */
+			const main = document.getElementById( 'kivora-content' );
+
+			if ( main ) {
+				main.focus( { preventScroll: true } );
+			}
 		} );
 	}
 

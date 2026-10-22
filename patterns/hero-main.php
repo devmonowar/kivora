@@ -28,11 +28,11 @@ if ( ! defined( 'ABSPATH' ) ) {
 	<!-- wp:buttons {"layout":{"type":"flex","justifyContent":"center"},"style":{"spacing":{"margin":{"top":"var:preset|spacing|lg"}}}} -->
 	<div class="wp-block-buttons" style="margin-top:var(--wp--preset--spacing--lg)">
 		<!-- wp:button -->
-		<div class="wp-block-button"><a class="wp-block-button__link wp-element-button"><?php echo esc_html_x( 'Get started', 'Sample button label', 'kivora' ); ?></a></div>
+		<div class="wp-block-button"><a href="#" class="wp-block-button__link wp-element-button"><?php echo esc_html_x( 'Get started', 'Sample button label', 'kivora' ); ?></a></div>
 		<!-- /wp:button -->
 
 		<!-- wp:button {"className":"is-style-outline"} -->
-		<div class="wp-block-button is-style-outline"><a class="wp-block-button__link wp-element-button"><?php echo esc_html_x( 'See how it works', 'Sample button label', 'kivora' ); ?></a></div>
+		<div class="wp-block-button is-style-outline"><a href="#" class="wp-block-button__link wp-element-button"><?php echo esc_html_x( 'See how it works', 'Sample button label', 'kivora' ); ?></a></div>
 		<!-- /wp:button -->
 	</div>
 	<!-- /wp:buttons -->

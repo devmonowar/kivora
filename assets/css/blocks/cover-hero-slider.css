@@ -95,26 +95,55 @@
 	bottom: var(--wp--preset--spacing--md);
 	transform: translateX(-50%);
 	display: flex;
-	gap: var(--wp--preset--spacing--xs);
+	gap: 0;
 	list-style: none;
 	margin: 0;
 	padding: 0;
 	z-index: 2;
 }
 
+/*
+ * The dot is drawn inside a 24px button: WCAG 2.5.8 wants a 24px target, the
+ * visual circle stays 14px, so the button carries 5px of transparent padding
+ * on every side. The dots sit flush (gap 0) to keep the visual rhythm.
+ */
 .kivora-hero-slider__dots button {
-	width: 0.875rem;
-	height: 0.875rem;
+	position: relative;
+	width: 1.5rem;
+	height: 1.5rem;
 	padding: 0;
-	border: 2px solid var(--wp--preset--color--background);
-	border-radius: 50%;
+	border: 0;
 	background: transparent;
 	cursor: pointer;
 }
 
-.kivora-hero-slider__dots button[aria-current="true"] {
+.kivora-hero-slider__dots button::before {
+	content: "";
+	position: absolute;
+	inset: 5px;
+	border: 2px solid var(--wp--preset--color--background);
+	border-radius: 50%;
+}
+
+.kivora-hero-slider__dots button[aria-current="true"]::before {
 	background: var(--wp--preset--color--secondary);
 	border-color: var(--wp--preset--color--secondary);
+}
+
+/*
+ * Windows High Contrast replaces author colours, which left the active dot
+ * identical to the others: a filled disc against an outlined one is the only
+ * difference that survives there.
+ */
+@media (forced-colors: active) {
+	.kivora-hero-slider__dots button::before {
+		border-color: CanvasText;
+	}
+
+	.kivora-hero-slider__dots button[aria-current="true"]::before {
+		background: Highlight;
+		border-color: Highlight;
+	}
 }
 
 /*

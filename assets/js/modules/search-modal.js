@@ -3,6 +3,7 @@
  * screen-reader-announced state (04-content-areas/08-search-system.md §5).
  */
 
+import { inertBackground, restoreBackground } from './background-inert.js';
 import { trapFocus } from './focus-trap.js';
 
 export function initSearchModal() {
@@ -21,6 +22,7 @@ export function initSearchModal() {
 		modal.hidden = true;
 		trigger.setAttribute( 'aria-expanded', 'false' );
 		document.removeEventListener( 'keydown', onKeydown );
+		restoreBackground( modal );
 
 		if ( lastFocused ) {
 			lastFocused.focus();
@@ -31,6 +33,7 @@ export function initSearchModal() {
 		lastFocused = document.activeElement;
 		modal.hidden = false;
 		trigger.setAttribute( 'aria-expanded', 'true' );
+		inertBackground( modal );
 		document.addEventListener( 'keydown', onKeydown );
 
 		if ( input ) {

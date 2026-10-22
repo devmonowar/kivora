@@ -29,6 +29,16 @@
 	transform-origin: 0 50%;
 }
 
+/*
+ * High Contrast mode flattens author backgrounds to Canvas, which erased the
+ * bar. Highlight is a system colour and survives the override.
+ */
+@media (forced-colors: active) {
+	.kivora-reading-progress__bar {
+		background: Highlight;
+	}
+}
+
 [dir="rtl"] .kivora-reading-progress__bar {
 	transform-origin: 100% 50%;
 }

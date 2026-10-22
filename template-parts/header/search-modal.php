@@ -33,7 +33,8 @@ if ( ! defined( 'ABSPATH' ) ) {
 		<?php get_search_form(); ?>
 
 		<?php if ( \Kivora\Theme_Settings::get( 'live_search_enabled' ) ) : ?>
-			<div class="kivora-search-modal__results" aria-live="polite"></div>
+			<p class="kivora-search-modal__status kivora-sr-only" role="status"></p>
+			<div class="kivora-search-modal__results"></div>
 		<?php endif; ?>
 	</div>
 </div>

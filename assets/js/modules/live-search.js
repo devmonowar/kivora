@@ -16,13 +16,24 @@ export function initLiveSearch() {
 	const configEl = document.getElementById( 'kivora-live-search-config' );
 	const modal = document.getElementById( 'kivora-search-modal' );
 	const resultsEl = modal?.querySelector( '.kivora-search-modal__results' );
+	const statusEl = modal?.querySelector( '.kivora-search-modal__status' );
 	const input = modal?.querySelector( 'input[type="search"]' );
 
-	if ( ! configEl || ! modal || ! resultsEl || ! input ) {
+	if ( ! configEl || ! modal || ! resultsEl || ! statusEl || ! input ) {
 		return;
 	}
 
-	const { endpoint } = JSON.parse( configEl.textContent );
+	// A malformed config block (a plugin rewriting inline scripts) would
+	// otherwise throw here and take the module graph down with it.
+	let config;
+
+	try {
+		config = JSON.parse( configEl.textContent );
+	} catch ( error ) {
+		return;
+	}
+
+	const { endpoint, noResults, oneResult, results: resultsLabel } = config;
 	let debounceTimer = null;
 	let activeController = null;
 
@@ -32,7 +43,7 @@ export function initLiveSearch() {
 		clearTimeout( debounceTimer );
 
 		if ( query.length < MIN_QUERY_LENGTH ) {
-			renderResults( [] );
+			renderResults( [], '' );
 			return;
 		}
 
@@ -47,16 +58,32 @@ export function initLiveSearch() {
 
 		fetch( url, { signal: activeController.signal } )
 			.then( ( response ) => ( response.ok ? response.json() : { results: [] } ) )
-			.then( ( data ) => renderResults( data.results || [] ) )
+			.then( ( data ) => renderResults( data.results || [], query ) )
 			.catch( ( error ) => {
 				if ( error.name !== 'AbortError' ) {
-					renderResults( [] );
+					renderResults( [], query );
 				}
 			} );
 	}
 
-	function renderResults( results ) {
+	function renderResults( results, query ) {
 		resultsEl.replaceChildren();
+
+		/*
+		 * The list itself is not a live region: it is announced through the
+		 * status line instead, which says how many results arrived (or that
+		 * none did). Inserting a list into a live region reads every title
+		 * again on the next keystroke.
+		 */
+		if ( ! query ) {
+			statusEl.textContent = '';
+		} else if ( ! results.length ) {
+			statusEl.textContent = noResults;
+		} else if ( 1 === results.length ) {
+			statusEl.textContent = oneResult;
+		} else {
+			statusEl.textContent = resultsLabel.replace( '%d', results.length );
+		}
 
 		if ( ! results.length ) {
 			return;

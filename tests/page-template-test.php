@@ -203,8 +203,32 @@ $created[]     = $hide_title_id;
 $hide_title    = kivora_render_page( $hide_title_id );
 
 kivora_assert(
-	'Override: hide title removes the h1 but keeps the body',
-	! preg_match( '/<h1[^>]*kivora-entry__title/', $hide_title ) && str_contains( $hide_title, 'Kivora page body copy.' ),
+	'Override: hide title hides the heading but leaves one h1',
+	! preg_match( '/<h1[^>]*kivora-entry__title(?! kivora-sr-only)/', $hide_title )
+		&& preg_match( '/<h1[^>]*kivora-entry__title kivora-sr-only[^>]*>Kivora hidden title<\/h1>/', $hide_title )
+		&& str_contains( $hide_title, 'Kivora page body copy.' ),
+	'',
+	$failures
+);
+
+/*
+ * A body that already opens with an h1 (a hero pattern) is the page's one
+ * heading: the hidden title must not add a second, even a screen-reader-only
+ * one.
+ */
+$hero_page_id = kivora_make_page( 'Kivora hero page', array( '_kivora_hide_title' => '1' ) );
+$created[]    = $hero_page_id;
+wp_update_post(
+	array(
+		'ID'           => $hero_page_id,
+		'post_content' => '<!-- wp:heading {"level":1} --><h1 class="wp-block-heading">Hero title</h1><!-- /wp:heading -->',
+	)
+);
+$hero_page = kivora_render_page( $hero_page_id );
+
+kivora_assert(
+	'Override: hide title does not duplicate an h1 in the body',
+	1 === preg_match_all( '/<h1[\s>]/', $hero_page ) && str_contains( $hero_page, 'Hero title' ),
 	'',
 	$failures
 );

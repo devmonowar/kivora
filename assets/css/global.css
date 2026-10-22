@@ -319,7 +319,42 @@ object {
 	top: 0;
 }
 
+/*
+ * A two-tone ring. A single primary ring disappeared on primary surfaces
+ * (announcement bar, primary buttons, dark heroes) at 1:1, and a ring in the
+ * element's own text colour disappears once the 2px offset puts it on the
+ * surrounding surface instead. Drawing both means one of them always sits
+ * against a contrasting colour: the light outline hugs the element, the dark
+ * spread ring sits on the page.
+ */
 :focus-visible {
-	outline: 2px solid var(--kivora-color-primary);
-	outline-offset: 2px;
+	outline: 2px solid var(--kivora-color-background);
+	outline-offset: 0;
+	box-shadow: 0 0 0 4px var(--kivora-color-foreground);
+}
+
+/*
+ * Set by assets/js/modules/background-inert.js while the mobile menu or the
+ * search dialog is open: the page behind an overlay must not scroll under it.
+ */
+.kivora-overlay-open {
+	overflow: hidden;
+}
+
+/*
+ * Motion is decoration here, never a requirement: honour the operating
+ * system's "reduce motion" preference for every transition and animation.
+ * The hero slider stops autoplaying in script; this covers the CSS side
+ * (the mobile panel slide, hover fades) that the script cannot reach.
+ */
+@media (prefers-reduced-motion: reduce) {
+	*,
+	*::before,
+	*::after {
+		animation-duration: 0.01ms !important;
+		animation-iteration-count: 1 !important;
+		transition-duration: 0.01ms !important;
+		transition-delay: 0s !important;
+		scroll-behavior: auto !important;
+	}
 }
