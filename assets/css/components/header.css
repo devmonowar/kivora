@@ -652,12 +652,25 @@ body.kivora-header-layout-stacked {
 
 	/*
 	 * The toolbar sits above the panel (z-index 99999) and used to cover its
-	 * top row, including the close button. Start the fixed panel below it;
-	 * WordPress exposes the height as a custom property (32px on small
-	 * screens, 46px on phones).
+	 * top row, including the close button, so the panel's contents have to
+	 * start below it. Padding, not a `top` offset: the toolbar is positioned
+	 * absolutely and scrolls away with the page, and a panel that began below
+	 * it would leave a strip of the page showing above the menu once the page
+	 * was scrolled. The panel keeps covering the whole viewport; only its
+	 * content moves down. WordPress exposes the height as a custom property
+	 * (46px on phones, 32px on wider screens).
 	 */
 	.admin-bar .kivora-primary-nav {
-		top: var(--wp-admin--admin-bar--height, 32px);
+		padding-block-start: calc(var(--wp-admin--admin-bar--height, 32px) + var(--kivora-spacing-lg));
+	}
+
+	/*
+	 * The close button is absolutely positioned inside the panel, so the
+	 * padding above does not move it: it still has to be pushed down on its
+	 * own, or the toolbar covers the one control that closes the menu.
+	 */
+	.admin-bar .kivora-primary-nav.is-open .kivora-menu-close {
+		top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--kivora-spacing-md));
 	}
 
 	.js .kivora-primary-nav__list {

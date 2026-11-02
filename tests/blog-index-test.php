@@ -86,6 +86,44 @@ kivora_assert(
 	$failures
 );
 
+/*
+ * The excerpt-length setting styles the front end only. The 1.0.4 review found
+ * the filter also re-writing core's length inside wp-admin (list tables, AJAX),
+ * so the admin path is checked directly: is_admin() consults a current screen
+ * when one exists, which is exactly what a stand-in screen gives us here.
+ */
+$manager        = new \Kivora\Theme\Manager();
+$setting_length = min( 100, max( 5, (int) \Kivora\Theme_Settings::get( 'blog_excerpt_length' ) ) );
+
+kivora_assert(
+	'Excerpt length uses the theme setting on the front end',
+	$setting_length === $manager->excerpt_length( 55 ),
+	sprintf( 'got %d, expected %d', $manager->excerpt_length( 55 ), $setting_length ),
+	$failures
+);
+
+$GLOBALS['current_screen'] = new class() {
+	/**
+	 * Stand-in for WP_Screen::in_admin().
+	 *
+	 * @return bool
+	 */
+	public function in_admin(): bool {
+		return true;
+	}
+};
+
+$admin_length = $manager->excerpt_length( 55 );
+
+unset( $GLOBALS['current_screen'] );
+
+kivora_assert(
+	'Excerpt length keeps core\'s value in wp-admin',
+	55 === $admin_length,
+	sprintf( 'wp-admin got %d, expected the length it was given (55)', $admin_length ),
+	$failures
+);
+
 echo "\n";
 
 if ( $failures ) {

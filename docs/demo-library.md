@@ -108,21 +108,24 @@ whatever was already saved on the rebuildable demo install, so Fieldnotes'
 footer line turned up at the bottom of a coffee roastery. They start from
 `Theme_Settings::defaults()` now.
 
-## How the theme offers it
+## How the theme offered it (1.0.4 and earlier)
 
-`Kivora\Demo\Library` adds `ocdi/import_files` and `ocdi/after_import` and
-nothing else, so it is inert unless One Click Demo Import is active. It fetches
-the manifest and each demo's descriptor, caches them for six hours, and drops
-any demo whose `requires` is newer than the running theme. After an import it
-sets the front page, posts page and privacy page by title, assigns menus by
-name, sideloads the site icon, switches to the style variation the demo names,
-and replaces the demo's build URL with the site's own, and deletes any revision that still carries it — the content importer
-makes revisions of its own before the theme is called, so suppressing the
-hooks around the rewrite is necessary but not sufficient.
+*Removed in 1.0.5 — kept here as a record of what the integration did.*
 
-WordPress.org sensitivities, all deliberate: no plugin is bundled or required,
-there is no admin page and no nag, and the outbound request is disclosed in
-`readme.txt` under **External Services**.
+`Kivora\Demo\Library` added `ocdi/import_files` and `ocdi/after_import` and
+nothing else, so it was inert unless One Click Demo Import was active. It
+fetched the manifest and each demo's descriptor, cached them for six hours, and
+dropped any demo whose `requires` was newer than the running theme. After an
+import it set the front page, posts page and privacy page by title, assigned
+menus by name, sideloaded the site icon, switched to the style variation the
+demo named, and replaced the demo's build URL with the site's own, deleting any
+revision that still carried it — the content importer makes revisions of its
+own before the theme is called, so suppressing the hooks around the rewrite was
+necessary but not sufficient.
+
+The integration is gone because a theme may not ship demo-import code. The
+theme now reads no manifest and makes no external request, so `readme.txt` no
+longer needs an **External Services** section.
 
 ## Rebuilding or adding a demo
 
@@ -143,8 +146,9 @@ there is no admin page and no nag, and the outbound request is disclosed in
    `site_icon` and `style_variation`),
    the `demo-library.json` entry, a 1200x675 preview, the `CREDITS.md` rows,
    and the browsable pages.
-5. `php tests/demo-library-check.php` — the shipped code against the real
-   public URLs. Then test the import end to end before pushing — below.
+5. Test the import end to end before pushing — below. (The theme's
+   `tests/demo-library-check.php` was removed with the integration in 1.0.5, so
+   there is no automated pass left to run; the import rig below is the check.)
 6. Commit and push the library. **No theme release is needed.**
 
 ## Testing an import locally
@@ -177,18 +181,19 @@ The export tool drops it now. And the demo had no site icon after import, for
 the dull reason that the descriptor did not name one; `site_icon` is a `setup`
 key and it is easy to forget.
 
-## Verified live
+## Verified live (before 1.0.5)
 
 GitHub Pages serves the whole library: manifest, every descriptor, the asset
-files, the previews and the images. `tests/demo-library-check.php` asks
-`Kivora\Demo\Library` itself for the demos, over the real URLs, and passes.
+files, the previews and the images. Until 1.0.5, `tests/demo-library-check.php`
+asked `Kivora\Demo\Library` itself for the demos, over the real URLs, and
+passed. That script went with the integration, so the theme no longer touches
+these URLs at all.
 
 Brackenmoor Roastery is **not published yet** — it is committed and verified
-against a local copy of the library, and `demo-library-check.php` will only see
-it once the library repo is pushed.
+against a local copy of the library.
 
 That check found one defect immediately: neither theme in the library wrote
-`preview_url`, which the theme reads and hands to One Click Demo Import, so the
+`preview_url`, which the theme read and handed to One Click Demo Import, so the
 demo card had no **Preview Demo** button and there was no way to see the demo
 without importing it. Fixed in the library, not the theme — no release needed,
 which is the point of hosting the demos outside the package.
