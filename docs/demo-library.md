@@ -3,6 +3,11 @@
 Where Kivora's starter demos live, how one is built, and what is still open.
 The theme itself ships **no demo content** — this is all outside the package.
 
+> **1.0.5:** the theme's demo-import integration (`Kivora\Demo\Library`) was
+> removed because a theme may not ship demo-import code. The library and the
+> build recipe below still exist; the theme simply does not read the manifest
+> any more, and the "Theme side" row and import-test rows are historical.
+
 ## The pieces
 
 | Thing | Where |

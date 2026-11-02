@@ -62,23 +62,25 @@ the last run:
 - RTL, visual (desktop + mobile): pass
 - Counts: 23 patterns · 7 style variations · 3 page templates · 14 services
 
-### Review status (2026-10-20)
+### Review status (2026-11-02)
 
-Submitted 2026-10-04 as **1.0.1**, ticket
-`https://themes.trac.wordpress.org/ticket/293741`; the upload scan passed. The
-reviewer asked one question: the `accessibility-ready` tag is declared in
-style.css, so the theme must either pass that review or drop the tag. The
-maintainer chose to fix and keep it. **1.0.2** carries that work —
-`accessibility.txt`, a pause control for the slider autoplay, a focusable skip
-link target, the new-tab warning on share links, Escape for submenus, and
-`clip-path` in the screen-reader utility — and is what goes back to the ticket.
+Ticket `https://themes.trac.wordpress.org/ticket/293741`, owner `@acosmin`.
+**1.0.4** is the build under review; it carries the full accessibility pass
+(closed-menu focus, inert backgrounds, two-tone focus ring, field contrast,
+`scroll-padding`, reduced motion, 24px targets, live-search status, and the
+accessibility.txt rewrite).
+
+The reviewer left three defects on 1.0.4, all fixed in **1.0.5**:
+the admin toolbar covered the mobile menu, `class-demo-library.php` is
+demo-import code a theme may not ship, and `excerpt_length()` also ran in
+`wp-admin`. The `accessibility-ready` tag was dropped in 1.0.5 at the
+maintainer's choice, to avoid a separate accessibility review; the
+accessibility work and `accessibility.txt` remain.
 
 Still outstanding:
 
 1. **Manual screen-reader pass** (NVDA/VoiceOver) — needs a human. Automated
-   checks cannot judge announcement quality, and the accessibility-ready review
-   is done by a person. `accessibility.txt` states this honestly rather than
-   claiming a pass that has not happened.
+   checks cannot judge announcement quality.
 2. Playwright is not installed on this machine, so the browser checks
    (`check:visual`, `check:a11y`, `check:align`) cannot run here; the static
    evidence is covered by `check:a11y-ready`.
@@ -95,8 +97,9 @@ was authorised by the maintainer over the spec's two-demo rule, and
 `03-v1-demo-strategy.md` has been updated to match — see `docs/v1-progress.md`.
 Only the roastery is unpublished; the library repo has it committed but not
 pushed. The demo library, the build recipe and the import test rig are in
-`docs/demo-library.md`. `Kivora\Demo\Library` hooks only into One Click Demo
-Import, so a site without that plugin is untouched.
+`docs/demo-library.md`. The theme's One Click Demo Import integration was
+removed in 1.0.5 (review requirement): the library remains a separate repo, but
+the theme no longer reads its manifest.
 
 No known open defects. A code-review pass over the shipping code on 2026-08-19
 found and fixed nine, none of which the checks could have caught — the worst
@@ -228,10 +231,8 @@ composer lint:php      # PHPCS, WordPress-Extra
 php bin/package.php    # build the release ZIP
 ```
 
-`npm run check` is offline. The demo library is checked separately, because it
-goes over the network: `php tests/demo-library-check.php` runs the shipped
-`Kivora\Demo\Library` against the real public manifest. Run it after any change
-to `C:\github\wp-theme-demo-library`.
+`npm run check` is offline. The theme no longer talks to the demo library:
+that integration was removed in 1.0.5, so there is no network check to run.
 
 **Do not trust markup assertions alone.** Several real bugs (an empty author
 link, a header/content misalignment, a search-results overflow) passed string
@@ -258,8 +259,9 @@ checks and were caught only by looking at rendered pages.
   `success #15803D`, `warning #B45309`. `06-color-system.md` §3 has been updated
   to match.
 - **`primary` is `#1E3A5F`** (the spec value), not the earlier `#2451ff`.
-- **`full-site-editing` tag dropped**, `accessibility-ready` restored after the
-  checklist actually ran and two real defects were fixed.
+- **`full-site-editing` tag dropped.** `accessibility-ready` was kept through
+  1.0.4 and dropped in 1.0.5 at the reviewer's offer: the accessibility work
+  ships, but the release does not wait on a separate accessibility review.
 - **`bin/` and `tests/` are dev tooling** — excluded from the release ZIP and
   from PHPCS.
 - **Every upload to the ticket gets its own version number.** The first

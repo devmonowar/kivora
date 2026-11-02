@@ -114,10 +114,10 @@ is lifted for that one write of the theme's own shipped file; and core attaches
 the `wp_theme` term only when the current user may assign terms, so the same
 import would otherwise leave the post orphaned and the styles would never load.
 
-The theme side is `Kivora\Demo\Library`: it hooks *only* into One Click Demo
-Import's filters, so a site without that plugin is untouched — no bundled
-importer, no admin screen, no plugin nag. The manifest fetch is disclosed in
-`readme.txt` under **External Services**, which WordPress.org requires.
+The theme side was `Kivora\Demo\Library`: it hooked *only* into One Click Demo
+Import's filters. It was removed in 1.0.5 — a theme may not ship demo-import
+code — together with the manifest fetch the readme used to disclose under
+**External Services**. The theme now makes no external requests.
 
 ### Theme Unit Test verification — done 2026-08-18
 

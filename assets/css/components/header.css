@@ -650,6 +650,16 @@ body.kivora-header-layout-stacked {
 		transition: transform 0.2s ease, visibility 0s;
 	}
 
+	/*
+	 * The toolbar sits above the panel (z-index 99999) and used to cover its
+	 * top row, including the close button. Start the fixed panel below it;
+	 * WordPress exposes the height as a custom property (32px on small
+	 * screens, 46px on phones).
+	 */
+	.admin-bar .kivora-primary-nav {
+		top: var(--wp-admin--admin-bar--height, 32px);
+	}
+
 	.js .kivora-primary-nav__list {
 		flex-direction: column;
 		align-items: flex-start;

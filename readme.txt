@@ -3,10 +3,10 @@ Contributors: kstmonowar
 Requires at least: 6.6
 Tested up to: 7.1
 Requires PHP: 8.0
-Stable tag: 1.0.4
+Stable tag: 1.0.5
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
-Tags: blog, one-column, two-columns, left-sidebar, right-sidebar, wide-blocks, accessibility-ready, block-patterns, block-styles, style-variations, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, theme-options, threaded-comments, rtl-language-support, translation-ready
+Tags: blog, one-column, two-columns, left-sidebar, right-sidebar, wide-blocks, block-patterns, block-styles, style-variations, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, theme-options, threaded-comments, rtl-language-support, translation-ready
 
 Kivora is a fast, accessible, zero-dependency WordPress theme with nothing locked behind a Pro version.
 
@@ -87,21 +87,13 @@ Openverse, WordPress's own search for open media, filtered to CC0 only).
 These particular files were first published through the Kivora demo library;
 their CC0 dedication allows redistribution.
 
-== External Services ==
-
-The theme neither requires nor recommends any plugin. If the One Click Demo Import plugin happens to be installed and activated, the theme lists its starter demos on that plugin's import screen, and for that it reads a list of available demos from the Kivora demo library:
-
-Service: Kivora demo library, hosted on GitHub Pages
-Requested: https://devmonowar.github.io/wp-theme-demo-library/kivora/demo-library.json and the demo files it links to
-When: only in wp-admin, when the Import Demo Data screen is opened; the result is cached for six hours
-Sent: nothing. The request carries no site data, no personal data and no identifiers; it is an ordinary read of a static file.
-Provider: GitHub Pages, https://pages.github.com/
-Terms of service: https://docs.github.com/en/site-policy/github-terms/github-terms-of-service
-Privacy policy: https://docs.github.com/en/site-policy/privacy-policies/github-general-privacy-statement
-
-Importing a demo then downloads that demo's content, widget, settings and image files from the same address, so the images end up in your own Media Library. Nothing is requested unless you open that screen or start an import.
-
 == Changelog ==
+
+= 1.0.5 =
+* Removed the `accessibility-ready` tag, as the reviewer offered, so the release does not wait on a separate accessibility review. The accessibility work in the theme is unchanged.
+* Removed the One Click Demo Import integration. A theme may not ship demo-import code, so the theme now makes no external requests at all.
+* The mobile menu opens below the WordPress admin toolbar instead of underneath it.
+* The excerpt-length setting no longer overrides core's excerpt length in wp-admin.
 
 = 1.0.4 =
 * The readme no longer recommends a demo import plugin; it only discloses what the theme requests if that plugin is already active.

@@ -82,22 +82,6 @@ width. It checks both directions: wide has to break out of the column where
 there is room, and has to stay inside it beside a sidebar, where breaking out
 puts the block on top of the widgets.
 
-## The demo library
-
-```
-php tests/demo-library-check.php   # the public demo library, as the theme reads it
-```
-
-This one goes over the network, so it is **not** part of `npm run check`; run
-it before publishing a demo and after any change to the library repo
-(`C:\github\wp-theme-demo-library`). It calls the shipped
-`Kivora\Demo\Library` against the real manifest URL, so it exercises the same
-path a buyer will, and asserts every URL resolves, every field the theme reads
-is actually written, the export is well-formed XML, and `setup.source_url`
-still appears inside it -- that last one fails silently otherwise, importing
-cleanly while every internal link keeps pointing at the machine the demo was
-built on. See `docs/demo-library.md`.
-
 ## Browser checks
 
 ```
@@ -145,6 +129,3 @@ vendor/bin/phpcbf       # auto-fix what is fixable
   drop a `style.css` with `Template: Kivora` and an `archive.php` into
   `wp-content/themes/`, point the `stylesheet` option at it, load the site and a
   category archive, then put the option back.
-- **Importing a demo.** `demo-library-check.php` proves the library is
-  reachable and coherent, not that a real import lands correctly. That rig is in
-  `docs/demo-library.md` and needs a throwaway install.

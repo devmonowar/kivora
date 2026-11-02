@@ -2,6 +2,26 @@
 
 All notable changes to Kivora are documented in this file.
 
+## [1.0.5] - 2026-11-02
+
+### Changed
+
+- Removed the `accessibility-ready` tag from `style.css` and `readme.txt`, at
+  the reviewer's suggestion: the theme keeps all of the accessibility work but
+  does not hold the release for a separate accessibility review.
+- Removed the One Click Demo Import integration (`class-demo-library.php`). A
+  theme may not bundle demo-import code, so the class, its service
+  registration, its check and the readme's external-service disclosure are
+  gone. The theme now makes no external requests.
+
+### Fixed
+
+- The mobile menu opened underneath the WordPress admin toolbar, which hid its
+  top row and close button. It now starts below the toolbar using WordPress's
+  `--wp-admin--admin-bar--height`.
+- The excerpt-length filter overrode core's excerpt length inside `wp-admin`
+  too; admin requests now keep the length they were given.
+
 ## [1.0.4] - 2026-10-22
 
 ### Fixed

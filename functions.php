@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	exit;
 }
 
-define( 'KIVORA_VERSION', '1.0.4' );
+define( 'KIVORA_VERSION', '1.0.5' );
 define( 'KIVORA_THEME_DIR', get_template_directory() );
 define( 'KIVORA_THEME_URI', get_template_directory_uri() );
 
@@ -82,7 +82,6 @@ $kivora_services = array(
 	'\\Kivora\\Blocks\\StyleRegistry',
 	'\\Kivora\\Page\\Settings',
 	'\\Kivora\\Compatibility\\Manager',
-	'\\Kivora\\Demo\\Library',
 );
 
 foreach ( $kivora_services as $kivora_service_class ) {

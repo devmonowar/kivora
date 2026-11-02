@@ -89,9 +89,17 @@ class Manager {
 	 * Clamped to the Customizer range: values saved before the range
 	 * existed (or written straight into the option) still render sanely.
 	 *
+	 * Admin requests keep core's length: the setting styles the front end,
+	 * and the excerpt filter also runs in the admin (list tables, AJAX).
+	 *
+	 * @param int $length Excerpt length passed by the filter.
 	 * @return int
 	 */
-	public function excerpt_length(): int {
+	public function excerpt_length( $length = 0 ): int {
+		if ( is_admin() ) {
+			return (int) $length;
+		}
+
 		return min( 100, max( 5, (int) \Kivora\Theme_Settings::get( 'blog_excerpt_length' ) ) );
 	}
 }
