@@ -19,6 +19,8 @@ All notable changes to Kivora are documented in this file.
 - The mobile menu opened underneath the WordPress admin toolbar, which hid its
   top row and close button. It now starts below the toolbar using WordPress's
   `--wp-admin--admin-bar--height`.
+- The search dialog had the same problem: its panel and close button slid
+  under the toolbar. The panel now starts below it.
 - The excerpt-length filter overrode core's excerpt length inside `wp-admin`
   too; admin requests now keep the length they were given.
 

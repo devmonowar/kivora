@@ -84,15 +84,14 @@ hero-slide-city.jpg ("Streets Roads" by Daryan Shamkhali, https://stocksnap.io/p
 Source: bundled with the theme, assets/images/
 License: CC0 1.0 public domain (openly licensed photographs found through
 Openverse, WordPress's own search for open media, filtered to CC0 only).
-These particular files were first published through the Kivora demo library;
-their CC0 dedication allows redistribution.
+Their CC0 dedication allows redistribution.
 
 == Changelog ==
 
 = 1.0.5 =
 * Removed the `accessibility-ready` tag, as the reviewer offered, so the release does not wait on a separate accessibility review. The accessibility work in the theme is unchanged.
 * Removed the One Click Demo Import integration. A theme may not ship demo-import code, so the theme now makes no external requests at all.
-* The mobile menu opens below the WordPress admin toolbar instead of underneath it.
+* The mobile menu and the search dialog open below the WordPress admin toolbar instead of underneath it.
 * The excerpt-length setting no longer overrides core's excerpt length in wp-admin.
 
 = 1.0.4 =

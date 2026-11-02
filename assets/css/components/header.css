@@ -524,6 +524,16 @@ body.kivora-header-layout-stacked {
 	display: none;
 }
 
+/*
+ * Same toolbar problem as the mobile menu: the modal covers the viewport but
+ * the toolbar (z-index 99999) sits above it, so the panel's top edge, and
+ * the close button inside it, slid underneath. The backdrop stays full
+ * height; only the panel starts lower.
+ */
+.admin-bar .kivora-search-modal {
+	padding-top: calc(var(--wp-admin--admin-bar--height, 32px) + var(--kivora-spacing-md));
+}
+
 .kivora-search-modal--noscript {
 	position: static;
 	background: none;
