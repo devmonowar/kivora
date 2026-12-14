@@ -1,9 +1,9 @@
 === Kivora ===
 Contributors: kstmonowar
 Requires at least: 6.6
-Tested up to: 7.1
+Tested up to: 7.2
 Requires PHP: 8.0
-Stable tag: 1.0.5
+Stable tag: 1.0.6
 License: GPL v2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 Tags: blog, one-column, two-columns, left-sidebar, right-sidebar, wide-blocks, block-patterns, block-styles, style-variations, custom-logo, custom-menu, editor-style, featured-images, footer-widgets, full-width-template, sticky-post, theme-options, threaded-comments, rtl-language-support, translation-ready
@@ -87,6 +87,9 @@ Openverse, WordPress's own search for open media, filtered to CC0 only).
 Their CC0 dedication allows redistribution.
 
 == Changelog ==
+
+= 1.0.6 =
+* Tested with WordPress 7.2. No functional changes.
 
 = 1.0.5 =
 * Removed the `accessibility-ready` tag, as the reviewer offered, so the release does not wait on a separate accessibility review. The accessibility work in the theme is unchanged.
