@@ -14,7 +14,7 @@ The theme itself ships **no demo content** — this is all outside the package.
 |---|---|
 | Demo library repo | `C:\github\wp-theme-demo-library` (GitHub Pages) |
 | Kivora's folder in it | `kivora/` — manifest, per-demo JSON, previews, assets |
-| Public manifest | `https://devmonowar.github.io/wp-theme-demo-library/kivora/demo-library.json` |
+| Public manifest | `https://devmonowar.com/wp-theme-demo-library/kivora/demo-library.json` |
 | Theme side | `Kivora\Demo\Library` (`inc/classes/class-demo-library.php`) |
 | Demo build site | `C:\xampp\htdocs\kivora-demo` |
 | Import test site | `C:\xampp\htdocs\kivora-import-test` |
@@ -156,7 +156,7 @@ longer needs an **External Services** section.
 WordPress blocks loopback HTTP requests, so the rig is:
 
 1. Copy the library to a scratch dir and rewrite
-   `https://devmonowar.github.io/wp-theme-demo-library` to
+   `https://devmonowar.com/wp-theme-demo-library` to
    `http://127.0.0.1:8099` in its JSON and `content.xml`.
 2. `php -S 127.0.0.1:8099` in that copy.
 3. In the test install, an mu-plugin returning true for
