@@ -36,7 +36,7 @@ msgstr ""
 
 #. Author URI of the theme
 #: style.css
-msgid "https://profiles.wordpress.org/kstmonowar/"
+msgid "https://devmonowar.com/"
 msgstr ""
 
 #: 404.php:21
